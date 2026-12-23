@@ -1,0 +1,36 @@
+; $VER: Private Stop 1.0 (02.12.2026) The Love Shack Network - Dedicated System Storage v1.0
+; Ontkoppelt alleen Private: (smbfs DEVICE=PRIVSMB) met Break C, zoals de
+; smbfs-documentatie voorschrijft. AmigaShare:, Retro: en het netwerk blijven draaien.
+FailAt 21
+Echo "Private Stop"
+Echo ""
+IF NOT EXISTS ENV:smbfs-process/PRIVSMB
+  Set ASmelding "Private: is niet gemount."
+  Skip klaar
+EndIf
+Copy ENV:smbfs-process/PRIVSMB ENV:PrivatePid QUIET
+Set ASi 0
+Lab breek
+Break $PrivatePid C
+Wait 2
+IF NOT EXISTS ENV:smbfs-process/PRIVSMB
+  Skip weg
+EndIf
+Set ASi `Eval $ASi + 1`
+IF NOT $ASi GE 10 VAL
+  Skip breek BACK
+EndIf
+Delete >NIL: ENV:PrivatePid QUIET
+Set ASmelding "Private: is nog in gebruik (venster open?).**NSluit dat en kies opnieuw Private Stop."
+Skip fout
+Lab weg
+Delete >NIL: ENV:PrivatePid QUIET
+Set ASmelding "Private: is ontkoppeld."
+Lab klaar
+Echo "$ASmelding"
+RequestChoice >NIL: "Private Stop" "$ASmelding" "OK"
+Skip einde
+Lab fout
+Echo "FOUT: $ASmelding"
+RequestChoice >NIL: "Private Stop" "Niet ontkoppeld*N*N$ASmelding" "OK"
+Lab einde

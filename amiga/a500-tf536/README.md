@@ -1,4 +1,4 @@
-# Amiga 500 rev. 6A – TerribleFire TF536
+# Amiga 500 – TerribleFire TF536
 
 Not part of the first release. Status: [`docs/hardware/a500-tf536.md`](../../docs/hardware/a500-tf536.md).
 

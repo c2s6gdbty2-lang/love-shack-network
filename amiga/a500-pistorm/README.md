@@ -1,6 +1,8 @@
 # Amiga 500 with PiStorm: Wi-Fi, RetroMount and direct IPP printing
 
-An Amiga 500 rev. 5 with a PiStorm (Raspberry Pi 3A+ running Emu68):
+> This guide describes the machine as it was recorded and tested in October 2026, then as "rev. 5" with a Raspberry Pi 3A+. The present board and the open checks are in the [inventory](../../docs/hardware/inventory.md#board-history-of-the-two-amiga-500s).
+
+An Amiga 500 with a PiStorm (Raspberry Pi running Emu68):
 - joins the home Wi-Fi with WPA2, using the Pi's own wireless chip;
 - runs AmiTCP 3.0b2 on that link;
 - mounts the retro server's Amiga library as `Retro:`;
@@ -15,7 +17,7 @@ An Amiga 500 rev. 5 with a PiStorm (Raspberry Pi 3A+ running Emu68):
 | Fallback printing through the Pi | 📋 Built and emulator-tested, **not activated, not part of this release** |
 | WiFiNet package as a disk image | 🛠️ Not released yet; see [What is not released](#what-is-not-released-yet) |
 
-> **This is the A500 rev. 5 only.** The A500 rev. 6A with the TerribleFire TF536 is a different machine with a different network route (Wodem/SLIP), documented separately in [`amiga/a500-tf536/`](../a500-tf536/).
+> **This is the A500 with PiStorm only.** The A500 with the TerribleFire TF536 is a different machine with a different network route, documented separately in [`amiga/a500-tf536/`](../a500-tf536/).
 
 ## Hardware
 

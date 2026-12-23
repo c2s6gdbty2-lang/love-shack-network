@@ -1,0 +1,139 @@
+#!/bin/bash
+# lsn-systems - The Love Shack Network - Dedicated System Storage v1.0
+# Beheer van één dedicated netwerkvolume per retrocomputer.
+#   lsn-systems list            register tonen
+#   lsn-systems render          gegenereerde Samba-include tonen (verandert niets)
+#   lsn-systems apply           accounts, mappen, Samba-accounts en shares aanmaken/bijwerken (idempotent)
+#   lsn-systems status          huidige toestand per systeem
+#   lsn-systems newpass <id>    nieuw Samba-wachtwoord voor één systeem (oude vervalt)
+# Bronnen: /etc/lsn-systems/systems.tsv (register), geheimen in /etc/lsn-systems/secrets/<id>.pw (root 600).
+set -euo pipefail
+REG=/etc/lsn-systems/systems.tsv
+SEC=/etc/lsn-systems/secrets
+ROOTDIR=/mnt/retro/Systems
+INC=/etc/samba/lsn-systems.conf
+SMBCONF=/etc/samba/smb.conf
+GROUP=lsn-systems
+VER="1.0"
+
+die() { echo "lsn-systems: FOUT: $*" >&2; exit 1; }
+need_root() { [ "$(id -u)" = 0 ] || die "als root uitvoeren (sudo)"; }
+
+rows() {   # actieve regels (zonder commentaar): id naam status ips protocol opmerking
+    grep -v -E '^\s*(#|$)' "$REG"
+}
+
+valid_id() { [[ "$1" =~ ^[a-z0-9][a-z0-9-]{1,22}$ ]]; }
+
+render() {
+    echo "# GEGENEREERD door /usr/local/sbin/lsn-systems $VER uit $REG - niet met de hand wijzigen."
+    echo "# The Love Shack Network - Dedicated System Storage v$VER"
+    echo "# Eén share per fysiek systeem: alleen het eigen account, alleen de eigen IP-adressen"
+    echo "# (127.0.0.1 = beheer en tests op de server zelf), geen gasten, geen symlinks."
+    while IFS=$'\t' read -r id naam status ips proto opm; do
+        valid_id "$id" || die "ongeldige id '$id'"
+        [ "$status" = toekomstig ] && continue
+        allow="127.0.0.1"
+        [ "$ips" != "-" ] && allow="$(echo "$ips" | tr ',' ' ') 127.0.0.1"
+        cat <<EOF
+
+[Sys-$id]
+   comment = Dedicated System Storage - $naam ($status)
+   path = $ROOTDIR/$id
+   browseable = no
+   read only = no
+   guest ok = no
+   valid users = lsn-$id
+   force user = lsn-$id
+   force group = lsn-$id
+   create mask = 0660
+   directory mask = 2770
+   follow symlinks = no
+   wide links = no
+   store dos attributes = yes
+   hosts allow = $allow
+   hosts deny = ALL
+   root preexec = /usr/bin/mountpoint -q /mnt/retro
+   root preexec close = yes
+EOF
+    done < <(rows)
+}
+
+genpass() { local p; p=$(head -c 600 /dev/urandom | LC_ALL=C tr -dc 'A-HJ-NP-Za-km-z2-9'); [ ${#p} -ge 14 ] || die "te weinig willekeur"; echo "${p:0:14}"; }
+
+ensure_account() {   # $1 = id
+    local id=$1 acc=lsn-$1
+    getent group "$GROUP" >/dev/null || groupadd --system "$GROUP"
+    getent group "$acc" >/dev/null || groupadd --system "$acc"
+    if ! getent passwd "$acc" >/dev/null; then
+        useradd --system --gid "$acc" --groups "$GROUP" --no-create-home --home-dir /nonexistent \
+                --shell /usr/sbin/nologin --comment "LSN Dedicated System Storage $id" "$acc"
+    fi
+    install -d -m 2770 -o "$acc" -g "$acc" "$ROOTDIR/$id"
+    install -d -m 700 -o root -g root "$SEC"
+    if ! pdbedit -L -u "$acc" >/dev/null 2>&1; then
+        local pw; pw=$(genpass)
+        ( umask 077; printf '%s\n' "$pw" > "$SEC/$id.pw" )
+        printf '%s\n%s\n' "$pw" "$pw" | smbpasswd -a -s "$acc" >/dev/null
+        echo "  Samba-account $acc aangemaakt (wachtwoord in $SEC/$id.pw)"
+    fi
+}
+
+apply() {
+    need_root
+    mountpoint -q /mnt/retro || die "/mnt/retro is niet gemount"
+    install -d -m 711 -o root -g root "$ROOTDIR"
+    while IFS=$'\t' read -r id naam status ips proto opm; do
+        valid_id "$id" || die "ongeldige id '$id'"
+        [ "$status" = toekomstig ] && { echo "- $id: toekomstig, niets aangemaakt"; continue; }
+        echo "- $id ($naam, $status)"
+        ensure_account "$id"
+    done < <(rows)
+    local tmp; tmp=$(mktemp); render > "$tmp"
+    # Controleer de volledige configuratie mét de nieuwe include vóór installatie.
+    local tconf; tconf=$(mktemp)
+    sed "s#^include = $INC\$##" "$SMBCONF" > "$tconf"; printf '\ninclude = %s\n' "$tmp" >> "$tconf"
+    testparm -s "$tconf" >/dev/null 2>&1 || { rm -f "$tmp" "$tconf"; die "testparm keurt de nieuwe configuratie af"; }
+    rm -f "$tconf"
+    install -m 644 -o root -g root "$tmp" "$INC"; rm -f "$tmp"
+    if ! grep -q "^include = $INC\$" "$SMBCONF"; then
+        printf '\n# The Love Shack Network - Dedicated System Storage v%s (beheer: lsn-systems)\ninclude = %s\n' "$VER" "$INC" >> "$SMBCONF"
+        echo "  include-regel toegevoegd aan $SMBCONF"
+    fi
+    # Systeemaccounts mogen ook de printershares niet gebruiken.
+    local sect
+    for sect in 'printers' 'print\$'; do
+        sed -i -E "/^\[$sect\]/,/^\[/ s/^(\s*invalid users = gstest)\$/\1 @$GROUP/" "$SMBCONF"
+    done
+    testparm -s >/dev/null 2>&1 || die "testparm na wijziging NIET OK - zet de back-up terug"
+    smbcontrol smbd reload-config
+    echo "Samba-configuratie herladen (bestaande verbindingen blijven)."
+}
+
+status() {
+    printf '%-14s %-12s %-30s %-6s %-6s %s\n' ID STATUS IPS MAP SAMBA SHARE
+    while IFS=$'\t' read -r id naam status ips proto opm; do
+        local m=- s=- sh=-
+        [ -d "$ROOTDIR/$id" ] && m=ja
+        pdbedit -L -u "lsn-$id" >/dev/null 2>&1 && s=ja
+        grep -q "^\[Sys-$id\]" "$INC" 2>/dev/null && sh="Sys-$id"
+        printf '%-14s %-12s %-30s %-6s %-6s %s\n' "$id" "$status" "$ips" "$m" "$s" "$sh"
+    done < <(rows)
+}
+
+newpass() {
+    need_root; local id=$1; valid_id "$id" || die "ongeldige id"
+    pdbedit -L -u "lsn-$id" >/dev/null 2>&1 || die "geen Samba-account lsn-$id"
+    local pw; pw=$(genpass); ( umask 077; printf '%s\n' "$pw" > "$SEC/$id.pw" )
+    printf '%s\n%s\n' "$pw" "$pw" | smbpasswd -s "lsn-$id" >/dev/null
+    echo "nieuw wachtwoord voor lsn-$id in $SEC/$id.pw"
+}
+
+case "${1:-}" in
+    list) rows | column -t -s $'\t' ;;
+    render) render ;;
+    apply) apply ;;
+    status) need_root; status ;;
+    newpass) newpass "${2:-}" ;;
+    *) sed -n '2,8p' "$0"; exit 2 ;;
+esac

@@ -12,7 +12,7 @@ Run >NIL: smbfs SHARE=//<server>/AmigaLibrary USER=<amiga-user> PASSWORD=<passwo
 - The password is stored on the Amiga in plain text. That is a limitation of smbfs and AmigaDOS scripts.
 - Never publish or share the script that contains it. Every script in this repository uses `@@PASSWORD@@`.
 
-## A500 rev. 5 (Wi-Fi)
+## A500 PiStorm (Wi-Fi)
 
 The *RetroMount* icon in WiFiNet:
 - starts Wi-Fi first if it is not running;

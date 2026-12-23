@@ -4,7 +4,7 @@ All routes end at one network printer. The tested printer is a Brother MFC-L8390
 
 | Source | Route | Format | Status |
 |---|---|---|---|
-| Amiga A600, A500 rev. 5 | any program → `PRT:` → printer.device 39.6 → AirPrint driver → airprint.device → AmiTCP → **IPP Print-Job directly to the printer** | `image/pwg-raster` | ✅ both machines |
+| Amiga A600 (October 2026 configuration), A500 PiStorm | any program → `PRT:` → printer.device 39.6 → AirPrint driver → airprint.device → AmiTCP → **IPP Print-Job directly to the printer** | `image/pwg-raster` | ✅ both machines |
 | Atari 800XL | FujiNet printer emulation → PDF at `GET /print` → watcher on the server → CUPS → IPP | PDF | ✅ |
 | C64 Ultimate | printer emulation → PNG on USB → FTP → spooler on the server → CUPS → IPP | PNG | ✅ |
 | C64 Meatloaf | PDF on the SD card → HTTP → repair → CUPS | PDF | 🛠️ |

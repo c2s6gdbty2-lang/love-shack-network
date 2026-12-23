@@ -1,0 +1,8 @@
+# Dedicated System Storage - example register. Copy to /etc/lsn-systems/systems.tsv.
+# One line per machine, fields separated by TABs. All addresses are examples.
+# status: operationeel (in use) | voorbereid (prepared) | toekomstig (future: registered only)
+# ips: allowed client addresses, separated by commas; - = none yet (share reachable from the server itself only)
+#id	name	status	ips	protocol	remark
+a600	Amiga 600	operationeel	192.168.1.62	smb-nt1	example
+a1200	Amiga 1200	voorbereid	-	smb-nt1	address not known yet
+zx-next	ZX Spectrum Next	toekomstig	-	-	nothing is created

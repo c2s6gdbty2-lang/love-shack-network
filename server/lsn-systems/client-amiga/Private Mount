@@ -1,0 +1,161 @@
+; $VER: Private Mount 1.0 (02.12.2026) The Love Shack Network - Dedicated System Storage v1.0
+; Mount het eigen dedicated volume //<server>/Sys-<id> als Private:
+; met smbfs 2.22 (DEVICE=PRIVSMB). AmigaShare:, Retro: en de netwerkpakketten blijven
+; ongemoeid. Gebruikt het netwerk dat al draait (Wi-Fi of Plipbox); draait er
+; geen, dan start het optioneel Prefs/NetStart (bv. Work:WiFiNet/StartWiFi).
+; Start zelf nooit AmiTCP. Instellingen in Work:Private/Prefs/ (Server, Share, User, Wachtwoord, Machine).
+FailAt 21
+Echo "Private Mount (eigen dedicated volume op de server)"
+Echo ""
+IF NOT EXISTS Work:Private/C/smbfs
+  Set ASmelding "Work:Private ontbreekt of is onvolledig."
+  Skip fout
+EndIf
+IF NOT EXISTS Work:Private/Prefs/Server
+  Set ASmelding "Work:Private/Prefs/Server ontbreekt.**NInstalleer Private opnieuw."
+  Skip fout
+EndIf
+IF NOT EXISTS Work:Private/Prefs/Wachtwoord
+  Set ASmelding "Work:Private/Prefs/Wachtwoord ontbreekt.**NInstalleer Private opnieuw."
+  Skip fout
+EndIf
+Set ASsrv `Type Work:Private/Prefs/Server`
+IF NOT EXISTS Work:Private/Prefs/Share
+  Set ASmelding "Work:Private/Prefs/Share ontbreekt.**NInstalleer Private opnieuw."
+  Skip fout
+EndIf
+IF NOT EXISTS Work:Private/Prefs/User
+  Set ASmelding "Work:Private/Prefs/User ontbreekt.**NInstalleer Private opnieuw."
+  Skip fout
+EndIf
+Set ASshare `Type Work:Private/Prefs/Share`
+Set ASuser `Type Work:Private/Prefs/User`
+Set ASmach "Amiga"
+IF EXISTS Work:Private/Prefs/Machine
+  Set ASmach `Type Work:Private/Prefs/Machine`
+EndIf
+
+; ---- [1] al gemount? --------------------------------------------------------
+Echo "[1] Is Private: al gemount?"
+IF EXISTS ENV:smbfs-process/PRIVSMB
+  Echo "    Ja; er wordt geen tweede mount gestart."
+  Skip controle
+EndIf
+Assign >NIL: Private: EXISTS
+IF NOT WARN
+  Set ASmelding "Er bestaat al een volume of assign Private:.**NEr is niets gemount."
+  Skip fout
+EndIf
+Echo "    Nee."
+
+; ---- [2] netwerk: echt controleren (ping naar de server) --------------------
+Echo "[2] Netwerk naar de server ($ASsrv)"
+Work:Private/C/Geladen bsdsocket.library
+IF NOT WARN
+  Echo "    Er draait al een netwerk; dat wordt gebruikt."
+  Skip pingtest
+EndIf
+Set ASnet ""
+IF EXISTS Work:Private/Prefs/NetStart
+  Set ASnet `Type Work:Private/Prefs/NetStart`
+EndIf
+IF "$ASnet" EQ ""
+  Set ASmelding "Er draait nog geen netwerk.**NStart eerst het netwerk en kies dan opnieuw Private Mount."
+  Skip fout
+EndIf
+IF NOT EXISTS "$ASnet"
+  Set ASmelding "Het netwerkscript $ASnet**Nontbreekt. Start het netwerk zelf."
+  Skip fout
+EndIf
+Echo "    Geen netwerk actief: $ASnet wordt gestart."
+Echo ""
+Set WNstil 1
+Set PNstil 1
+Execute "$ASnet"
+UnSet WNstil
+UnSet PNstil
+Echo ""
+Work:Private/C/Geladen bsdsocket.library
+IF WARN
+  Set ASmelding "Het netwerk kon niet gestart worden**N(zie het venster)."
+  Skip fout
+EndIf
+Lab pingtest
+Delete >NIL: T:Private-ping.txt QUIET
+Work:Private/C/ping >T:Private-ping.txt -c 3 $ASsrv
+Search >NIL: T:Private-ping.txt "bytes from" QUIET
+IF WARN
+  Type T:Private-ping.txt
+  Set ASmelding "De server $ASsrv antwoordt niet**N(netwerk actief, maar geen verbinding)."
+  Skip fout
+EndIf
+Echo "[2] OK: de server antwoordt."
+
+; ---- [3] mounten ------------------------------------------------------------
+Echo "[3] Private: mounten (//$ASsrv/$ASshare, lezen en schrijven)"
+Stack 30000
+Set ASpw `Type Work:Private/Prefs/Wachtwoord`
+Run <NIL: >T:Private-smbfs.txt Work:Private/C/smbfs SHARE=//$ASsrv/$ASshare USER=$ASuser PASSWORD=$ASpw VOLUME=Private DEVICE=PRIVSMB PROTOCOL=nt1 SETENV
+UnSet ASpw
+Echo "    Wachten op de server (max. 60 s)..."
+Set ASi 0
+Lab wachtsmb
+Wait 3
+IF EXISTS ENV:smbfs-process/PRIVSMB
+  Skip controle
+EndIf
+Status >NIL: COMMAND=Work:Private/C/smbfs
+IF WARN
+  Type T:Private-smbfs.txt
+  Set ASmelding "smbfs is gestopt zonder mount (melding hierboven)."
+  Skip fout
+EndIf
+Set ASi `Eval $ASi + 1`
+IF NOT $ASi GE 20 VAL
+  Skip wachtsmb BACK
+EndIf
+Set ASmelding "Geen mount binnen 60 s; smbfs wacht nog.**NStop het met Private Stop."
+Skip fout
+
+; ---- [4] echte schrijftest met een uniek tijdelijk bestand ------------------
+Lab controle
+Echo "[4] Controle: schrijven en verwijderen"
+Assign >NIL: Private: EXISTS
+IF WARN
+  Set ASmelding "smbfs draait, maar het volume Private: ontbreekt."
+  Skip fout
+EndIf
+Set ASn 1
+Lab zoeknaam
+Set AStest "Private:Private-schrijftest-$ASmach-$ASn.tmp"
+IF EXISTS "$AStest"
+  Set ASn `Eval $ASn + 1`
+  IF NOT $ASn GE 50 VAL
+    Skip zoeknaam BACK
+  EndIf
+  Set ASmelding "Geen vrije naam voor het testbestand**N(oude testbestanden op Private:?)."
+  Skip fout
+EndIf
+Echo >$AStest "Private schrijftest $ASmach $ASn"
+Search >NIL: "$AStest" "Private schrijftest" QUIET
+IF WARN
+  Delete >NIL: "$AStest" QUIET
+  Set ASmelding "Private: is gemount, maar schrijven lukt niet."
+  Skip fout
+EndIf
+Delete >NIL: "$AStest" QUIET
+IF EXISTS "$AStest"
+  Set ASmelding "Het testbestand kon niet verwijderd worden:**N$AStest"
+  Skip fout
+EndIf
+Echo "[4] OK: schrijven en verwijderen werkt."
+Echo ""
+Echo "=== Private: is klaar. Ontkoppelen: Private Stop. ==="
+RequestChoice >NIL: "Private Mount" "Private: is gemount*N*NLezen en schrijven werkt*N(//$ASsrv/$ASshare)." "OK"
+Skip einde
+
+Lab fout
+Echo ""
+Echo "FOUT: $ASmelding"
+RequestChoice >NIL: "Private Mount" "Private: NIET gemount*N*N$ASmelding" "OK"
+Lab einde
