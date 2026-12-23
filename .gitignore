@@ -2,6 +2,8 @@
 network.ini
 *.local.ini
 amiga/build/out/
+amiga/a1200-pistorm/BoingBall/out/
+amiga/common/tools/CDCheck/out/
 __pycache__/
 *.pyc
 .lsn-secrets

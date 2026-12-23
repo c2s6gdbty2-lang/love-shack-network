@@ -4,12 +4,12 @@
 > ### *Keeping the soul of the machine alive.*
 
 The Love Shack Network is a home network of original retro computers built around a Raspberry Pi 5 retro server:
-- a Commodore Amiga 500 rev. 5 and an Amiga 500 rev. 6A;
-- a Commodore Amiga 600;
+- Commodore Amiga 500, 600 and 1200 computers, most of them with an accelerator;
+- a ZX Spectrum with Spectranext;
 - an Atari 800XL with FujiNet;
 - a Commodore 64 Ultimate.
 
-It documents working, reproducible ways to give unmodified classic machines modern network features: shared file storage, and direct printing to a current network printer.
+It documents working, reproducible ways to give classic machines modern network features: shared file storage, and direct printing to a current network printer.
 
 Every solution here was first built and tested in an emulator. It is called *proven* only after it ran on the real machine.
 
@@ -22,7 +22,7 @@ The two lines at the top are the project's guiding principles. In practice they 
 3. **Local protocols and open standards.**
    - SMB for files.
    - IPP with PWG Raster for printing.
-   - Plipbox, Wi-Fi and SLIP for transport.
+   - Plipbox, PCMCIA Ethernet, Wi-Fi and SLIP for transport.
    - No cloud services.
 4. **Reproducible.** Every package comes with:
    - a build script and checksums;
@@ -42,12 +42,21 @@ The two lines at the top are the project's guiding principles. In practice they 
 
 | Machine | Network | Files | Printing | Status |
 |---|---|---|---|---|
-| Amiga 500 rev. 5, PiStorm (Pi 3A+, Emu68), Framethrower | Wi-Fi WPA2 (WiFiPi.device + PR #1, WirelessManager, AmiTCP 3.0b2); Plipbox fallback | RetroMount (`Retro:`), [AmigaShare:](docs/AmigaShare.md) (read/write) | AmiAirPrint → IPP → printer | ✅ |
-| Amiga 600, 68000 at 7 MHz, no accelerator | Plipbox, AmiTCP 3.0b2 | RetroMount, [AmigaShare:](docs/AmigaShare.md) | AmiAirPrint → IPP → printer | ✅ |
-| Amiga 500 rev. 6A, TerribleFire TF536 | Wodem, SLIP at 19200 baud | RetroMount | – | 🧪 / 🛠️ |
+| Amiga 500 rev. 6A with PiStorm ("Power500", Emu68) | Wi-Fi WPA2, AmiTCP 3.0b2 | `Retro:`, [AmigaShare:](docs/AmigaShare.md) | AmiAirPrint → IPP → printer | ✅ on Workbench 3.1. ⚠️ Under CaffeineOS, large SMB reads can be silently corrupted: [Issue 0005](docs/issues/0005-silent-smb-read-corruption-caffeineos.md) |
+| Amiga 500 rev. 5 with TerribleFire TF536 | Plipbox, AmiTCP 3.0b2 | `Retro:`, AmigaShare: | – | ✅ Plipbox. 🧪 Wodem package; the serial port of this board must be checked first |
+| Amiga 600 with Furia (68020) | 3Com 3C589D PCMCIA, Roadshow | `Retro:`, AmigaShare: | AmiAirPrint, proven in October 2026 with the earlier 68000 + Plipbox; not retested | ✅ network and files |
+| Amiga 600 with PiStorm ("Power600") | Wi-Fi, Roadshow | AmigaShare: | – | Working according to the owner; occasional freezes, cause open |
+| Amiga 1200 with TF1230 | Plipbox or 3Com 3C589D, AmiTCP 3.0b2 | `Retro:`, AmigaShare: | – | ✅ |
+| Amiga 1200 with PiStorm32 ("PowerAmiga") | Wi-Fi, Roadshow | AmigaShare: | – | ✅ |
+| ZX Spectrum with Spectranext | Spectranext | TNFS, SFTP | – | ✅ |
 | Atari 800XL, FujiNet | Wi-Fi (FujiNet) | FujiNet | FujiNet printer → server watcher → CUPS | ✅ |
 | Commodore 64 Ultimate | Ultimate network | FTP | Ultimate printer → server spooler → CUPS | ✅ |
-| Raspberry Pi 5 retro server | LAN | Samba, FTP | CUPS queue, print watchers | ✅ |
+| THEA1200 | none | – | – | Network attempt stopped, see [project status](docs/projects/README.md) |
+| Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
+
+The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.
+
+**What did not work** is described too: see [project status, including failed and stopped projects](docs/projects/README.md).
 
 **AI-assisted diagnostics.** [AmiAgent](amiga/a500-pistorm/AmiAgent/) lets Claude Code look at the real A500 PiStorm through MCP: system information, files, screenshots. The agent is compiled read-only, so it cannot change anything. ✅ on the real A500 for read-only diagnostics; the agent's own write refusal without the filter is 🧪 emulator-tested.
 
@@ -61,7 +70,7 @@ See [`docs/AmigaShare.md`](docs/AmigaShare.md) for the shared read/write volume,
 
 **Computerfluid** *(adjective, computing)*: a state or characteristic of a computer system in which its functional platform identity is not exclusively determined by its original hardware architecture, allowing it to operate as, emulate, or interact with multiple computing platforms.
 
-The Love Shack Network puts this into practice. For example, the Amiga 500 rev. 5 runs AmigaOS on an emulated 68000 CPU, provided by a Raspberry Pi in its CPU socket. The original Amigas also share one file library with modern computers.
+The Love Shack Network puts this into practice. For example, the Amiga 500 with PiStorm runs AmigaOS on an emulated 68000 CPU, provided by a Raspberry Pi in its CPU socket. The original Amigas also share one file library with modern computers.
 
 *The Love Shack Network: Where All Tastes of Computers Meet.*
 
@@ -70,7 +79,7 @@ Read the full definition, the Dutch definition, the three identities (hardware, 
 ## Featured examples
 
 ### [Amiga 600: direct IPP printing over a Plipbox, no coprocessor](amiga/a600/)
-A stock 68000 Amiga 600 prints from any Workbench program straight to the network printer.
+A stock 68000 Amiga 600 (the machine as it was in October 2026, before its accelerator) prints from any Workbench program straight to the network printer.
 - **Proven** on the real machine, on paper.
 - The public disk image was **retested in a clean emulator**: its print jobs are byte-identical to those of the tested original.
 
@@ -80,6 +89,12 @@ A stock 68000 Amiga 600 prints from any Workbench program straight to the networ
 - The same printing route as on the A600.
 
 Making this work required two documented fixes: a Wi-Fi driver fix and an OS 3.1 fix for the printer driver.
+
+### [Boing Ball 1.0 for the PowerAmiga](amiga/a1200-pistorm/BoingBall/)
+A 1080p version of the classic demo, computed on the Amiga itself: 59.1 fps on the real machine. Source code only; the sound has not been listened to on real hardware.
+
+### [Dedicated System Storage 1.0](server/lsn-systems/)
+One private network volume for each retro computer, in use on the real A600 and A1200.
 
 ## Releases
 
@@ -95,19 +110,24 @@ The images contain only this project's files plus the MIT-licensed AmiAirPrint b
 ```
 docs/COMPUTERFLUID.md  the Computerfluid Computing concept
 docs/architecture/   network architecture, diagrams, address plan
-docs/hardware/       one page per machine
+docs/hardware/       machine inventory and machine pages
+docs/projects/       project status, including failed and stopped projects
+docs/notes/          technical notes: PFS3, Emu68, Roadshow, disk image checks
 docs/issues/         known technical issues (analysis, no unapproved fixes)
 amiga/a600/          A600AirPrint package (tested files, network details as tokens) + guide
                      AmiAgent-WriteSafe/ local-permission file placement (optional, separate binary)
 amiga/a500-pistorm/  AirPrintPS package + guide (Wi-Fi and RetroMount documented);
                      AmiAgent/ read-only AI diagnostics (amiagent patches, filter, installer, tests)
+amiga/a1200-pistorm/ BoingBall source
 amiga/a500-tf536/    status only (not in this release)
 amiga/build/         build_public.py and network.example.ini
 amiga/common/tools/  icon.py (Amiga icons), asm68k.py (small 68000 assembler),
-                     WiFiVraag/Geladen/VrijKB sources + build_tools.py
+                     WiFiVraag/Geladen/VrijKB sources + build_tools.py;
+                     CDCheck/ read-only checks for install scripts (source)
 printing/            print routes; AmiAirPrint patch, licence, provenance
 networking/          AmiTCP, Plipbox, Wi-Fi patch + WiFiLink, RetroMount
-server/              retro server: Samba layout, print watchers + systemd units
+server/              retro server: Samba layout, print watchers + systemd units;
+                     lsn-systems/ one private volume per machine
 tests/               anonymised test reports and screenshots
 images/              photos of the real-hardware tests (metadata removed)
 tools/               publish-check.py, the pre-publication scanner
@@ -115,6 +135,8 @@ tools/               publish-check.py, the pre-publication scanner
 
 ## Not in this repository
 
+- **Commercial software.** Roadshow and IBrowse are used on some machines but are not distributed. Buy your own licence.
+- **AmigaBridge code, patches or images.** Upstream has not published a licence.
 - **Kickstart ROMs or Workbench files.** Use your own legally obtained copies.
 - **Third-party binaries in git, except the MIT-licensed AmiAirPrint.**
   - AmiTCP, plipbox.device, smbfs and WirelessManager are GPL. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
@@ -139,6 +161,6 @@ The Amiga scripts and their on-screen texts are **Dutch**. They are the exact fi
 
 ## Trademarks
 
-- Amiga is a trademark of Amiga Corporation. Atari and Commodore are trademarks of their respective owners.
+- Amiga is a trademark of Amiga Corporation. The bouncing ball is a well-known Amiga symbol; this project claims no rights to it. Atari and Commodore are trademarks of their respective owners.
 - **AirPrint is a trademark of Apple Inc.** The package names A600AirPrint and AirPrintPS come from AmiAirPrint, on which they are based. The printing route uses the open IPP/2.0 standard with PWG Raster. It is **not supported or certified by Apple**.
 - This project is not affiliated with any of these companies.

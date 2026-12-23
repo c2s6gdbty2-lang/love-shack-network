@@ -18,6 +18,11 @@
 | Wi-Fi chip firmware | – | proprietary | comes with Emu68 / Raspberry Pi | WiFiPi.device | **Never** | – |
 | Kickstart ROM, Workbench 3.1 | KS 40.63 / 45.66, WB 40.42 | proprietary | your own copy | base system | **Never** | – |
 | Genesis and other commercial software | – | proprietary | – | not used | **Never** | – |
+| **DejaVu fonts** | 2.x, Debian package | Bitstream Vera licence with public-domain changes | dejavu-fonts.github.io | the captions of Boing Ball, rendered to alpha masks in `src/assets.c` | No font file; only the rendered shapes | – |
+| Picasso96, CyberGraphX | – | their own licences | your own system | display of Boing Ball | No. `src/p96.h` holds only our own minimal declaration of one function | – |
+| 3c589.device, pccard.library | 1.5, 2.2 | GPL | Aminet | 3Com PCMCIA card, documentation only | No | – |
+| Roadshow, Miami, IBrowse | – | commercial or shareware | their publishers | named in the documentation | **Never** | – |
+| AmigaBridge | – | **none published** (checked 23-12-2026) | its GitHub repository | named in the project status only | **Never**: no code, patch or image | – |
 | amitools (`xdftool`) | – | GPL-2.0 | PyPI `amitools` | build tool only | No | – |
 | **amimcp / amiagent, amimon, amimon.info** | 0.13.2, upstream commit `3145dee` (2026), with LSN patches 0001–0003 (WRITE-SAFE: also 0004 and `writesafe.c`) | **Apache-2.0** © 2026 Thomas Luebker. The upstream NOTICE lists vendored CyberGraphX SDK interface files (phase5), declarations only. | github.com/thomas-luebker/amimcp at `3145dee` | AmiAgent: the agent on the Amiga and the MCP server on the Pi | The source is **not** in git (cloned at build time). In git, all under Apache-2.0: the patches, the unchanged licence text and NOTICE (`amiga/a500-pistorm/AmiAgent/LICENSE-amimcp`, `NOTICE-amimcp`), and `icons/amimon.info` (upstream icon, made by its `mkicon.py`). The built agent with `LICENSE` and `NOTICE` goes onto `AmiAgent-Installatie.adf` | amiagent (READONLY) `bb2f0daf…14ed`, amimon `844f8dee…c06b` |
 
@@ -48,6 +53,7 @@
   - AmiAgent: the scripts, `amimcp-ro.py`, `amimcp-lsn`, `lsn-token`, the build scripts (including `amiagent_icons.py`) and the tests;
   - the build scripts `build_public.py`, `icon.py` and `asm68k.py`;
   - `publish-check.py`.
+- **Boing Ball**, **CDCheck** and **Dedicated System Storage**: sources only, no binaries. The licences of all runtime parts linked into Boing Ball and CDCheck have not been checked, so no binaries are distributed.
 - **Assets**: the icons (made with `icon.py`; the AmiAgent disk icon is drawn by `amiagent_icons.py`) and the test image `TestBeeld.iff`. Exception: `amiga/a500-pistorm/AmiAgent/icons/amimon.info` is upstream amimcp's (Apache-2.0).
 - **Server scripts**: the print-watcher scripts and systemd units in `server/retro-print/`. They combine the owner's macOS originals, a port of 03-10-2026 whose author is not recorded, and assistant-made changes of 06-10-2026. See [`server/retro-print/PROVENANCE.md`](server/retro-print/PROVENANCE.md). No exclusive authorship is claimed.
 

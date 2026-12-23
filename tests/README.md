@@ -8,6 +8,8 @@ Three levels, always reported separately:
 | **Printer validation** | The real printer accepted the exact job bytes with IPP `Validate-Job` | Printing on paper |
 | **Real hardware** | The whole chain on the real machine, with photos | Byte-level details of the jobs |
 
+Test reports are not rewritten afterwards. They name each machine as it was recorded on the test date; for the present boards see the [inventory](../docs/hardware/inventory.md#board-history-of-the-two-amiga-500s).
+
 | Report | Contents |
 |---|---|
 | [`a600/`](a600/) | A600AirPrint: original package, public ADF in a clean emulator, real A600 |
