@@ -1,6 +1,6 @@
 # Changelog
 
-## v1.1 (draft, not released)
+## v1.1 (23-12-2026)
 
 ### Corrected
 - **Amiga 500 boards.** The PiStorm is in the rev. 6A and the TF536 in the rev. 5 (owner, 23-12-2026). Earlier versions said the opposite. Dated test reports are unchanged; see the board history in `docs/hardware/inventory.md`.
