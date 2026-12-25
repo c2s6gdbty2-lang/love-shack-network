@@ -45,9 +45,9 @@ The two lines at the top are the project's guiding principles. In practice they 
 | Amiga 500 rev. 6A with PiStorm ("Power500", Emu68) | Wi-Fi WPA2, AmiTCP 3.0b2 | `Retro:`, [AmigaShare:](docs/AmigaShare.md) | AmiAirPrint → IPP → printer | ✅ on Workbench 3.1. ⚠️ Under CaffeineOS, large SMB reads can be silently corrupted: [Issue 0005](docs/issues/0005-silent-smb-read-corruption-caffeineos.md) |
 | Amiga 500 rev. 5 with TerribleFire TF536 | Plipbox, AmiTCP 3.0b2 | `Retro:`, AmigaShare: | – | ✅ Plipbox. 🧪 Wodem package; the serial port of this board must be checked first |
 | Amiga 600 with Furia (68020) | 3Com 3C589D PCMCIA, Roadshow | `Retro:`, AmigaShare: | AmiAirPrint, proven in October 2026 with the earlier 68000 + Plipbox; not retested | ✅ network and files |
-| Amiga 600 with PiStorm ("Power600") | Wi-Fi, Roadshow | AmigaShare: | – | Working according to the owner; occasional freezes, cause open |
+| Amiga 600 with PiStorm ("Power600") | Wi-Fi, Roadshow | AmigaShare: | 🧪 CONDITIONAL GO: packages ready, tested in an emulator with real prints; real machine PENDING – PHYSICAL VALIDATION ([details](printing/power-machines.md)) | Working according to the owner; occasional freezes, cause open |
 | Amiga 1200 with TF1230 | Plipbox or 3Com 3C589D, AmiTCP 3.0b2 | `Retro:`, AmigaShare: | – | ✅ |
-| Amiga 1200 with PiStorm32 ("PowerAmiga") | Wi-Fi, Roadshow | AmigaShare: | – | ✅ |
+| Amiga 1200 with PiStorm32 ("PowerAmiga") | Wi-Fi, Roadshow | AmigaShare: | 🧪 CONDITIONAL GO: packages ready, tested in an emulator with real prints; real machine PENDING – PHYSICAL VALIDATION ([details](printing/power-machines.md)) | ✅ |
 | ZX Spectrum with Spectranext | Spectranext | TNFS, SFTP | – | ✅ |
 | Atari 800XL, FujiNet | Wi-Fi (FujiNet) | FujiNet | FujiNet printer → server watcher → CUPS | ✅ |
 | Commodore 64 Ultimate | Ultimate network | FTP | Ultimate printer → server spooler → CUPS | ✅ |

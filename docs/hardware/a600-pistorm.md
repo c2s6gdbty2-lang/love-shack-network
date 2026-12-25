@@ -8,6 +8,7 @@
 | Kickstart / system | 47.115, AmigaOS 3.2.3 | read from the machine 23-12-2026 |
 | Chip memory | 2 MB | read from the machine 23-12-2026 |
 | Network | Wi-Fi, Roadshow. Cold start with automatic network and `AmigaShare:` works | reported by the owner, 22/23-12-2026 |
+| Printing | package A600Power-AirPrint 1.0, CONDITIONAL GO: [tested in an emulator](../../printing/power-machines.md); on this machine PENDING – PHYSICAL VALIDATION | 25-12-2026 |
 | Diagnostics | AmiAgent, read-only | in use 23-12-2026 |
 
 ## PCMCIA CD-ROM test, 23-12-2026

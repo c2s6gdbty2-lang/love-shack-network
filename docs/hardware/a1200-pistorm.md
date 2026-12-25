@@ -8,6 +8,7 @@
 | Systems | CaffeineOS (Kickstart 45.57) and AmigaOS 3.2.3, chosen at start |
 | Display | graphics card mode through HDMI, tested at 1920 × 1080 |
 | Network | Wi-Fi, Roadshow; `AmigaShare:` read and write |
+| Printing | packages A1200Power-AirPrint-OS32 and -CAFF 1.0, CONDITIONAL GO: [tested in an emulator](../../printing/power-machines.md); on this machine PENDING – PHYSICAL VALIDATION |
 | Diagnostics | AmiAgent, read-only |
 
 | Test on the real machine | Result |

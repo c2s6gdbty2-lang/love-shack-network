@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- Printing for the Amiga 600 PiStorm and the Amiga 1200 PiStorm32 (AmigaOS 3.2.3 and CaffeineOS): three packages around the unchanged AmiAirPrint 1.2-ps1. Tested in an emulator, with three pages printed on the real printer. Status: CONDITIONAL GO; tests on the real machines are PENDING – PHYSICAL VALIDATION. See `printing/power-machines.md`. The packages are not released on GitHub yet.
+- Technical note: MultiView 47 prints in the background; closing it too early gives a blank page.
+
 ## v1.1 (23-12-2026)
 
 ### Corrected
