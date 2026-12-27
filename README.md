@@ -51,7 +51,7 @@ The two lines at the top are the project's guiding principles. In practice they 
 | ZX Spectrum with Spectranext | Spectranext | TNFS, SFTP | – | ✅ |
 | Atari 800XL, FujiNet | Wi-Fi (FujiNet) | FujiNet | FujiNet printer → server watcher → CUPS | ✅ |
 | Commodore 64 Ultimate | Ultimate network | FTP | Ultimate printer → server spooler → CUPS | ✅ |
-| THEA1200 | none | – | – | Network attempt stopped, see [project status](docs/projects/README.md) |
+| [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: | – | ✅ network and files, on a custom Workbench 3.2.3 RTG build (1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
 | Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
 
 The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.

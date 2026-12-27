@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- THEA1200 machine page (`docs/hardware/thea1200.md`): networking over the Pandory package plus a USB Ethernet adapter, a custom Workbench 3.2.3 RTG build (1280×720, 24-bit), AmiAgent read-only diagnostics, `AmigaShare:` and `RetroFiles:`. Confirmed on the real machine, December 2026.
+
+### Changed
+- THEA1200 moved from "network attempt stopped" to a working machine in the README and the inventory. The earlier ESP32 route is kept in the project status as the record of that attempt.
+- IBrowse 3.1 with AmiSSL is now confirmed on the real THEA1200. It stays commercial and is not distributed.
+
+### Not included
+- Pandory, Workbench 3.2.3, the Kickstart ROM, IBrowse, AmiSSL and Directory Opus (Magellan II): documented but not distributed. Use your own legally obtained copies.
+
 ## v1.1 (23-12-2026)
 
 ### Corrected

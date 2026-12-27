@@ -26,11 +26,13 @@ The plan: an ESP32 on a USB port of the THEA1200 as a serial modem, with PPP to 
 
 - **The cause was not found.** Whether the console's kernel lacks the driver was not measured.
 - No fault in the equipment was found. The project stopped because later USB measurements on the Mac could not be interpreted and contradicted a setup that was already known.
-- A network connection from AmigaOS on the THEA1200 was never shown to work.
+- A network connection from AmigaOS on the THEA1200 was never shown to work *over this ESP32 route*. A different route (Pandory) did work later; see the note below.
 - Our own documents first named firmware 1.0.5. That was wrong.
 - Third parties report another serial USB device working on firmware 1.0.0. We did not test that.
 
 **Lesson:** a measurement without a positive control proves little. First show that a device that should appear does appear.
+
+**Later update (December 2026): a different route worked.** The ESP32 modem was abandoned, but AmigaOS on the THEA1200 now has a network over the **Pandory** package plus a USB Ethernet adapter: `AmigaShare:` (read/write) and `RetroFiles:` (read-only), on a custom Workbench 3.2.3 RTG build. See the [THEA1200 page](../hardware/thea1200.md). The ESP32 result above is kept as the record of that earlier attempt.
 
 ## Blocked by a licence
 
@@ -38,7 +40,7 @@ The plan: an ESP32 on a USB port of the THEA1200 as a serial modem, with PPP to 
 |---|---|
 | **THEA1200 with AmigaBridge** | The AmigaBridge project has published no licence. We asked its author; there was no answer by 23-12-2026. No code, patches or images are published here. |
 | Roadshow packages (A600, PowerAmiga, Power600) | Roadshow is commercial |
-| IBrowse 3.1 with AmiSSL 6.2 | IBrowse is commercial. Emulator tests passed; not confirmed on the real machine |
+| IBrowse 3.1 with AmiSSL | IBrowse is commercial. Now confirmed on the real THEA1200 (December 2026): loads pages over HTTPS. Still not distributed — buy your own licence |
 | AWeb package for the A600 | Works on the real machine, but contains classes licensed for private use only |
 | Start floppy for CompactFlash on an A600 with Kickstart 37.299 | Contains Workbench 2.05 |
 
