@@ -14,5 +14,6 @@ Test reports are not rewritten afterwards. They name each machine as it was reco
 |---|---|
 | [`a600/`](a600/) | A600AirPrint: original package, public ADF in a clean emulator, real A600 |
 | [`a500-pistorm/`](a500-pistorm/) | AirPrintPS: public ADF in a clean emulator, real A500 rev. 5 |
+| [`thea1200/`](thea1200/) | THEA1200: networked Workbench 3.2.3 in RTG on the real machine |
 
 The emulator test harness (Amiberry IPC, keystroke and mouse helpers, snapshot and serial logger) is not part of this release yet. It still contains machine-specific paths.
