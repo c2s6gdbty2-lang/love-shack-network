@@ -93,6 +93,12 @@ Making this work required two documented fixes: a Wi-Fi driver fix and an OS 3.1
 ### [Boing Ball 1.0 for the PowerAmiga](amiga/a1200-pistorm/BoingBall/)
 A 1080p version of the classic demo, computed on the Amiga itself: 59.1 fps on the real machine. Source code only; the sound has not been listened to on real hardware.
 
+### [THEA1200: a networked Workbench 3.2.3 in RTG](amiga/thea1200/)
+A modern Amiga-1200 recreation, given a real network and a custom Workbench 3.2.3
+in RTG (1280×720, 24-bit), launched next to its original game carousel.
+- **Proven** on the real machine: network, files, RTG, AmiAgent and IBrowse over HTTPS.
+- The route that worked after the ESP32 attempt was stopped: the Pandory layer with a USB Ethernet adapter.
+
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
 One private network volume for each retro computer, in use on the real A600 and A1200.
 
@@ -120,6 +126,8 @@ amiga/a500-pistorm/  AirPrintPS package + guide (Wi-Fi and RetroMount documented
                      AmiAgent/ read-only AI diagnostics (amiagent patches, filter, installer, tests)
 amiga/a1200-pistorm/ BoingBall source
 amiga/a500-tf536/    status only (not in this release)
+amiga/thea1200/      THEA1200 install guide (networked Workbench 3.2.3 in RTG);
+                     documentation only, nothing copyrighted is distributed
 amiga/build/         build_public.py and network.example.ini
 amiga/common/tools/  icon.py (Amiga icons), asm68k.py (small 68000 assembler),
                      WiFiVraag/Geladen/VrijKB sources + build_tools.py;
