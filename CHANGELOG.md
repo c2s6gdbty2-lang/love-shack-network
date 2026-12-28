@@ -9,9 +9,18 @@
   architecture, dependencies, SMB 3.1.1 negotiation (server-confirmed), the
   Mountlist mount mechanism, the migrated server paths (`/srv/amiga/…`), the HDF
   variants and auto-mount boot chain, the read-only remount deploy method, the
-  28-12-2026 read/write/delete test results, and the diagnostic lessons (idle
-  CPU + constant timeouts → suspect a blocking protocol/handler interaction
-  first; confirm migrated paths before probing).
+  test results, and the diagnostic lessons (idle CPU + constant timeouts →
+  suspect a blocking protocol/handler interaction first; confirm migrated paths
+  before probing).
+- **Auto-mount production variants validated on the real machine (28-12-2026)**
+  for Workbench 3.2.3 RTG, Workbench 3.2.3 AGA and Workbench 3.1: clean boot (no
+  requesters), both shares auto-mounted over SMB 3.1.1 with icons, correct
+  read/write rights, AmiAgent, IBrowse and the DOpus dual lister. Documented the
+  three boot-requester pitfalls and their fixes (no `IF EXISTS` probe on a
+  pending network volume; no detached mount retry; mount *after* `LoadWB` for
+  icons and to avoid the read-only sidecar write), the Amiberry Lite = production
+  / Amiberry 8 = experimental split, and the `rexxsupport.library` fix for the
+  DOpus dual lister.
 - `THIRD_PARTY.md`: `smb2-handler` (smb2fs 53.10, GPL-2.0; bundles libsmb2) and
   `filesysbox.library` (54.10, BSD-2-Clause) with tested SHA-256 values.
 

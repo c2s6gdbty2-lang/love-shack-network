@@ -1,10 +1,11 @@
 # THEA1200: SMB2/3 network shares (smb2-handler)
 
-> Status: **structural fix validated on the real machine, 28-12-2026.** The
-> auto-mount production variant is built and deployed; its cold-boot timing and
-> stability checks are the open physical-validation items (see
-> [Status](#status-and-open-items)). This page sits next to the main
-> [THEA1200 guide](README.md), which still documents the original `smbfs` route.
+> Status: **validated on the real machine, 28-12-2026** — the auto-mount
+> production variant boots clean (no requesters) with both shares mounted,
+> correct read/write rights, AmiAgent, IBrowse and DOpus, on **three** systems:
+> Workbench 3.2.3 RTG, Workbench 3.2.3 AGA, and Workbench 3.1. This page sits
+> next to the main [THEA1200 guide](README.md), which still documents the
+> original `smbfs` route (kept as rollback).
 
 ## Why this exists
 
@@ -142,23 +143,55 @@ distinction is deliberate:
 
 | Variant | Role | Mount | Keep |
 |---|---|---|---|
-| `…RTG` (original) | production `smbfs` | auto at boot, SMB1 | ✅ rollback |
+| `LSN Workbench 3.2.3 RTG` (original) | production `smbfs` | auto at boot, SMB1 | ✅ rollback |
 | `…RTG ManualMount` | diagnostic | manual, `smbfs`, no boot wait | ✅ recovery/diagnosis |
 | `…RTG SMB2` | SMB2 manual test | manual, via *Connect SMB2* icon | validated |
-| `…RTG SMB2 Auto` | **SMB2 production** | **auto at boot, SMB 3.1.1** | new |
+| **`…RTG SMB2 Auto`** | **SMB2 production (RTG)** | **auto at boot, SMB 3.1.1** | ✅ validated |
+| **`…AGA SMB2 Auto`** | **SMB2 production (AGA)** | auto at boot, SMB 3.1.1 | ✅ validated |
+| **`LSN Netwerk Workbench SMB2 Auto`** | **SMB2 production (WB 3.1)** | auto at boot, SMB 3.1.1 | ✅ validated |
+
+The AGA and WB 3.1 variants are built from their own base HDFs with exactly the
+same injected components (handler, `filesysbox.library`, `FbxDismount`, the LSN
+scripts and the `Connect`/`Disconnect SMB2` icons); `smb2-handler` and
+`filesysbox.library` run unchanged under **Kickstart 3.1 (V40)**.
 
 The auto-mount is driven by the boot script chain:
 
-- `S:User-Startup` → `Run Execute SYS:LSN/Start` (unchanged entry point);
-- **`LSN/Start` 4.0-SMB2Auto** — waits for `bsdsocket.library` (max ~10 s),
-  starts AmiAgent, then launches the mount **detached** (`Run Execute
-  SYS:LSN/MountSMB2`) so the Workbench never blocks;
-- **`LSN/MountSMB2`** — the shared, idempotent mount core: reads the sidecar
-  password and the `LSN/Prefs/*` values, writes the two Mountlist entries and
-  `Mount`s `AmigaShare:` (r/w) and `RetroFiles:` (ro). It only mounts what is not
-  already present, so it is safe to re-run.
+- `S:User-Startup` → starts `RexxMast` (system-wide, for the DOpus dual lister),
+  then `Run Execute SYS:LSN/Start` (entry point);
+- **`LSN/Start` 4.2-SMB2Auto** — waits for `bsdsocket.library` (max ~10 s),
+  starts AmiAgent, then runs the mount **after LoadWB** (`Execute
+  SYS:LSN/MountSMB2`, inside the detached `LSN/Start`). Mounting *after* the
+  Workbench loads makes each volume announce itself with a `disk-inserted` event,
+  so it gets a backdrop icon.
+- **`LSN/MountSMB2`** — the mount core: reads the sidecar password and the
+  `LSN/Prefs/*` values, writes the two Mountlist entries and `Mount`s
+  `AmigaShare:` (r/w) and `RetroFiles:` (ro). It does **not** probe the volume
+  with `IF EXISTS` first — see the lesson below.
 - The desktop **`Connect SMB2`** / **`Disconnect SMB2`** icons remain for manual
   control.
+
+### Boot-requester pitfalls (all solved)
+
+Three different boot requesters appeared and were each traced to a cause:
+
+- **"Please insert volume AmigaShare/RetroFiles"** — caused by an `IF NOT EXISTS
+  <volume>:` idempotency probe in the mount script. On a *pending* network volume
+  (device mounted, SMB connection still coming up) that probe triggers the DOS
+  insert-volume requester. The working manual `Connect SMB2` never probed;
+  removing the probe removed the requester.
+- **A second insert-volume requester** — a leftover detached mount *retry* that
+  probed the same half-connected device. Removed; the mount now runs once.
+- **"Volume LSN-Cred is write protected"** and **missing volume icons** — both
+  came from mounting *before* `LoadWB`. Moving the mount to *after* `LoadWB`
+  (async) fixed the icons (via `disk-inserted`) and the write-protect requester
+  in one change. The sidecar volume is read-only because the USB card is
+  read-only during an emulation session.
+
+The DOpus dual lister (`LSN/opendual.rexx`) also needed `rexxsupport.library`
+added with `addlib()` — without it `delay()` failed silently and the script
+aborted, leaving a single lister. It now closes any existing listers and opens
+exactly two (`SYS:` and `RAM:`).
 
 ### Deploy mechanism
 
@@ -220,22 +253,21 @@ place:
 
 ## Status and open items
 
-**Done (host-side, deployed):** `smb2-handler` 53.10 + `filesysbox.library`
-54.10 integrated; manual SMB2 variant validated 4/4; **SMB2 Auto** variant built
-and deployed with carousel `.cfg` and Amiberry 8 `.uae`.
+**Validated on the real machine (28-12-2026):** the `SMB2 Auto` variant on all
+three systems — **Workbench 3.2.3 RTG, Workbench 3.2.3 AGA, and Workbench 3.1** —
+boots clean in one pass (no requesters), auto-mounts both shares over SMB 3.1.1
+(server-confirmed), shows both volume icons, reads fast, writes to `AmigaShare:`
+and correctly refuses `RetroFiles:`, with AmiAgent reachable, IBrowse fast and
+the DOpus dual lister. Cold start is seconds-to-mount versus the `smbfs`
+~5–6 min baseline.
 
-**Open — needs physical validation on the machine:**
+- **Amiberry Lite, from the carousel, is the production environment**; each
+  variant is directly selectable there via its own `.cfg`. A firmware restart is
+  needed once so the carousel indexes a new entry.
+- **Amiberry 8 is experimental** (its `.uae` configs); its RTG resolution
+  autoswitch renders faster but it is a testbed.
 
-- cold-start time until **both** shares are accessible, compared with the
-  `smbfs` ~5–6 min baseline (restart the firmware once so the carousel indexes
-  the new `SMB2 Auto` entry);
-- Directory Opus 5, AmiAgent, IBrowse, and read/write rights under the auto
-  variant;
-- stability across repeated restarts.
+The original images and the `ManualMount` variant are kept as rollback.
 
-**Planned after RTG validation:** the same SMB2 network implementation for the
-original Amiberry **Lite** environments — Workbench 3.2.3 RTG, Workbench 3.2.3
-AGA, and Workbench 3.1 (if `filesysbox`/`smb2-handler` run under Kickstart 3.1).
-
-The original images and the `ManualMount` variant are kept until every new
-variant is confirmed on the real machine.
+**Open:** IBrowse registration-key persistence across a hard power cycle (the USB
+card is read-only during a session) — tracked separately, not SMB2-related.
