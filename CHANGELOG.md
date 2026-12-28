@@ -1,5 +1,47 @@
 # Changelog
 
+## v1.3 (28-12-2026) – THEA1200 SMB2/3 Networking
+
+### Added
+- THEA1200 SMB2/3 networking page (`amiga/thea1200/smb2-networking.md`): the
+  structural fix for the ~5-minute `smbfs`/SMB1 mount freeze under Amiberry
+  `bsdsocket_emu`. Documents the `smb2-handler` + `filesysbox.library`
+  architecture, dependencies, SMB 3.1.1 negotiation (server-confirmed), the
+  Mountlist mount mechanism, the migrated server paths (`/srv/amiga/…`), the HDF
+  variants and auto-mount boot chain, the read-only remount deploy method, the
+  test results, and the diagnostic lessons (idle CPU + constant timeouts →
+  suspect a blocking protocol/handler interaction first; confirm migrated paths
+  before probing).
+- **Auto-mount production variants validated on the real machine (28-12-2026)**
+  for Workbench 3.2.3 RTG, Workbench 3.2.3 AGA and Workbench 3.1: clean boot (no
+  requesters), both shares auto-mounted over SMB 3.1.1 with icons, correct
+  read/write rights, AmiAgent, IBrowse and the DOpus dual lister. Documented the
+  three boot-requester pitfalls and their fixes (no `IF EXISTS` probe on a
+  pending network volume; no detached mount retry; mount *after* `LoadWB` for
+  icons and to avoid the read-only sidecar write), the Amiberry Lite = production
+  / Amiberry 8 = experimental split, and the `rexxsupport.library` fix for the
+  DOpus dual lister.
+- `THIRD_PARTY.md`: `smb2-handler` (smb2fs 53.10, GPL-2.0; bundles libsmb2) and
+  `filesysbox.library` (54.10, BSD-2-Clause) with tested SHA-256 values.
+
+### Changed
+- THEA1200 README and networking index cross-link the SMB2/3 page. The `smbfs`
+  (SMB1) route is retained as rollback.
+- README (inventory row + THEA1200 section + third-party note) and the
+  architecture overview diagram now show the THEA1200 SMB 3.1.1 route.
+- The SMB2/3 page gained installation instructions with config examples, a
+  migration guide from `smbfs` 2.22, diagnosis and rollback instructions, and an
+  explicit performance table (~5–6 min → seconds). It also states plainly that
+  the fix is operationally proven while the exact internal timeout behaviour of
+  `smbfs` 2.22 over `bsdsocket_emu` was not fully established.
+
+### Notes
+- No credentials, personal addresses or private server data are published;
+  examples use `@@PASSWORD@@` and placeholder hosts. No copyrighted software,
+  ROMs or HDF images are distributed. The original `smbfs` documentation is kept
+  as the legacy and rollback reference. No other Amiga's network implementation
+  was changed.
+
 ## v1.2 (27-12-2026) – THEA1200 Integration
 
 The THEA1200 moved from "network attempt stopped" to a fully networked machine,

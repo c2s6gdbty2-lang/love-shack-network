@@ -130,6 +130,13 @@ directory on the stick (outside the system image); the script reads the password
 from there, or asks once on the machine. In this repository such passwords are
 always written as `@@PASSWORD@@`.
 
+> **SMB2/3 update (December 2026).** The original mount uses `smbfs` (SMB1), which
+> froze the Workbench for ~5 minutes per boot under Amiberry's `bsdsocket_emu`.
+> The structural fix mounts the shares over **SMB 3.1.1** with `smb2-handler` +
+> `filesysbox.library`; it connects in seconds. See
+> [SMB2/3 network shares](smb2-networking.md). The `smbfs` route above is kept as
+> rollback.
+
 ### 5. RTG / Picasso96
 
 The RTG build runs a real Picasso96 screen, not AGA:

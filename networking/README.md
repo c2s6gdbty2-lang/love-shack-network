@@ -12,6 +12,7 @@ The solutions published here use **AmiTCP/IP 3.0b2** with a fixed address. The s
 | Topic | Page |
 |---|---|
 | RetroMount: `Retro:` over SMB | [`retromount/`](retromount/) |
+| SMB2/3 shares on the THEA1200 (smb2-handler) | [`../amiga/thea1200/smb2-networking.md`](../amiga/thea1200/smb2-networking.md) |
 | AmiTCP configuration notes | [`amitcp/`](amitcp/) |
 | Plipbox notes (MAC address, ports) | [`plipbox/`](plipbox/) |
 | Wi-Fi driver fix (upstream reference) and the WiFiLink tool | [`wifi/`](wifi/) |
