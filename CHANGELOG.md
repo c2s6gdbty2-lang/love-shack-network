@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased – THEA1200 SMB2/3 shares
+## v1.3 (28-12-2026) – THEA1200 SMB2/3 Networking
 
 ### Added
 - THEA1200 SMB2/3 networking page (`amiga/thea1200/smb2-networking.md`): the
@@ -27,6 +27,20 @@
 ### Changed
 - THEA1200 README and networking index cross-link the SMB2/3 page. The `smbfs`
   (SMB1) route is retained as rollback.
+- README (inventory row + THEA1200 section + third-party note) and the
+  architecture overview diagram now show the THEA1200 SMB 3.1.1 route.
+- The SMB2/3 page gained installation instructions with config examples, a
+  migration guide from `smbfs` 2.22, diagnosis and rollback instructions, and an
+  explicit performance table (~5–6 min → seconds). It also states plainly that
+  the fix is operationally proven while the exact internal timeout behaviour of
+  `smbfs` 2.22 over `bsdsocket_emu` was not fully established.
+
+### Notes
+- No credentials, personal addresses or private server data are published;
+  examples use `@@PASSWORD@@` and placeholder hosts. No copyrighted software,
+  ROMs or HDF images are distributed. The original `smbfs` documentation is kept
+  as the legacy and rollback reference. No other Amiga's network implementation
+  was changed.
 
 ## v1.2 (27-12-2026) – THEA1200 Integration
 

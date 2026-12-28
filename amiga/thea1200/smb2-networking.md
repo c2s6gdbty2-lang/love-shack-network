@@ -22,9 +22,29 @@ native TCP/IP stack — this mount behaved pathologically:
   it is **ROM- and OS-version independent**: not caused by 3.2.3, RTG, the
   renderer, the CPU model, or the storage card.
 
-The cause was isolated to the **`smbfs` 2.22 ↔ Amiberry `bsdsocket_emu`
-interaction over SMB1**. The structural fix is to stop using SMB1 and mount the
-shares with a real **SMB2/3 client**.
+The behaviour was isolated to the **`smbfs` 2.22 ↔ Amiberry `bsdsocket_emu`
+interaction over SMB1** by elimination: the delay is a blocking *wait* (idle
+CPU), not network latency (the server and the link are idle during it), not the
+server (Samba answers and waits), and not the ROM/OS version. The structural fix
+is to stop using SMB1 and mount the shares with a real **SMB2/3 client**.
+
+> **Proven vs. not fully established.** What is *operationally proven* is the
+> fix: SMB 3.1.1 via `smb2-handler` mounts in **seconds with no Workbench
+> freeze**, on real hardware, across three systems. What is **not** fully
+> established is the exact *internal* reason `smbfs` 2.22 idles for ~5 minutes —
+> i.e. its precise timeout/retry logic over `bsdsocket_emu`. We measured enough
+> to rule out CPU, rendering, storage, network and server, and to show it is
+> ROM-independent, but we did not reverse-engineer `smbfs`'s internal state
+> machine. This page documents the proven solution; it does not claim a verified
+> root cause inside `smbfs` 2.22.
+
+### Performance
+
+| | `smbfs` 2.22 (SMB1) | `smb2-handler` (SMB 3.1.1) |
+|---|---|---|
+| Time to both shares mounted | **~5–6 minutes** | **seconds** |
+| Workbench during mount | **frozen** (single-threaded) | responsive |
+| Protocol | NT1 (SMB1) | SMB 3.1.1 + AES-128-CMAC signing |
 
 ## The fix: smb2-handler + filesysbox
 
@@ -211,6 +231,80 @@ The SHA-256 of the written file is verified against the local build before the
 live copy is trusted. A new carousel entry only appears after a firmware restart
 (the menu indexes `Programs/` at start); an existing entry's `.cfg`/`.hdf` is
 re-read on launch.
+
+## Installation
+
+Build a networked variant from an existing LSN system HDF (your own, built as in
+the [main guide](README.md)). Nothing copyrighted is distributed here; supply
+your own AmigaOS, ROM and HDF.
+
+1. **Get the dependencies** (see [Dependencies](#dependencies) and
+   [`THIRD_PARTY.md`](../../THIRD_PARTY.md)): `smb2-handler.020`,
+   `filesysbox.library.020` (V54.10) and `FbxDismount`.
+2. **Inject** them and the LSN scripts into a copy of the base HDF with
+   `xdftool` (part of `amitools`):
+   ```sh
+   xdftool system.hdf write smb2-handler.020        L/smb2-handler
+   xdftool system.hdf write filesysbox.library.020  Libs/filesysbox.library
+   xdftool system.hdf write FbxDismount             C/FbxDismount
+   xdftool system.hdf write MountSMB2               LSN/MountSMB2
+   xdftool system.hdf write Start-SMB2Auto          LSN/Start
+   xdftool system.hdf write opendual.rexx           LSN/opendual.rexx
+   xdftool system.hdf write User-startup            S/User-startup
+   ```
+3. **Credentials** stay in the sidecar (`LSNCRED:amiga.pw`, `LSNCRED:agent-token-*`)
+   on the stick, never in the HDF.
+4. **Companion `.cfg`** next to the HDF in `Programs/` makes it a directly
+   selectable carousel entry (Amiberry Lite = production). Minimal example:
+   ```ini
+   config_description=LSN Workbench 3.2.3 AGA SMB2 Auto (47.115)
+   kickstart_rom_file=/tmp/mnt/usb0/Programs/A1200.47.115.rom
+   hardfile2=rw,dh0:/tmp/mnt/usb0/Programs/<name>.hdf,63,16,2,512,0,,uae0
+   uaehf0=hdf,rw,dh0:/tmp/mnt/usb0/Programs/<name>.hdf,63,16,2,512,0,,uae0
+   filesystem2=rw,LSNCRED:LSN-Cred:/tmp/mnt/usb0/LSN-Credentials,0
+   chipset=aga
+   bsdsocket_emu=true
+   ```
+   (The Workbench 3.1 build uses the firmware ROM instead of a 47.115 file; the
+   RTG build adds the Picasso96 / ZorroIII `gfxcard` lines from the main guide.)
+5. **Deploy** with the read-only remount shown above, verify the SHA-256, and
+   **restart the firmware once** so a new entry is indexed.
+
+## Migration from smbfs 2.22
+
+The SMB2/3 variant is additive: it reuses the existing `LSN/Prefs` values
+(`Server`, `User`, `Share`, `RetroShare`, `RetroVolume`) and the same credentials
+sidecar, so no server or credential change is needed. The differences from the
+`smbfs` boot are:
+
+- the mount handler is `L:smb2-handler` (+ `filesysbox.library`) instead of
+  `smbfs`, driven by a Mountlist entry with an `smb://` URL;
+- `LSN/Start` mounts **after `LoadWB`**, without an `IF EXISTS` volume probe (see
+  [Boot-requester pitfalls](#boot-requester-pitfalls-all-solved));
+- `RexxMast` is started for the DOpus dual lister.
+
+Keep the original `smbfs` HDFs as separate carousel entries — they are the
+rollback path and the legacy reference. The two can coexist on the stick.
+
+## Diagnosis and rollback
+
+**If a share does not appear:**
+
+- confirm the network is up (`bsdsocket.library` present) and the sidecar
+  password exists (`LSNCRED:amiga.pw`);
+- run the **`Connect SMB2`** icon by hand and read its shell output; a library
+  error there means a missing dependency, an auth error means wrong credentials;
+- check server-side that the session arrived and which protocol it negotiated:
+  ```sh
+  sudo smbstatus -S     # which shares are connected
+  sudo smbstatus -p     # protocol per session (expect SMB3_11)
+  ```
+- unmount cleanly with the **`Disconnect SMB2`** icon (`C:FbxDismount`).
+
+**Rollback:** launch the original `smbfs` carousel entry (e.g.
+`LSN Workbench 3.2.3 RTG`) or the `ManualMount` diagnostic entry. Both are left
+untouched on the stick, so rollback is just choosing a different menu entry — no
+files are overwritten.
 
 ## Test results (28-12-2026, real machine)
 

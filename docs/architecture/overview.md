@@ -24,8 +24,10 @@ flowchart LR
   A500T["Amiga 500 rev. 5<br/>TF536"] -- "Plipbox<br/>(parallel port → Ethernet)" --> LAN
   ATARI["Atari 800XL<br/>FujiNet"] -- "Wi-Fi (FujiNet)" --> LAN
   C64["C64 Ultimate"] -- "network" --> LAN
+  THEA["THEA1200<br/>Pandory, bsdsocket_emu"] -- "USB Ethernet (UE300)" --> LAN
 
   A500P -. "SMB (smbfs) → Retro:" .-> PI
+  THEA  -. "SMB 3.1.1 (smb2-handler) → AmigaShare:, RetroFiles:" .-> PI
   A600  -. "SMB (smbfs) → Retro:" .-> PI
   A500T -. "SMB (smbfs) → Retro:" .-> PI
   A500P == "IPP Print-Job (AmiAirPrint)" ==> PRN

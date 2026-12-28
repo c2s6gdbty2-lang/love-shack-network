@@ -51,7 +51,7 @@ The two lines at the top are the project's guiding principles. In practice they 
 | ZX Spectrum with Spectranext | Spectranext | TNFS, SFTP | – | ✅ |
 | Atari 800XL, FujiNet | Wi-Fi (FujiNet) | FujiNet | FujiNet printer → server watcher → CUPS | ✅ |
 | Commodore 64 Ultimate | Ultimate network | FTP | Ultimate printer → server spooler → CUPS | ✅ |
-| [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: | – | ✅ network and files, on a custom Workbench 3.2.3 RTG build (1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
+| [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: (**[SMB 3.1.1](amiga/thea1200/smb2-networking.md)** or legacy smbfs) | – | ✅ network and files, on custom Workbench 3.2.3 RTG/AGA and 3.1 builds (RTG 1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
 | Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
 
 The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.
@@ -98,6 +98,11 @@ A modern Amiga-1200 recreation, given a real network and a custom Workbench 3.2.
 in RTG (1280×720, 24-bit), launched next to its original game carousel.
 - **Proven** on the real machine: network, files, RTG, AmiAgent and IBrowse over HTTPS.
 - The route that worked after the ESP32 attempt was stopped: the Pandory layer with a USB Ethernet adapter.
+- **[SMB2/3 networking](amiga/thea1200/smb2-networking.md)** (`smb2-handler` +
+  `filesysbox`): replaces the ~5-minute `smbfs`/SMB1 mount freeze under Amiberry
+  with **SMB 3.1.1** that mounts in seconds without freezing the Workbench.
+  Validated on Workbench 3.2.3 RTG, 3.2.3 AGA and 3.1; the `smbfs` route is kept
+  as rollback.
 
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
 One private network volume for each retro computer, in use on the real A600 and A1200.
@@ -147,7 +152,7 @@ tools/               publish-check.py, the pre-publication scanner
 - **AmigaBridge code, patches or images.** Upstream has not published a licence.
 - **Kickstart ROMs or Workbench files.** Use your own legally obtained copies.
 - **Third-party binaries in git, except the MIT-licensed AmiAirPrint.**
-  - AmiTCP, plipbox.device, smbfs and WirelessManager are GPL. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
+  - AmiTCP, plipbox.device, smbfs, smb2-handler and WirelessManager are GPL; filesysbox.library is BSD. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
   - The Wi-Fi driver fix is only referenced (upstream PR #1), because its licence terms are not established.
 - **Credentials or private network data.**
   - Scripts use `@@PASSWORD@@`.
