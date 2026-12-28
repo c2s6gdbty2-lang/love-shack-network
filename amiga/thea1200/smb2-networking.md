@@ -128,10 +128,17 @@ December 2026 storage migration to the Kingston NVMe are:
 ## Variants and boot integration
 
 All variants are separate `HDF` + `.cfg` pairs in `Programs/`; the original
-images are kept untouched for rollback. One HDF can be launched two ways: the
-carousel `.cfg` (Amiberry **Lite**) or an Amiberry **8** `.uae`
-(`.Apps/AmiberryFull/Configurations/`). Amiberry 8's resolution autoswitch
-renders the 1280×720 RTG screen far faster than Lite.
+images are kept untouched for rollback. Each HDF has **two launchers**, and the
+distinction is deliberate:
+
+- **Amiberry Lite, from the firmware carousel — the production environment.**
+  Every variant must be **directly selectable** here, so each HDF ships its own
+  companion `.cfg` in `Programs/` (indexed when the firmware restarts). This is
+  the supported way to run the machine.
+- **Amiberry 8 (`AmiberryFull`) — experimental.** A matching `.uae` in
+  `.Apps/AmiberryFull/Configurations/` holds the correct configuration. Its
+  resolution autoswitch renders the 1280×720 RTG screen faster than Lite, but it
+  is a testbed, not the production path.
 
 | Variant | Role | Mount | Keep |
 |---|---|---|---|
