@@ -103,6 +103,11 @@ in RTG (1280×720, 24-bit), launched next to its original game carousel.
   with **SMB 3.1.1** that mounts in seconds without freezing the Workbench.
   Validated on Workbench 3.2.3 RTG, 3.2.3 AGA and 3.1; the `smbfs` route is kept
   as rollback.
+- **[Direct IPP printing](amiga/thea1200/airprint.md)** — text *and colour* to
+  the network printer on all three systems. Workbench 3.1 uses the reused
+  AmiAirPrint driver; Workbench 3.2.3 (AGA and RTG) uses **MintPRINT**'s V44
+  driver, because the OS 3.2 `printer.device` needs a V44 PED that the OS-3.1
+  AmiAirPrint driver lacks (which caused an "Error 988" blank page for colour).
 
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
 One private network volume for each retro computer, in use on the real A600 and A1200.

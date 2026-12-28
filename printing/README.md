@@ -5,6 +5,8 @@ All routes end at one network printer. The tested printer is a Brother MFC-L8390
 | Source | Route | Format | Status |
 |---|---|---|---|
 | Amiga A600 (October 2026 configuration), A500 PiStorm | any program → `PRT:` → printer.device 39.6 → AirPrint driver → airprint.device → AmiTCP → **IPP Print-Job directly to the printer** | `image/pwg-raster` | ✅ both machines |
+| THEA1200 Workbench 3.1 | same AmiAirPrint route over `bsdsocket_emu` | `image/pwg-raster` | ✅ text + colour ([THEA1200 printing](../amiga/thea1200/airprint.md)) |
+| THEA1200 Workbench 3.2.3 (AGA, RTG) | any program → `PRT:` → printer.device 47.3 → **MintPRINT V44** driver → `bsdsocket_emu` → **IPP Print-Job** | PWG Raster / JPEG | ✅ text + colour (OS 3.2 needs the V44 PED; the pre-V44 AirPrint driver fails graphics here) |
 | Atari 800XL | FujiNet printer emulation → PDF at `GET /print` → watcher on the server → CUPS → IPP | PDF | ✅ |
 | C64 Ultimate | printer emulation → PNG on USB → FTP → spooler on the server → CUPS → IPP | PNG | ✅ |
 | C64 Meatloaf | PDF on the SD card → HTTP → repair → CUPS | PDF | 🛠️ |
