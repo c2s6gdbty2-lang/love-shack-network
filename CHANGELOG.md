@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.4 (28-12-2026) – THEA1200 direct IPP printing
+
+Text **and colour** printing straight to the network printer on all three
+THEA1200 systems (Workbench 3.1, 3.2.3 AGA, 3.2.3 RTG), validated on the real
+machine.
+
+### Added
+- THEA1200 printing page (`amiga/thea1200/airprint.md`): the two-driver setup and
+  why it is needed. Workbench 3.1 reuses the byte-identical **AmiAirPrint**
+  1.2-ps1 driver (A500/A600); Workbench 3.2.3 uses **MintPRINT**'s **V44** driver.
+- Documents the OS 3.2 `printer.device` **PED version** change (43 → 44): a
+  pre-V44 driver prints text but its graphic dump is rejected under OS 3.2
+  (the "Error 988" blank-page colour failure, reproduced on AGA *and* RTG, so not
+  an RTG issue; working on Workbench 3.1 with the same driver). Resolved by
+  **reusing MintPRINT's existing V44 driver — no new driver development.**
+- `THIRD_PARTY.md`: MintPRINT 1.4.2 (driver 41.23, MIT © Darren Banfi), with
+  source (GitHub + Aminet) and tested SHA-256 values for both bundled drivers.
+- A THEA-specific AmiAirPrint installer (`THEA1200AirPrint`) that allows
+  `printer.device` v39 and v47, drops the Plipbox/AmiTCP checks, and adds
+  self-contained diagnosis (`ControleerPrinter`) and rollback (`Verwijderen`).
+
+### Changed
+- README THEA1200 section lists the direct-IPP printing route.
+- The existing OS 3.1 AmiAirPrint installations (A500, A600) are preserved
+  unchanged; no new driver was developed.
+
+### Notes
+- No credentials, personal addresses or private server data published (examples
+  use placeholder hosts). Third-party drivers are documented, not shipped;
+  licences (AmiAirPrint MIT, MintPRINT MIT) and sources are in `THIRD_PARTY.md`.
+
 ## v1.3 (28-12-2026) – THEA1200 SMB2/3 Networking
 
 ### Added
