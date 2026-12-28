@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased – THEA1200 SMB2/3 shares
+
+### Added
+- THEA1200 SMB2/3 networking page (`amiga/thea1200/smb2-networking.md`): the
+  structural fix for the ~5-minute `smbfs`/SMB1 mount freeze under Amiberry
+  `bsdsocket_emu`. Documents the `smb2-handler` + `filesysbox.library`
+  architecture, dependencies, SMB 3.1.1 negotiation (server-confirmed), the
+  Mountlist mount mechanism, the migrated server paths (`/srv/amiga/…`), the HDF
+  variants and auto-mount boot chain, the read-only remount deploy method, the
+  28-12-2026 read/write/delete test results, and the diagnostic lessons (idle
+  CPU + constant timeouts → suspect a blocking protocol/handler interaction
+  first; confirm migrated paths before probing).
+- `THIRD_PARTY.md`: `smb2-handler` (smb2fs 53.10, GPL-2.0; bundles libsmb2) and
+  `filesysbox.library` (54.10, BSD-2-Clause) with tested SHA-256 values.
+
+### Changed
+- THEA1200 README and networking index cross-link the SMB2/3 page. The `smbfs`
+  (SMB1) route is retained as rollback.
+
 ## v1.2 (27-12-2026) – THEA1200 Integration
 
 The THEA1200 moved from "network attempt stopped" to a fully networked machine,
