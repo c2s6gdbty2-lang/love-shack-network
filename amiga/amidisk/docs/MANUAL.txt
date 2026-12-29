@@ -1,0 +1,112 @@
+LSN AmiDisk 1.0 - manual
+========================
+
+Status: CONDITIONAL GO. Tested in emulation only.
+Tests on real hardware still have to be done.
+
+AmiDisk lets you use ADF disk images as if they were
+real floppy disks. The ADF files themselves are never
+modified.
+
+INSTALLING
+  Double-click Installeer (the installer) and confirm.
+  Then:
+  - Workbench: double-click an ADF file. On AmigaOS
+    3.2, choose Window, Show, All Files if you do not
+    see it.
+  - Directory Opus 5: double-click an ADF file.
+    Restart DOpus once after installing.
+  - Or open AmiDisk itself.
+  AmiDisk also runs without installing it.
+  Requirements: Kickstart 2.04 or higher, any 68000
+  or better, a screen of at least 640x200.
+  For Dutch texts, delete the file "English" before
+  you start Installeer.
+
+THE WINDOW
+  Choose a source on the left: AmigaShare, RetroFiles,
+  Local or the disk in a drive. The first two are the
+  network volumes of the Love Shack Network; use
+  Local, or type any path. Double-click an ADF to
+  mount it. Then double-click a program to start it.
+  Find      type part of a name and press Return.
+            Without a library index this searches the
+            folder set in ENVARC:AmiDisk/Lokaal
+  Next      next disk of a set, in the same drive
+  Eject     removes the disk
+  Info      what kind of disk is this?
+  Boot      start the Amiga from this disk
+  There are four drives: DA0: to DA3:.
+
+THREE WAYS TO USE A DISK
+  1. Mount. You see the files and programs start from
+     Workbench. For normal AmigaDOS disks.
+  2. Boot from a RAM disk. For disks that want to
+     boot themselves but use AmigaDOS. Needs 1.2 MB
+     of free memory. Switch the Amiga off and on
+     afterwards to boot normally again.
+  3. Boot from DF0:. For games that drive the floppy
+     hardware directly.
+
+  *** WARNING ***
+  On a real Amiga, way 3 WRITES THE ADF TO THE FLOPPY
+  DISK OR GOTEK IMAGE IN DF0:. EVERYTHING ALREADY ON
+  THAT DISK OR IN THAT GOTEK IMAGE IS DESTROYED AND
+  CANNOT BE RECOVERED. Use an empty disk or a blank
+  Gotek image. AmiDisk asks twice before it writes.
+  *** WARNING ***
+
+  Under UAE/Amiberry (THEA1200) nothing is
+  overwritten: the emulator puts copies of the whole
+  set in DF0: to DF3:. It stores them as AmiDisk0.adf
+  to AmiDisk3.adf in a folder shared with the host.
+
+  Info tells you which way fits. If none works, look
+  for a WHDLoad version.
+
+SAVING
+  Disks are write protected. If a program wants to
+  save to its disk, choose Disk, Mount as working
+  copy. The copy goes to SYS:AmiDisk-Werkkopie and
+  may be changed. The original stays as it is.
+
+NETWORK GONE?
+  A disk that was copied to memory keeps working.
+  Otherwise the program waits until the connection is
+  back. Local ADFs always work.
+
+WHAT THE INSTALLER CHANGES
+  - a drawer SYS:LSN-AmiDisk
+  - settings in ENVARC:AmiDisk
+  - an icon ENVARC:Sys/def_adf.info
+  - AmigaOS 3.2: turns on DefIcons (part of the
+    system) through a script in WBStartup
+  - Workbench 2.x/3.1: AmiDisk-Klik in WBStartup. It
+    shows Workbench a virtual icon for ADF files and
+    writes nothing to disk
+  - Directory Opus 5, if found: one file type
+
+REMOVING
+  Double-click Verwijderen (the uninstaller) in the
+  drawer LSN-AmiDisk. It restores everything. ADF
+  files and working copies are kept.
+
+PROBLEMS
+  Menu AmiDisk, Diagnostics. The report is written to
+  T:AmiDisk-Diagnose.txt.
+
+SHELL
+  AmiDisk <file> CLI [RW]   mount [as working copy]
+  AmiDisk LIST              show the drives
+  AmiDisk EJECT <DA0|ALL>   eject
+  AmiDisk INFO <file>       what kind of disk?
+  AmiDisk BOOTRAM <file> YES
+  AmiDisk BOOTUAE <file> YES
+  AmiDisk WRITEFLOPPY <file> YES
+      ERASES the disk or Gotek image in DF0: and does
+      not ask again!
+
+LICENCE
+  Copyright (c) 2026 Erik Vermeer - Love Shack
+  Network. Program: MIT, see the file LICENSE.
+  This manual: CC BY 4.0.

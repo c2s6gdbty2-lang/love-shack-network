@@ -1,0 +1,4 @@
+; AmiDisk-profiel A600-Furia. Cache: AUTO = van het netwerk eerst naar het geheugen als er ruimte is.
+Cache=AUTO
+Bron1=AmigaShare:
+Bron2=RetroFiles:

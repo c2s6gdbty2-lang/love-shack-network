@@ -1,5 +1,28 @@
 # Changelog
 
+## LSN AmiDisk 1.0, pre-release (29-12-2026) – CONDITIONAL GO
+
+**Tested in emulation only: 180 of 180 core tests passed, on 12 profiles.
+Validation on physical hardware still has to take place.** The stable release
+follows after that.
+
+### Added
+- `amiga/amidisk/`: LSN AmiDisk 1.0. Opens ADF disk images with a double click
+  from Workbench 3.1 and 3.2.3, Directory Opus 5 or its own window. Mounts up to
+  four disks, swaps the disks of a set, starts programs and boots disks.
+- `amiga/lsnadf-device/`: `lsnadf.device` 1.0, the disk driver, as a separate
+  component with its own version and technical documentation.
+- Installer and uninstaller, English and Dutch texts, manual, test report and
+  licence overview.
+
+### Changed
+- Machine inventory: there are exactly two Amiga 600s, the Furia and the
+  Power600. There is no separate standard Amiga 600.
+
+### Warning
+- Writing an ADF to a floppy disk or Gotek image **destroys everything already
+  on it**.
+
 ## v1.4 (28-12-2026) – THEA1200 direct IPP printing
 
 Text **and colour** printing straight to the network printer on all three
