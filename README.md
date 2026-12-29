@@ -54,6 +54,8 @@ The two lines at the top are the project's guiding principles. In practice they 
 | [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: (**[SMB 3.1.1](amiga/thea1200/smb2-networking.md)** or legacy smbfs) | – | ✅ network and files, on custom Workbench 3.2.3 RTG/AGA and 3.1 builds (RTG 1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
 | Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
 
+**New, 🧪 emulator-tested:** [LSN AmiDisk](amiga/amidisk/) opens ADF disk images with a double click on all these Amigas. CONDITIONAL GO; not yet validated on real hardware.
+
 The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.
 
 **What did not work** is described too: see [project status, including failed and stopped projects](docs/projects/README.md).
@@ -109,6 +111,12 @@ in RTG (1280×720, 24-bit), launched next to its original game carousel.
   driver, because the OS 3.2 `printer.device` needs a V44 PED that the OS-3.1
   AmiAirPrint driver lacks (which caused an "Error 988" blank page for colour).
 
+### [LSN AmiDisk 1.0 (pre-release): ADF disk images with a double click](amiga/amidisk/)
+Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its own window. Kickstart 2.04 and up, any 68000 or better.
+- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. **Validation on physical hardware still has to take place.**
+- ⚠️ **Writing to a floppy or Gotek image destroys everything already on it.**
+- Includes its own disk driver, [`lsnadf.device`](amiga/lsnadf-device/), as a separate component.
+
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
 One private network volume for each retro computer, in use on the real A600 and A1200.
 
@@ -118,8 +126,10 @@ One private network volume for each retro computer, in use on the real A600 and 
 |---|---|
 | `A600AirPrint-public.adf` | A600AirPrint 1.0. The printer address is a placeholder; rebuild the image with [`amiga/build/build_public.py`](amiga/build/), or set the address after installation. |
 | `AirPrintPS-public.adf` | AirPrintPS 1.0, direct route only. Same configuration method. |
+| `LSN-AmiDisk-1.0.lha`, `LSN-AmiDisk-1.0.adf` | LSN AmiDisk 1.0, **pre-release**, tested in emulation only. English and Dutch. |
+| `lsnadf.device-1.0.lha` | The AmiDisk disk driver on its own, with its programming documentation. |
 
-The images contain only this project's files plus the MIT-licensed AmiAirPrint binaries. They contain **no** Workbench files, ROMs, TCP/IP stack or credentials.
+The two printing images contain only this project's files plus the MIT-licensed AmiAirPrint binaries. The AmiDisk files contain only this project's own programs, with the public-domain runtime libnix. They contain **no** Workbench files, ROMs, TCP/IP stack or credentials.
 
 ## Repository layout
 
@@ -138,6 +148,8 @@ amiga/a1200-pistorm/ BoingBall source
 amiga/a500-tf536/    status only (not in this release)
 amiga/thea1200/      THEA1200 install guide (networked Workbench 3.2.3 in RTG);
                      documentation only, nothing copyrighted is distributed
+amiga/amidisk/       LSN AmiDisk: source, manual, test report (pre-release)
+amiga/lsnadf-device/ lsnadf.device, the AmiDisk disk driver: source and documentation
 amiga/build/         build_public.py and network.example.ini
 amiga/common/tools/  icon.py (Amiga icons), asm68k.py (small 68000 assembler),
                      WiFiVraag/Geladen/VrijKB sources + build_tools.py;
@@ -166,7 +178,7 @@ tools/               publish-check.py, the pre-publication scanner
 
 ## Language
 
-The Amiga scripts and their on-screen texts are **Dutch**. They are the exact files that were tested on real hardware, and they are deliberately not translated. The documentation is in English and explains every message.
+The Amiga scripts and their on-screen texts are **Dutch**. They are the exact files that were tested on real hardware, and they are deliberately not translated. LSN AmiDisk is an exception: it has English and Dutch texts. The documentation is in English and explains every message.
 
 ## Licence
 

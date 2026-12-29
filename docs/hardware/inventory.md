@@ -22,6 +22,8 @@
 
 The Amiga 500 Chicken Lips and the Amiga 500 Plus are two different machines.
 
+**There are exactly two Amiga 600s: the Furia and the Power600** (owner, 29-12-2026). There is no separate standard Amiga 600. Older pages describe a stock 68000 Amiga 600: that is the Furia machine before it got its accelerator.
+
 ## Board history of the two Amiga 500s
 
 On 23-12-2026 the owner stated: the **PiStorm is in the Rev. 6A** and the **TF536 is in the Rev. 5**. Until v1.0 this repository described it the other way round.

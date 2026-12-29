@@ -1,0 +1,70 @@
+LSN AmiDisk 1.0 - handleiding
+=============================
+
+AmiDisk laat je ADF-diskimages gebruiken alsof het
+gewone diskettes zijn. De ADF-bestanden zelf worden
+nooit gewijzigd.
+
+INSTALLEREN
+  Dubbelklik op Installeer en bevestig. Daarna:
+  - Workbench: dubbelklik op een ADF-bestand. Zie je
+    het bestand niet? Kies in het menu Window: Show,
+    All Files.
+  - Directory Opus 5: dubbelklik op een ADF-bestand.
+    Start DOpus na de installatie een keer opnieuw.
+  - Of open AmiDisk zelf.
+  AmiDisk werkt ook zonder installatie, rechtstreeks
+  vanaf AmigaShare.
+
+HET VENSTER
+  Links kies je een bron: AmigaShare, RetroFiles,
+  Lokaal of de schijf in een drive. Dubbelklik op een
+  ADF om hem aan te melden. Dubbelklik daarna op een
+  programma om het te starten.
+  Zoek      typ een deel van de naam en druk Return
+  Volgende  volgende schijf van een spel, zelfde drive
+  Uitwerpen haalt de schijf weg
+  Info      wat voor schijf is dit?
+  Booten    de Amiga vanaf deze schijf starten
+  Er zijn vier drives: DA0: tot en met DA3:.
+
+DRIE MANIEREN OM EEN SCHIJF TE GEBRUIKEN
+  1. Aanmelden. De bestanden zijn zichtbaar en
+     programma's starten vanaf Workbench. Werkt met
+     gewone AmigaDOS-schijven.
+  2. Booten vanaf een RAM-schijf. Voor schijven die
+     zelf willen opstarten maar AmigaDOS gebruiken.
+     Zet de Amiga daarna even uit om weer gewoon op
+     te starten.
+  3. Booten vanaf DF0:. Voor spellen die de diskdrive
+     rechtstreeks aansturen. Op een echte Amiga wordt
+     de ADF op een diskette of een leeg Gotek-image
+     geschreven. ALLES daarop wordt gewist. Op de
+     THEA1200 hoeft dat niet: die legt de schijf zelf
+     in DF0:.
+  Info zegt welke manier past. Lukt het niet, zoek
+  dan een WHDLoad-versie.
+
+BEWAREN
+  Schijven zijn beveiligd. Wil een programma opslaan
+  op de diskette, kies dan in het menu Schijf: Als
+  werkkopie aanmelden. Er komt een kopie in
+  SYS:AmiDisk-Werkkopie; die mag gewijzigd worden.
+
+NETWERK WEG?
+  Een schijf die helemaal in het geheugen staat,
+  blijft gewoon werken. Anders wacht het programma
+  tot de verbinding terug is. Lokale ADF's werken
+  altijd: kies Lokaal of typ een pad.
+
+VERWIJDEREN
+  Dubbelklik op Verwijderen in de lade LSN-AmiDisk.
+  Workbench en DOpus staan daarna weer zoals ervoor.
+
+PROBLEMEN
+  Menu AmiDisk, Diagnose. Het verslag staat in
+  T:AmiDisk-Diagnose.txt.
+
+LICENTIE
+  Copyright (c) 2026 Erik Vermeer - Love Shack
+  Network. Programma: MIT. Handleiding: CC BY 4.0.

@@ -48,6 +48,7 @@
 
 ## Original work in this repository (MIT; documentation and photos CC BY 4.0)
 
+- **LSN AmiDisk** and its driver **lsnadf.device**, Copyright (c) 2026 Erik Vermeer – Love Shack Network. Sources in git, binaries in the releases. AmiDisk and its installer contain libnix (public domain); the driver and AmiDisk-Klik link no library. Checked in the linker maps on 29-12-2026: see [the licence overview](amiga/amidisk/docs/LICENCES.md).
 - **Scripts**: Controle, Installeer, Verwijderen, ControleerPrinter, TestTekst, TestGrafiek, Inventaris, Hulp/*, LeesMij.
 - **Tools**:
   - CRCLijst, binary plus `crclijst.c` source;
