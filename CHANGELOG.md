@@ -1,5 +1,14 @@
 # Changelog
 
+## LSN AmiDisk: feature freeze (30-12-2026)
+
+Documentation only; the release files did not change.
+- Added a [roadmap](amiga/amidisk/ROADMAP.md): feature freeze, known faults, and Direct Game Boot as a deferred idea.
+- Added a [validation protocol](amiga/amidisk/docs/VALIDATION.md) that separates results on real machines from results in emulation.
+- First use on a classic Amiga: the Amiga 600 Furia with Workbench 3.1.
+- **Corrected:** three emulation profiles used another Kickstart than the real machine. The compatibility page now says so.
+- **Known fault:** on CaffeineOS the double click on an ADF does not work.
+
 ## LSN AmiDisk 1.0.1, pre-release – CONDITIONAL GO
 
 - **Fixed:** on AmigaOS 3.2 systems without their own `deficons.prefs`, the installer wrote one with a wrong structure. A double click on an ADF then showed *Execute a file*. Installing 1.0.1 over 1.0 repairs it. Only the installer changed.

@@ -1,6 +1,6 @@
 # LSN AmiDisk 1.0.1: test report
 
-30-12-2026. Emulation (Amiberry 8.3 on a Raspberry Pi 5) and **one physical machine, a THEA1200**. Verdict: **CONDITIONAL GO**; classic Amigas still have to be validated.
+30-12-2026. Emulation (Amiberry 8.3 on a Raspberry Pi 5) and **two physical machines**. Verdict: **CONDITIONAL GO**; the validation of the classic Amigas is not complete. The copy in the 1.0.1 release files is older than this page.
 
 ## Physical test: THEA1200, Workbench 3.2.3 RTG, 30-12-2026
 
@@ -19,6 +19,17 @@ Done by the owner, with ADF files on an SMB2 share (smb2-handler).
 | Double-click in Directory Opus 5 | ✅ |
 | Three disks mounted at once | ✅ |
 | Uninstall, network loss | not tested on this machine |
+
+## Second physical machine: Amiga 600 Furia, Workbench 3.1, 30-12-2026
+
+68020, Kickstart 40.63, Workbench 40.42, ADF files on two SMB shares (`smbfs`, Roadshow). Shown on the owner's photos: installed, two disks mounted at once with `lsnadf.device`, search, contents listed, disk icon on Workbench, diagnostics right. The owner reports it as tested and in use. Which other steps were done is not recorded; see [VALIDATION.md](VALIDATION.md).
+
+## Added after the release: CaffeineOS and the Power600 system, in emulation
+
+| System | Install | How DefIcons classifies an ADF | Uninstall |
+|---|---|---|---|
+| Power600 (AmigaOS 3.2.3) | ✅ | ✅ `adf` | ✅ system identical file by file |
+| CaffeineOS | ✅ | ❌ `project`: its own `deficons.prefs` has no `.adf` entry, so **the double click does not work** | ✅ system identical file by file |
 
 ## What changed in 1.0.1
 
@@ -55,7 +66,7 @@ These ran on one or more profiles, some of them with an earlier build of the sam
 
 ## Not tested
 
-- **Classic Amigas**, including real floppy drives and Gotek drives
+- **Other classic Amigas**, real floppy drives and Gotek drives
 - PiStorm/Emu68 itself
 - HD images (1.76 MB), WHDLoad
 - Mouse operation on Workbench 2.x and CaffeineOS
