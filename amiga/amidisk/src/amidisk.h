@@ -35,8 +35,8 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdarg.h>
-#define VERSIE "1.0"
-#define DATUM "29.12.2026"
+#define VERSIE "1.0.3"
+#define DATUM "30.12.2026"
 #define MAXPAD 512
 #define ND 4
 extern int engels;

@@ -3,7 +3,7 @@
 /* setup.c - Installeer / Verwijderen voor AmiDisk. Alles wat gewijzigd wordt staat in ENVARC:AmiDisk en is terug te draaien. MIT.
  * Vanuit Workbench: het icoon Installeer of Verwijderen. Shell: Setup [VERWIJDER] [JA] [DOEL=map] [MACHINE=naam] [GEENWB] [GEENDOPUS] */
 #include "amidisk.h"
-const char ver[] = "$VER: AmiDisk-Setup 1.0.1 (30.12.2026) Love Shack Network";
+const char ver[] = "$VER: AmiDisk-Setup " VERSIE " (" DATUM ") Love Shack Network";
 int engels; static int stil, geenwb, geendopus; static char doel[200] = "SYS:LSN-AmiDisk", machine[40], logt[3000];
 static void zeg(const char *f, ...) { char b[400]; int n; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); if (Output()) Printf("%s\n", (LONG)b); n = strlen(logt); if (n + strlen(b) + 2 < sizeof logt) { strcat(logt, b); strcat(logt, "\n"); } }
 static int vraag(const char *t, const char *k) { struct EasyStruct e = { sizeof e, 0, "LSN AmiDisk", "%s", (STRPTR)k }; if (stil) return 1; return EasyRequest(NULL, &e, NULL, (LONG)t); }
@@ -31,20 +31,49 @@ static int icoon(const char *van, const char *naar, const char *tool) { struct D
 static void deficons_prefs(void) { static const UBYTE d[] = { 0,0,3,0xF3, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,10, 0,0,3,0xEA, 0,0,0,10,
     'p','r','o','j','e','c','t',0, 0, 1,'a','d','f',0, 5,'#','?','.','a','d','f',0, 0, 't','o','o','l',0, 1,0,0,4,0,0,3,0xF3, 0, 2,0, 0, 0,0,3,0xF2 }; typedef char d_klopt[sizeof d == 76 ? 1 : -1];
   if (schrijf("ENVARC:deficons.prefs", d, sizeof d) && schrijf("ENV:deficons.prefs", d, sizeof d)) inst("Gezet_prefs", "1"); }
+/* Heeft het systeem een eigen deficons.prefs zonder .adf (CaffeineOS bijvoorbeeld), dan komt er precies een regel bij, vooraan onder project.
+ * Alleen bij de bekende opbouw; anders blijft het bestand zoals het is. Het origineel gaat naar ENVARC:AmiDisk/deficons.oud. */
+#define DP "ENVARC:deficons.prefs"
+#define DPMAX 16384
+static const UBYTE adfregel[13] = { 'a','d','f',0, 5,'#','?','.','a','d','f',0, 0 };
+static ULONG lang(const UBYTE *p) { return (ULONG)p[0] << 24 | (ULONG)p[1] << 16 | (ULONG)p[2] << 8 | p[3]; }
+static void zet(UBYTE *p, ULONG v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
+static LONG laad(const char *p, UBYTE *b) { BPTR f = Open((STRPTR)p, MODE_OLDFILE); LONG n; if (!f) return 0; n = Read(f, b, DPMAX); Close(f); return n < 0 || n >= DPMAX - 16 ? 0 : n; }
+static int bekend(const UBYTE *b, LONG n) { return n >= 48 && !(n & 3) && lang(b) == 0x3F3 && !lang(b + 4) && lang(b + 8) == 1 && !lang(b + 12) && !lang(b + 16) && lang(b + 20) == lang(b + 28) && lang(b + 24) == 0x3EA && n == 36 + 4 * (LONG)lang(b + 28) && lang(b + n - 4) == 0x3F2 && !memcmp(b + 32, "project\0\0\1", 10); }
+static int kent_adf(const UBYTE *b, LONG n) { LONG i; for (i = 32; i + 3 <= n; i++) if (!strncasecmp((const char *)b + i, "adf", 3)) return 1; return 0; }
+static LONG met_adf(UBYTE *b, LONG n) { LONG c = n - 36, d = (c + 13 + 3) & ~3; memmove(b + 42 + 13, b + 42, c - 10); memcpy(b + 42, adfregel, 13); memset(b + 32 + c + 13, 0, d - c - 13); zet(b + 20, d / 4); zet(b + 28, d / 4); zet(b + 32 + d, 0x3F2); return 36 + d; }
+static int deficons_adf(void) {          /* 1 = DefIcons kent .adf */
+  static UBYTE b[DPMAX]; LONG n; char v[8];
+  if (!er(DP)) { deficons_prefs(); return er(DP); }
+  n = laad(DP, b); if (n == 84 && lees("Gezet_prefs", v, sizeof v)) { deficons_prefs(); return 1; }        /* het foute bestand van 1.0 */
+  if (n && kent_adf(b, n)) return 1;
+  if (!bekend(b, n) || !kop(DP, "ENVARC:AmiDisk/deficons.oud")) return 0;
+  n = met_adf(b, n); if (!schrijf(DP, b, n)) { kop("ENVARC:AmiDisk/deficons.oud", DP); return 0; }
+  inst("Gezet_adfregel", "1"); schrijf("ENV:deficons.prefs", b, n); return 1;
+}
+static void deficons_terug(void) {      /* onze regel weer weg; is het bestand verder ongewijzigd, dan komt het origineel letterlijk terug */
+  static UBYTE b[DPMAX], o[DPMAX]; LONG n = laad(DP, b), m = laad("ENVARC:AmiDisk/deficons.oud", o), c, d;
+  if (!n) return;
+  if (bekend(o, m) && met_adf(o, m) == n && !memcmp(b, o, n)) { kop("ENVARC:AmiDisk/deficons.oud", DP); kop(DP, "ENV:deficons.prefs"); return; }
+  if (!bekend(b, n) || memcmp(b + 42, adfregel, 13)) return;
+  c = n - 36 - 13; d = (c + 3) & ~3; memmove(b + 42, b + 55, c - 10); memset(b + 32 + c, 0, d - c); zet(b + 20, d / 4); zet(b + 28, d / 4); zet(b + 32 + d, 0x3F2);
+  if (schrijf(DP, b, 36 + d)) schrijf("ENV:deficons.prefs", b, 36 + d);
+}
+static int van_ons(const char *icoonpad) { struct DiskObject *o = GetDiskObject((STRPTR)icoonpad); int r = 0; if (o) { r = o->do_DefaultTool && strstr(o->do_DefaultTool, "AmiDisk") != NULL; FreeDiskObject(o); } return r; }
 static void workbench(const char *prog) {
-  int di = FindPort("DEFICONS") != NULL;
+  int di = FindPort("DEFICONS") != NULL, k = 1;
   map("ENVARC:Sys");
-  if (er("ENVARC:Sys/def_adf.info") && !er("ENVARC:AmiDisk/def_adf.info")) { kop("ENVARC:Sys/def_adf.info", "ENVARC:AmiDisk/def_adf.info"); }
-  if (icoon("PROGDIR:Iconen/def_adf", "ENVARC:Sys/def_adf", prog) && icoon("PROGDIR:Iconen/def_adf", "ENV:Sys/def_adf", prog)) { inst("Gezet_adf", "1"); if (di) zeg(T("  Workbench: dubbelklik op ADF (via DefIcons)", "  Workbench: double click on ADF (through DefIcons)")); }
-  { char v[8]; if (lees("Gezet_prefs", v, sizeof v)) deficons_prefs(); }        /* eigen bestand van een vorige versie vernieuwen */
+  if (er("ENVARC:Sys/def_adf.info") && !er("ENVARC:AmiDisk/def_adf.info") && !van_ons("ENVARC:Sys/def_adf")) { kop("ENVARC:Sys/def_adf.info", "ENVARC:AmiDisk/def_adf.info"); }
+  if (icoon("PROGDIR:Iconen/def_adf", "ENVARC:Sys/def_adf", prog) && icoon("PROGDIR:Iconen/def_adf", "ENV:Sys/def_adf", prog)) inst("Gezet_adf", "1");
+  if (di || IconBase->lib_Version >= 44) k = !er("C:DefIcons") && !di ? 1 : deficons_adf();
+  if (di) zeg(k ? T("  Workbench: dubbelklik op ADF (via DefIcons)", "  Workbench: double click on ADF (through DefIcons)") : T("  Workbench: DefIcons kent .adf niet; open ADF's via AmiDisk", "  Workbench: DefIcons does not know .adf; open ADFs through AmiDisk"));
   if (di) return;
   /* Workbench 2.x/3.1: AmiDisk-Klik geeft ADF's een virtueel icoon */
   if (IconBase->lib_Version < 44) { if (kop("PROGDIR:AmiDisk-Klik", "SYS:WBStartup/AmiDisk-Klik") && kop("PROGDIR:Iconen/AmiDisk-Klik.info", "SYS:WBStartup/AmiDisk-Klik.info") && icoon("PROGDIR:Iconen/def_adf", "ENVARC:AmiDisk/adf", prog) && icoon("PROGDIR:Iconen/def_adf", "ENV:AmiDisk/adf", prog)) { BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE); inst("Gezet_klik", "1");
       if (FindPort("AMIDISK-KLIK") || SystemTags("SYS:WBStartup/AmiDisk-Klik", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) == -1) { Close(n); Close(m); } zeg(T("  Workbench: dubbelklik op ADF (AmiDisk-Klik in WBStartup)", "  Workbench: double click on ADF (AmiDisk-Klik in WBStartup)")); } return; }
   /* AmigaOS 3.5+: DefIcons hoort bij het systeem maar staat vaak uit */
   if (!er("C:DefIcons")) { zeg(T("  Workbench: geen DefIcons; open ADF's via AmiDisk of DOpus", "  Workbench: no DefIcons; open ADFs through AmiDisk or DOpus")); return; }
-  if (!er("ENVARC:Sys/deficons.prefs") && !er("ENVARC:deficons.prefs")) deficons_prefs();
-  if (kop("PROGDIR:Iconen/AmiDisk-DefIcons.info", "SYS:WBStartup/AmiDisk-DefIcons.info") && schrijf("SYS:WBStartup/AmiDisk-DefIcons", "C:DefIcons >NIL:\n", 17)) { inst("Gezet_deficons", "1"); { BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE); if (SystemTags("C:DefIcons", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) == -1) { Close(n); Close(m); } } zeg(T("  Workbench: dubbelklik op ADF (DefIcons ingeschakeld in WBStartup)", "  Workbench: double click on ADF (DefIcons enabled in WBStartup)")); }
+  if (kop("PROGDIR:Iconen/AmiDisk-DefIcons.info", "SYS:WBStartup/AmiDisk-DefIcons.info") && schrijf("SYS:WBStartup/AmiDisk-DefIcons", "C:DefIcons >NIL:\n", 17)) { inst("Gezet_deficons", "1"); { BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE); if (SystemTags("C:DefIcons", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) == -1) { Close(n); Close(m); } } zeg(k ? T("  Workbench: dubbelklik op ADF (DefIcons ingeschakeld in WBStartup)", "  Workbench: double click on ADF (DefIcons enabled in WBStartup)") : T("  Workbench: DefIcons kent .adf niet; open ADF's via AmiDisk", "  Workbench: DefIcons does not know .adf; open ADFs through AmiDisk")); }
 }
 static void be32(UBYTE *p, ULONG v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
 static int dopus_map(char *u) { static const char *w[] = { "DOpus5:Filetypes", "SYS:DOpus5/Filetypes", "SYS:Opus5/Filetypes", "Work:DOpus5/Filetypes", "SYS:Programs/DOpus5/Filetypes", NULL }; int i; for (i = 0; w[i]; i++) { if (i == 0) { struct DosList *d = LockDosList(LDF_ASSIGNS | LDF_VOLUMES | LDF_READ); d = FindDosEntry(d, "DOpus5", LDF_ASSIGNS | LDF_VOLUMES); UnLockDosList(LDF_ASSIGNS | LDF_VOLUMES | LDF_READ); if (!d) continue; } if (er(w[i])) { strcpy(u, w[i]); return 1; } } return 0; }
@@ -71,15 +100,15 @@ static int installeer(void) {
 }
 static void weg(const char *p) { SetProtection((STRPTR)p, 0); DeleteFile((STRPTR)p); }
 static void weg_env(const char *n) { char p[80]; sprintf(p, "ENVARC:AmiDisk/%s", n); weg(p); sprintf(p, "ENV:AmiDisk/%s", n); weg(p); }
-static int van_ons(const char *icoonpad) { struct DiskObject *o = GetDiskObject((STRPTR)icoonpad); int r = 0; if (o) { r = o->do_DefaultTool && strstr(o->do_DefaultTool, "AmiDisk") != NULL; FreeDiskObject(o); } return r; }
 static int verwijder(void) {
-  char p[240], v[240]; int i; static const char *e[] = { "Doel", "Machine", "Taal", "Cache", "OpenVenster", "Lokaal", "AnderProgramma", "Werkmap", "Bron1", "Bron2", "Driver", "HostMap", "DOpus", "Gezet_adf", "Gezet_klik", "Gezet_deficons", "Gezet_prefs", "def_adf.info", "adf.info", NULL };
+  char p[240], v[240]; int i; static const char *e[] = { "Doel", "Machine", "Taal", "Cache", "OpenVenster", "Lokaal", "AnderProgramma", "Werkmap", "Bron1", "Bron2", "Driver", "HostMap", "DOpus", "Gezet_adf", "Gezet_klik", "Gezet_deficons", "Gezet_prefs", "Gezet_adfregel", "deficons.oud", "def_adf.info", "adf.info", NULL };
   if (!lees("Doel", doel, sizeof doel)) { zeg(T("AmiDisk is hier niet geinstalleerd.", "AmiDisk is not installed here.")); vraag(T("AmiDisk is hier niet geinstalleerd.", "AmiDisk is not installed here."), "OK"); return 5; }
   { struct MsgPort *m; Forbid(); m = FindPort("LSN-AMIDISK"); Permit(); if (m) { zeg(T("Sluit eerst AmiDisk.", "Close AmiDisk first.")); vraag(T("Sluit eerst AmiDisk.", "Close AmiDisk first."), "OK"); return 5; } }
   sprintf(p, T("AmiDisk verwijderen uit\n%s\nen de Workbench- en DOpus-instellingen terugzetten?\n\nADF-bestanden en werkkopieen blijven staan.", "Remove AmiDisk from\n%s\nand restore the Workbench and DOpus settings?\n\nADF files and working copies are kept."), doel); if (!vraag(p, T("Verwijderen|Stoppen", "Remove|Cancel"))) return 5;
-  if (lees("Gezet_adf", v, sizeof v) && van_ons("ENVARC:Sys/def_adf")) { weg("ENV:Sys/def_adf.info"); weg("ENVARC:Sys/def_adf.info"); if (er("ENVARC:AmiDisk/def_adf.info")) { kop("ENVARC:AmiDisk/def_adf.info", "ENVARC:Sys/def_adf.info"); kop("ENVARC:AmiDisk/def_adf.info", "ENV:Sys/def_adf.info"); } }
+  if (lees("Gezet_adf", v, sizeof v) && van_ons("ENVARC:Sys/def_adf")) { weg("ENV:Sys/def_adf.info"); weg("ENVARC:Sys/def_adf.info"); if (er("ENVARC:AmiDisk/def_adf.info") && !van_ons("ENVARC:AmiDisk/def_adf")) { kop("ENVARC:AmiDisk/def_adf.info", "ENVARC:Sys/def_adf.info"); kop("ENVARC:AmiDisk/def_adf.info", "ENV:Sys/def_adf.info"); } }
   if (lees("Gezet_deficons", v, sizeof v)) { struct MsgPort *m; Forbid(); if ((m = FindPort("DEFICONS"))) Signal(m->mp_SigTask, SIGBREAKF_CTRL_C); Permit(); weg("SYS:WBStartup/AmiDisk-DefIcons"); weg("SYS:WBStartup/AmiDisk-DefIcons.info"); }
-  if (lees("Gezet_prefs", v, sizeof v)) { weg("ENVARC:deficons.prefs"); weg("ENV:deficons.prefs"); }
+  if (lees("Gezet_prefs", v, sizeof v)) { static UBYTE b[DPMAX]; LONG n = laad(DP, b); if (n == 76 || n == 84) { weg("ENVARC:deficons.prefs"); weg("ENV:deficons.prefs"); } }       /* later zelf aangepast: laten staan */
+  if (lees("Gezet_adfregel", v, sizeof v)) deficons_terug();
   if (lees("Gezet_klik", v, sizeof v)) { struct MsgPort *m; Forbid(); if ((m = FindPort("AMIDISK-KLIK"))) Signal(m->mp_SigTask, SIGBREAKF_CTRL_C); Permit(); if (m) Delay(150); weg("SYS:WBStartup/AmiDisk-Klik"); weg("SYS:WBStartup/AmiDisk-Klik.info"); }
   if (lees("DOpus", v, sizeof v)) weg(v);
   for (i = 0; e[i]; i++) weg_env(e[i]); DeleteFile("ENVARC:AmiDisk"); DeleteFile("ENV:AmiDisk");

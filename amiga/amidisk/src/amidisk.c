@@ -100,10 +100,15 @@ static void toon_inhoud(int d) { char t[10]; if (!drv[d].er) { zeg(T("Deze drive
   sprintf(t, "%s:", drv[d].dev); if (is_v44() && inst.open) start_wb(t); naar(t); }
 static void erin(const char *p, int d, int werk) { int r; zeg(T("Bezig: %s", "Working: %s"), FilePart((STRPTR)p)); if (win) SetWindowPointer(win, WA_BusyPointer, TRUE, TAG_DONE); r = koppel(p, d, werk); if (win) SetWindowPointer(win, TAG_DONE);
   if (!r) { zeg("%s", fout); if (win) DisplayBeep(scr); return; } dkeus = r - 1; if (win) toon_drives(); if (drv[dkeus].volume[0]) { if (win) toon_inhoud(dkeus); } meld_koppel(dkeus, p); }
-static void wissel(int stap) { static char u[MAXPAD]; int d = dkeus; const char *h; if (!drv[d].er) { zeg(T("Deze drive is leeg.", "This drive is empty.")); return; } h = herkomst[d][0] ? herkomst[d] : drv[d].image;
+/* de lijst links hoort bij drive d */
+static int toont(int d) { return pad[0] && !zoekmodus && !strncasecmp(pad, drv[d].dev, strlen(drv[d].dev)); }
+static void wis_lijst(void) { GT_SetGadgetAttrs(gad[G_LIJST], win, NULL, GTLV_Labels, ~0, TAG_DONE); leeg(&lijst); pad[0] = 0; toon_lijst(0); }
+static void wissel(int stap) { static char u[MAXPAD]; int d = dkeus, t = 0; const char *h; if (!drv[d].er) { zeg(T("Deze drive is leeg.", "This drive is empty.")); return; } h = herkomst[d][0] ? herkomst[d] : drv[d].image;
   if (!volgende_disk(h, stap, u)) { zeg(T("Geen %s schijf gevonden naast %s", "No %s disk found next to %s"), stap > 0 ? T("volgende", "next") : T("vorige", "previous"), FilePart((STRPTR)h)); return; }
-  if (!be_eruit(d, 1)) { zeg("%s", fout); return; } { int r = koppel(u, d, 0); if (!r) zeg("%s", fout); else { toon_drives(); meld_koppel(r - 1, u); } } }
-static void uit(int d) { fout[0] = 0; if (!drv[d].er) { zeg(T("Deze drive is leeg.", "This drive is empty.")); return; } if (!strncasecmp(pad, drv[d].dev, strlen(drv[d].dev)) && !zoekmodus) { GT_SetGadgetAttrs(gad[G_LIJST], win, NULL, GTLV_Labels, ~0, TAG_DONE); leeg(&lijst); pad[0] = 0; toon_lijst(0); }
+  t = !zoekmodus && (!pad[0] || toont(d)); if (!be_eruit(d, 1)) { zeg("%s", fout); return; }
+  { int r = koppel(u, d, 0); if (!r) { static char m[sizeof(fout)]; strcpy(m, fout); if (t) wis_lijst(); toon_drives(); zeg("%s", m); return; } toon_drives();
+    if (t) { if (drv[r - 1].volume[0]) { char w[10]; sprintf(w, "%s:", drv[r - 1].dev); naar(w); } else wis_lijst(); } meld_koppel(r - 1, u); } }
+static void uit(int d) { fout[0] = 0; if (!drv[d].er) { zeg(T("Deze drive is leeg.", "This drive is empty.")); return; } if (toont(d)) wis_lijst();
   if (!be_eruit(d, 0)) { if (!in_gebruik(d) || vraag(T("Deze schijf is nog in gebruik.\nToch uitwerpen?", "This disk is still in use.\nEject anyway?"), T("Uitwerpen|Laat zitten", "Eject|Keep")) != 1 || !be_eruit(d, 1)) { zeg("%s", fout); return; } } herkomst[d][0] = 0; toon_drives(); zeg(T("Drive is leeg.", "Drive is empty.")); }
 static void vg(int c) { zeg(T("Schrijven en controleren: cilinder %d van 80", "Writing and verifying: cylinder %d of 80"), c + 1); }
 static int whd(void) { return bestaat("C:WHDLoad"); }

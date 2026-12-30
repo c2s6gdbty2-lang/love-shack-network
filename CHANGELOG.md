@@ -1,5 +1,13 @@
 # Changelog
 
+## LSN AmiDisk 1.0.3, pre-release – CONDITIONAL GO (30-12-2026)
+
+- **Fixed:** after *Next* or *Previous* the list still showed the files of the previous disk. Display only.
+- **Fixed:** the double click on systems whose own `deficons.prefs` has no `.adf` entry, such as CaffeineOS. Shown in emulation only.
+- **Fixed:** an ADF on a volume that is not mounted gave an unclear message; installing twice left an icon behind after uninstalling.
+- **First PiStorm:** in use on an Amiga 600 with Emu68 and AmigaOS 3.2.3. More steps are recorded for the Amiga 600 Furia. See the [validation page](amiga/amidisk/docs/VALIDATION.md).
+- 1.0.2 was not published separately; its changes are in 1.0.3. The driver did not change. The feature freeze stays in force.
+
 ## THEA1200 BBS-Kit 1.0: external user validation (30-12-2026)
 
 Documentation only; the package and the release files are unchanged. Status stays

@@ -1,10 +1,10 @@
-# LSN AmiDisk 1.0.1 (pre-release)
+# LSN AmiDisk 1.0.3 (pre-release)
 
-> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **In use on two real machines since 30-12-2026:** a THEA1200 with Workbench 3.2.3 (RTG) and an Amiga 600 with a 68020 and Workbench 3.1. Neither has completed the whole [validation](docs/VALIDATION.md) yet.
+> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **In use on three real machines since 30-12-2026:** a THEA1200 with Workbench 3.2.3 (RTG), an Amiga 600 with a 68020 and Workbench 3.1, and an Amiga 600 with a PiStorm and AmigaOS 3.2.3. None of them has completed the whole [validation](docs/VALIDATION.md) yet.
 
 > **Feature freeze.** Only fixes and compatibility changes are accepted now. See the [roadmap](ROADMAP.md).
 
-> **Using 1.0 on AmigaOS 3.2? Install 1.0.1 over it.** The 1.0 installer could write a wrong DefIcons setting: the double click then showed *Execute a file*, and every file without an icon looked like a program. Installing 1.0.1 repairs this at once. The programs themselves did not change.
+> **Using an older version? Install 1.0.3 over it.** 1.0 could break the double click on AmigaOS 3.2 (*Execute a file*). 1.0 and 1.0.1 kept showing the files of the previous disk after *Next* or *Previous*. Your ADF files were never affected. See the [changes](docs/TEST-REPORT.md#what-changed).
 
 > ## ⚠️ Writing to a floppy or Gotek image destroys its contents
 > *Boot...* → *Floppy* writes the ADF to the disk or Gotek image in `DF0:`. **Everything already on it is lost and cannot be recovered.** Use an empty disk or a blank Gotek image. The window asks twice; the Shell command `WRITEFLOPPY ... YES` does not ask again.
@@ -28,13 +28,13 @@ A mounted image cannot run software that talks to the floppy controller directly
 
 ## Install
 
-Unpack `LSN-AmiDisk-1.0.1.lha`, or write `LSN-AmiDisk-1.0.1.adf` to a floppy or Gotek image. Then start `Installeer` (the installer). `Verwijderen` (the uninstaller) restores everything. The texts are English; delete the file `English` before installing for Dutch. Running `AmiDisk` without installing also works.
+Unpack `LSN-AmiDisk-1.0.3.lha`, or write `LSN-AmiDisk-1.0.3.adf` to a floppy or Gotek image. Then start `Installeer` (the installer). `Verwijderen` (the uninstaller) restores everything. The texts are English; delete the file `English` before installing for Dutch. Running `AmiDisk` without installing also works.
 
 [The manual](docs/MANUAL.txt) lists what the installer changes.
 
 ## How the double click works
 
-- **AmigaOS 3.2:** through DefIcons, which is part of the system. The installer turns it on and adds an icon for `.adf`. **Known fault:** it does not work on systems whose own `deficons.prefs` has no `.adf` entry, such as CaffeineOS. Open the ADF from the AmiDisk window there.
+- **AmigaOS 3.2:** through DefIcons, which is part of the system. The installer turns it on and adds an icon for `.adf`. If the system has its own `deficons.prefs` without an entry for `.adf`, such as CaffeineOS, the installer adds one line to it and keeps a copy of the original. If it does not recognise the file it leaves it alone and says so; open the ADF from the AmiDisk window then.
 - **Workbench 2.x/3.1:** `AmiDisk-Klik` (under 2 KB) shows Workbench, and only Workbench, a virtual icon for every `.adf` file. It patches two system functions in memory and writes nothing to disk.
 - **Directory Opus 5:** a file type for `.adf`.
 

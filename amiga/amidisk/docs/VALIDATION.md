@@ -1,4 +1,4 @@
-# LSN AmiDisk 1.0.1: validation on real Amigas
+# LSN AmiDisk 1.0.3: validation on real Amigas
 
 Situation on 30-12-2026. **An emulator result is not proof for a real machine.** This page keeps the two apart.
 
@@ -15,26 +15,28 @@ Situation on 30-12-2026. **An emulator result is not proof for a real machine.**
 
 | Group | THEA1200 3.2.3 RTG | A600 Furia 3.1 | Power600 3.2.3 | A1200 TF1230 3.2 | A500 TF536 3.2 | Power500 3.1 | PowerAmiga 3.2.3 | PowerAmiga CaffeineOS |
 |---|---|---|---|---|---|---|---|---|
-| Install | ✅ | ✅ | 🧪 | – | – | – | – | 🧪 |
+| Install | ✅ | ✅ | ✅ | – | – | – | – | 🧪 |
 | Mount from local storage | 🧪 | 🧪 | 🧪 | 🧪 | 🧪 | 🧪 | – | 🧪 |
-| Mount from a network share | ✅ SMB2 | ✅ smbfs | – | – | – | – | – | – 2 |
-| Look inside, search | ✅ | ✅ | – | – | – | – | – | – |
+| Mount from a network share | ✅ SMB2 | ✅ smbfs | ✅ smbfs | – | – | – | – | – 2 |
+| Look inside, search | ✅ | ✅ | ✅ | – | – | – | – | – |
 | Several disks at once | ✅ 3 | ✅ 2 | 🧪 2 | 🧪 2 | 🧪 2 | 🧪 2 | – | 🧪 2 |
-| Next and Previous | ✅ | – | 🧪 | 🧪 | 🧪 | 🧪 | – | 🧪 |
-| Eject | ✅ | – | 🧪 | 🧪 | 🧪 | 🧪 | – | 🧪 |
-| Write protection | ✅ | – | 🧪 | 🧪 | 🧪 | 🧪 | – | 🧪 |
-| Double click, Workbench | ✅ | – | 🧪 1 | – | – | – | – | ⚠️ 1 |
+| Next and Previous | ✅ | ✅ | ✅ 1.0.3 | 🧪 | 🧪 | 🧪 | – | 🧪 |
+| Eject | ✅ | ✅ | ✅ | 🧪 | 🧪 | 🧪 | – | 🧪 |
+| Write protection | ✅ | ✅ | 🧪 | 🧪 | 🧪 | 🧪 | – | 🧪 |
+| Double click, Workbench | ✅ | ✅ | ✅ | – | – | – | – | 🧪 1 |
 | Double click, Directory Opus 5 | ✅ | – | – | – | – | – | – | – |
 | Boot an AmigaDOS disk from RAM | ✅ | – | – | – | – | – | – | – |
 | Write to a floppy or Gotek | n/a | – | – | – | – | – | – | – |
 | Network lost and restored | – | – | – | – | – | – | – | – |
-| Reinstall | ✅ | – | – | – | – | – | – | – |
+| Reinstall | ✅ | – | ✅ | – | – | – | – | – |
 | Uninstall, system as before | 🧪 | – | 🧪 | – | – | – | – | 🧪 |
 
-1. Emulation showed how DefIcons classifies an ADF; the mouse was not used. On the Power600's system the result was right. On **CaffeineOS it is wrong**, so the double click does not work there: see the known fault in the [roadmap](../ROADMAP.md).
+1. Emulation showed that DefIcons recognises an ADF; the mouse was not used. On CaffeineOS this needs 1.0.3: with 1.0.1 the double click does not work there.
 2. Large network reads can be silently damaged on the Power500 under CaffeineOS ([Issue 0005](../../../docs/issues/0005-silent-smb-read-corruption-caffeineos.md)). Whether the PowerAmiga has this too is not known. Under CaffeineOS, test with local files first.
 
-The A600 Furia results come from the owner's photos and statement of 30-12-2026. They show 68020, Kickstart 40.63, Workbench 40.42, `lsnadf.device`, and two disks from two shares. Steps that the photos do not show are left open.
+**Versions used:** THEA1200 and A600 Furia 1.0.1; Power600 1.0.1, 1.0.2 and 1.0.3, each installed over the previous one. Up to 1.0.2 the list was wrong after *Next* and *Previous*.
+
+The A600 Furia and Power600 results come from the owner's photos and statements of 30-12-2026; the [test report](TEST-REPORT.md) says which is which. The Furia reports 68020, Kickstart 40.63, Workbench 40.42 and `lsnadf.device`. The Power600 reports 68040 (Emu68), Kickstart 47.115, Workbench 47.5 and `trackfile.device`. Steps that were not reported are left open.
 
 **Not on the list:** the A500 Chicken Lips and the A500 Plus. Their processor, memory and Kickstart are not recorded. The THEA1200's Workbench 3.1 and 3.2.3 AGA have been tested in emulation only.
 
@@ -82,7 +84,7 @@ You need: an ADF of an AmigaDOS disk, a set of at least two ADFs, and both on lo
 | V10 | Look inside and open a file; start a small program from the disk | it works |
 | V11 | Click Info on an AmigaDOS disk and on a disk with its own loader | the advice is right |
 | V12 | Mount four disks at once | all four are usable |
-| V13 | In a set, click Next and Previous | the right disk appears |
+| V13 | In a set, click Next and Previous | the right disk appears, and the list shows its files |
 | V14 | Eject one disk | the others stay |
 
 ### D. Protection
@@ -130,12 +132,12 @@ Only disks that start through AmigaDOS. Games with their own loader are outside 
 ## When is a machine validated?
 
 - **Validated:** V01 to V23, V25, V27 and V28 pass on the real machine. V20 is skipped without Directory Opus.
-- **Operational, partly validated:** the daily functions work, but steps are still open. This is the present state of the THEA1200 and the A600 Furia.
+- **Operational, partly validated:** the daily functions work, but steps are still open. This is the present state of the THEA1200, the A600 Furia and the Power600.
 
-## When is 1.0.1 ready for a stable release?
+## When is this version ready for a stable release?
 
 1. At least one classic Amiga with Workbench 3.1 and one with AmigaOS 3.2 are validated.
 2. At least one of them uses a PiStorm, or PiStorm is named as untested.
 3. No open fault can damage data.
-4. The known CaffeineOS fault is fixed or named in the manual.
+4. The fix for CaffeineOS is shown on the real machine, or named as tested in emulation only.
 5. The project owner approves it.
