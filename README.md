@@ -54,7 +54,7 @@ The two lines at the top are the project's guiding principles. In practice they 
 | [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: (**[SMB 3.1.1](amiga/thea1200/smb2-networking.md)** or legacy smbfs) | – | ✅ network and files, on custom Workbench 3.2.3 RTG/AGA and 3.1 builds (RTG 1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
 | Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
 
-**New, 🧪 emulator-tested:** [LSN AmiDisk](amiga/amidisk/) opens ADF disk images with a double click on all these Amigas. CONDITIONAL GO; not yet validated on real hardware.
+**New:** [LSN AmiDisk](amiga/amidisk/) opens ADF disk images with a double click on all these Amigas. CONDITIONAL GO: it passed on a real THEA1200 (Workbench 3.2.3 RTG); classic Amigas still have to be tested.
 
 The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.
 
@@ -111,9 +111,9 @@ in RTG (1280×720, 24-bit), launched next to its original game carousel.
   driver, because the OS 3.2 `printer.device` needs a V44 PED that the OS-3.1
   AmiAirPrint driver lacks (which caused an "Error 988" blank page for colour).
 
-### [LSN AmiDisk 1.0 (pre-release): ADF disk images with a double click](amiga/amidisk/)
+### [LSN AmiDisk 1.0.1 (pre-release): ADF disk images with a double click](amiga/amidisk/)
 Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its own window. Kickstart 2.04 and up, any 68000 or better.
-- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. **Validation on physical hardware still has to take place.**
+- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. Also passed on a real THEA1200 with Workbench 3.2.3 RTG. **Classic Amigas still have to be tested.**
 - ⚠️ **Writing to a floppy or Gotek image destroys everything already on it.**
 - Includes its own disk driver, [`lsnadf.device`](amiga/lsnadf-device/), as a separate component.
 
@@ -132,7 +132,7 @@ One private network volume for each retro computer, in use on the real A600 and 
 |---|---|
 | `A600AirPrint-public.adf` | A600AirPrint 1.0. The printer address is a placeholder; rebuild the image with [`amiga/build/build_public.py`](amiga/build/), or set the address after installation. |
 | `AirPrintPS-public.adf` | AirPrintPS 1.0, direct route only. Same configuration method. |
-| `LSN-AmiDisk-1.0.lha`, `LSN-AmiDisk-1.0.adf` | LSN AmiDisk 1.0, **pre-release**, tested in emulation only. English and Dutch. |
+| `LSN-AmiDisk-1.0.1.lha`, `LSN-AmiDisk-1.0.1.adf` | LSN AmiDisk 1.0.1, **pre-release**, tested in emulation and on one THEA1200. English and Dutch. |
 | `lsnadf.device-1.0.lha` | The AmiDisk disk driver on its own, with its programming documentation. |
 | `THEA1200-BBS-Kit-1.0.zip` | THEA1200 BBS-Kit 1.0, **pre-release**, CONDITIONAL GO. Contains the unmodified Aminet archives of telser 1.40 and its free key; the package may not be sold. |
 

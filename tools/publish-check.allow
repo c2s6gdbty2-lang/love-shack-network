@@ -8,3 +8,4 @@ WB	AmiAgent-Installatie.adf	Names such as assign, icon.library and MultiView app
 IP	pi/mcp-amiga-ws.example.json	Fictive example address 192.168.1.60 from the documentation range used in AmiAgent docs; not a real host.
 IP	Prefs/WriteSafe.example	Fictive example address 192.168.1.145; the same example as AmiAgent docs/SECURITY.md, not a real host.
 WB	LSN-AmiDisk-1.0.adf	Names such as execute, icon.library and workbench.library appear only inside this project's own programs, which call them. The xdftool listing (29-12-2026) shows 28 own files, each compared byte for byte with the build output, and no Workbench files.
+WB	LSN-AmiDisk-1.0.1.adf	Names such as execute, icon.library and workbench.library appear only inside this project's own programs, which call them. The xdftool listing (30-12-2026) shows 28 own files, each compared byte for byte with the build output, and no Workbench files.
