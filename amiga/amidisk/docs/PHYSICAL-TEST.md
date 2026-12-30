@@ -1,6 +1,8 @@
-# LSN AmiDisk 1.0.1: test on real hardware
+# LSN AmiDisk 1.0.1: quick test on real hardware
 
-About ten minutes per machine. Passed so far: THEA1200 with Workbench 3.2.3 RTG (F1 to F7, F8 RAM disk, F9). Stop at the first failure. **Do not use disks or Gotek images you want to keep: F8 erases them.**
+The complete protocol and the results per machine are in [VALIDATION.md](VALIDATION.md).
+
+About ten minutes per machine. Passed on the THEA1200 with Workbench 3.2.3 RTG: F1 to F7, F8 (RAM disk) and F9. Stop at the first failure. **Do not use disks or Gotek images you want to keep: F8 erases them.**
 
 | Step | Do | Good if |
 |---|---|---|

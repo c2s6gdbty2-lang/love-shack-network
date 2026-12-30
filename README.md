@@ -54,7 +54,7 @@ The two lines at the top are the project's guiding principles. In practice they 
 | [THEA1200](docs/hardware/thea1200.md) (Amiga emulation on ARM) | Pandory + USB Ethernet (UE300), `bsdsocket` | AmigaShare:, RetroFiles: (**[SMB 3.1.1](amiga/thea1200/smb2-networking.md)** or legacy smbfs) | – | ✅ network and files, on custom Workbench 3.2.3 RTG/AGA and 3.1 builds (RTG 1280×720, 24-bit). The earlier ESP32 route stopped; see [project status](docs/projects/README.md) |
 | Raspberry Pi 5 retro server | LAN | Samba, FTP, TNFS, SFTP | CUPS queue, print watchers | ✅ |
 
-**New:** [LSN AmiDisk](amiga/amidisk/) opens ADF disk images with a double click on all these Amigas. CONDITIONAL GO: it passed on a real THEA1200 (Workbench 3.2.3 RTG); classic Amigas still have to be tested.
+**New:** [LSN AmiDisk](amiga/amidisk/) opens ADF disk images with a double click on an Amiga. CONDITIONAL GO: in use on a THEA1200 and an Amiga 600; the [validation](amiga/amidisk/docs/VALIDATION.md) is not complete.
 
 The full list, with boards, processors, systems and open checks, is in the [machine inventory](docs/hardware/inventory.md). ✅ means confirmed on the real machine on the date given in its page. All Amigas were switched off when this version was prepared, so nothing was re-measured for it.
 
@@ -113,7 +113,8 @@ in RTG (1280×720, 24-bit), launched next to its original game carousel.
 
 ### [LSN AmiDisk 1.0.1 (pre-release): ADF disk images with a double click](amiga/amidisk/)
 Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its own window. Kickstart 2.04 and up, any 68000 or better.
-- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. Also passed on a real THEA1200 with Workbench 3.2.3 RTG. **Classic Amigas still have to be tested.**
+- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. In use on a real THEA1200 (3.2.3) and Amiga 600 (3.1). [What is proven per machine](amiga/amidisk/docs/VALIDATION.md).
+- **Feature freeze:** fixes and compatibility only. See the [roadmap](amiga/amidisk/ROADMAP.md).
 - ⚠️ **Writing to a floppy or Gotek image destroys everything already on it.**
 - Includes its own disk driver, [`lsnadf.device`](amiga/lsnadf-device/), as a separate component.
 

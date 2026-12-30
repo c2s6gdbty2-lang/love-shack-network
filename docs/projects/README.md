@@ -55,4 +55,10 @@ The plan: an ESP32 on a USB port of the THEA1200 as a serial modem, with PPP to 
 | AmiAgent GUI-SAFE | Version 2 passed on the real A600, with a known limitation. Version 2.1 addresses it but is tested in the emulator only |
 | Read-only C64 collection for the C64 Ultimate | Server part tested; two of eight tests done on the real machine |
 
+## Deferred
+
+| Project | Status |
+|---|---|
+| AmiDisk: Direct Game Boot | **DEFERRED – COMMUNITY DEMAND DRIVEN.** Starts only on user requests and with the owner's approval. [Roadmap](../../amiga/amidisk/ROADMAP.md) |
+
 A project moves to the README only when it has run on the real machine.

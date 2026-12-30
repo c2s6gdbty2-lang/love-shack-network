@@ -1,6 +1,8 @@
 # LSN AmiDisk 1.0.1 (pre-release)
 
-> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **Validated on one physical machine: a THEA1200 with Workbench 3.2.3 (RTG), 30-12-2026.** Classic Amigas still have to be validated.
+> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **In use on two real machines since 30-12-2026:** a THEA1200 with Workbench 3.2.3 (RTG) and an Amiga 600 with a 68020 and Workbench 3.1. Neither has completed the whole [validation](docs/VALIDATION.md) yet.
+
+> **Feature freeze.** Only fixes and compatibility changes are accepted now. See the [roadmap](ROADMAP.md).
 
 > **Using 1.0 on AmigaOS 3.2? Install 1.0.1 over it.** The 1.0 installer could write a wrong DefIcons setting: the double click then showed *Execute a file*, and every file without an icon looked like a program. Installing 1.0.1 repairs this at once. The programs themselves did not change.
 
@@ -32,7 +34,7 @@ Unpack `LSN-AmiDisk-1.0.1.lha`, or write `LSN-AmiDisk-1.0.1.adf` to a floppy or 
 
 ## How the double click works
 
-- **AmigaOS 3.2:** through DefIcons, which is part of the system. The installer turns it on and adds an icon for `.adf`.
+- **AmigaOS 3.2:** through DefIcons, which is part of the system. The installer turns it on and adds an icon for `.adf`. **Known fault:** it does not work on systems whose own `deficons.prefs` has no `.adf` entry, such as CaffeineOS. Open the ADF from the AmiDisk window there.
 - **Workbench 2.x/3.1:** `AmiDisk-Klik` (under 2 KB) shows Workbench, and only Workbench, a virtual icon for every `.adf` file. It patches two system functions in memory and writes nothing to disk.
 - **Directory Opus 5:** a file type for `.adf`.
 
@@ -46,8 +48,10 @@ AmiDisk uses `trackfile.device` on AmigaOS 3.2 if it is installed. Otherwise it 
 |---|---|
 | [Manual](docs/MANUAL.txt) ([Dutch](docs/HANDLEIDING-NL.txt)) | how to use it |
 | [Test report](docs/TEST-REPORT.md) | what was tested, and what was not |
-| [Compatibility](docs/COMPATIBILITY.md) | per machine |
-| [Test on real hardware](docs/PHYSICAL-TEST.md) | step by step; reports are welcome as an issue |
+| [Validation](docs/VALIDATION.md) | what is proven on which real machine, and the test protocol |
+| [Roadmap](ROADMAP.md) | feature freeze, known faults, deferred ideas |
+| [Compatibility](docs/COMPATIBILITY.md) | emulation results per machine |
+| [Quick test on real hardware](docs/PHYSICAL-TEST.md) | ten minutes; reports are welcome as an issue |
 | [Licences](docs/LICENCES.md) | every included component |
 
 ## Build

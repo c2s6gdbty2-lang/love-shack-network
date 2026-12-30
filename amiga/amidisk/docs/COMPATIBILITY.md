@@ -1,6 +1,6 @@
 # LSN AmiDisk 1.0.1: compatibility
 
-**Status: CONDITIONAL GO. Everything below was tested in emulation. One physical machine has been validated: the THEA1200 with Workbench 3.2.3 RTG.**
+**Status: CONDITIONAL GO. This page gives the results in emulation. They do not prove that AmiDisk works on the real machine. What is proven there is in [VALIDATION.md](VALIDATION.md).**
 
 Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 passed**, with exactly the AmiDisk and driver files in this pre-release.
 
@@ -8,16 +8,16 @@ Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 
 
 | Machine | Emulated as | Core tests | Verdict |
 |---|---|---|---|
-| Amiga 500 TF536 | 68030, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
-| Amiga 500 PiStorm ("Power500"), Workbench 3.1 | 68040, Kickstart 40.63 | 15/15 | CONDITIONAL GO |
+| Amiga 500 TF536 | 68030, Kickstart 47.115. **The real machine has a 3.1 ROM** | 15/15 | CONDITIONAL GO |
+| Amiga 500 PiStorm ("Power500"), Workbench 3.1 | 68040, Kickstart 40.63. **The real machine has 45.66** | 15/15 | CONDITIONAL GO |
 | Amiga 500 Rev. 3 | 68000, 1 MB, Kickstart 40.63 (assumed) | 15/15 | **HOLD**: its processor, memory and Kickstart are not recorded. Kickstart 1.3 is not supported |
-| Amiga 600 Furia | 68020, 5.5 MB fast, Kickstart 40.63 | 15/15 | CONDITIONAL GO |
+| Amiga 600 Furia | 68020, 5.5 MB fast, Kickstart 40.63 | 15/15 | in use on the real machine; validation not complete |
 | Amiga 600 PiStorm ("Power600") | 68030, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
 | Amiga 1200 TF1230 | 68030, AGA, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
-| Amiga 1200 PiStorm32 ("PowerAmiga"), CaffeineOS | 68030, AGA, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
+| Amiga 1200 PiStorm32 ("PowerAmiga"), CaffeineOS | 68030, AGA, Kickstart 47.115. **The real machine has 45.57** | 15/15 | CONDITIONAL GO; **the double click on Workbench does not work** |
 | THEA1200, Workbench 3.1 | 68020, Kickstart 40.63 | 15/15 | CONDITIONAL GO |
 | THEA1200, Workbench 3.2.3 AGA | 68020, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
-| THEA1200, Workbench 3.2.3 RTG | 68020, Kickstart 47.115, tested on a PAL screen | 15/15 | ✅ **passed on the real machine**, 30-12-2026, except booting through its floppy drive |
+| THEA1200, Workbench 3.2.3 RTG | 68020, Kickstart 47.115, tested on a PAL screen | 15/15 | in use on the real machine; validation not complete. Booting through its floppy drive does not work |
 
 There are exactly two Amiga 600s: the Furia and the Power600.
 
