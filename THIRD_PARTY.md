@@ -50,6 +50,10 @@
 - Free, non-commercial distribution would also be allowed under the current upstream licence.
 - Out of respect for the author's current wishes, this project does not sell or bundle AmiAirPrint commercially, and asks downstream users to do the same.
 
+## Photos by others
+
+`images/thea1200/bbs-kit/external-*.png`: photos © Steven McWhan, used with permission for this project. They are not covered by CC BY 4.0. The programs and services shown belong to their owners.
+
 ## Original work in this repository (MIT; documentation and photos CC BY 4.0)
 
 - **LSN AmiDisk** and its driver **lsnadf.device**, Copyright (c) 2026 Erik Vermeer – Love Shack Network. Sources in git, binaries in the releases. AmiDisk and its installer contain libnix (public domain); the driver and AmiDisk-Klik link no library. Checked in the linker maps on 29-12-2026: see [the licence overview](amiga/amidisk/docs/LICENCES.md).

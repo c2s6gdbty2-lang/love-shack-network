@@ -1,6 +1,6 @@
 # Test report: THEA1200 BBS-Kit 1.0
 
-Tested 29 and 30-12-2026. **CONDITIONAL GO – independent validation pending.**
+Tested 29 and 30-12-2026. **CONDITIONAL GO.** The report below describes the project's own tests; see the update at the end for the external validation.
 
 ## Levels
 
@@ -46,7 +46,11 @@ Settings: `serial.device`, unit 0, 9600 baud, 8N1, handshaking None, local echo 
 ## Open
 
 - Visible run on the THEA1200: picture, sound, keyboard, mouse and the Amiberry Lite menus, from the USB stick with the final paths.
-- **Independent validation by an external THEA1200 user: pending.**
+- Independent validation by an external THEA1200 user: open when this report was written; see the update.
 - Firmware other than 1.0.0. Wi-Fi: only wired Ethernet was used.
 - Login, registration and file transfers. The tests stopped at the login prompt or used public guest pages.
 - In emulation, Term could not open its screen with a Quickstart A1200 configuration. The same setup worked in Amiberry Lite. Cause unknown.
+
+## Update 30-12-2026: external validation
+
+An independent THEA1200 user confirmed ANSI BBS access with Term 4.8 through the BBS-Kit, with picture and keyboard, also after many power cycles. See [the external validation](EXTERNAL-VALIDATION.md) for the exact scope. The kit's Viewdata profile and the other open points above remain open.

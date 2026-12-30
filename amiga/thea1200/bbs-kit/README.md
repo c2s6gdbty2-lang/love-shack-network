@@ -1,6 +1,6 @@
 # THEA1200 BBS-Kit 1.0
 
-**Release status: CONDITIONAL GO – independent validation pending.**
+**Release status: CONDITIONAL GO. [Externally validated](docs/EXTERNAL-VALIDATION.md) for ANSI BBS access; other functions are still pending.**
 
 Runs the THEA1200's own Workbench 3.1 in Pandory's Amiberry Lite and lets an unmodified **Term 4.8** call internet BBSes through a virtual modem. It needs no server and no other part of the Love Shack Network.
 
@@ -8,8 +8,8 @@ Runs the THEA1200's own Workbench 3.1 in Pandory's Amiberry Lite and lets an unm
 |---|---|
 | Boot, network, dialling and hanging up in Amiberry Lite 5.9.6 on a physical THEA1200 | ✅ measured **without a picture**, on copies of the disks, including two successful cold starts per profile |
 | Picture, mouse and icons | 🧪 emulator-tested (Amiberry 8.3) |
-| Visible run on the THEA1200 screen, with its own keyboard and sound | **Pending** |
-| Independent validation by an external THEA1200 user | **Pending** |
+| ANSI BBS access with Term 4.8 by an independent THEA1200 user, with picture and keyboard | ✅ [confirmed](docs/EXTERNAL-VALIDATION.md), 30-12-2026, also after many power cycles |
+| Visible run on the project's own THEA1200, and the kit's Viewdata profile at an external user | **Pending** |
 
 See the [test report](docs/TEST-REPORT.md) for what was and was not tested.
 
@@ -68,7 +68,7 @@ This is a proven cause of the symptom, not necessarily the only one.
 | [`GUIDE-SilfenPath.txt`](GUIDE-SilfenPath.txt) | step-by-step guide for an ANSI BBS |
 | [`kit/`](kit/) | the package, without the two telser archives |
 | [`examples/`](examples/) | `Workbench-Minimal.uae`: only Workbench, without the kit |
-| [`docs/`](docs/) | profiles, test report, licences |
+| [`docs/`](docs/) | profiles, test report, external validation, licences |
 | [`build.py`](build.py) | rebuilds the package and checks every file against `SHA256SUMS.txt` |
 
 Own code: [MIT](../../../LICENSE). Documentation: [CC BY 4.0](../../../LICENSE-docs). Third-party parts: [licence overview](docs/LICENCES.md).
