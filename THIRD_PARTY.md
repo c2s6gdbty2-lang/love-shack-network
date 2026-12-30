@@ -19,6 +19,10 @@
 | libgcc (support routines) | GCC 6.5.0b (amiga-gcc) | GPL-3.0 with the **GCC Runtime Library Exception** | GCC | runtime, also in amiagent and amimon (`_clz`, `_udivdi3`, `_umoddi3`) | inside the binaries | – |
 | **newlib**, bebbo's AmigaOS fork (prebuilt `libc.a` and `crt0.o` shipped in the amiga-gcc repository) | as shipped with amiga-gcc 6.5.0b, commit `2f240d1` (17-07-2026) | Standard newlib parts: the permissive licences in `COPYING.NEWLIB` (Red Hat BSD-style and others). AmigaOS-specific parts: **MIT** (some over public-domain libnix code, two also with the Pipeline Associates notice), as declared by the author in newlib-cygwin commit `012fed9b` (19-10-2026); see the note below | newlib-cygwin, branch `amiga`, at franke.ms/git/bebbo | C runtime of amiagent and amimon (the upstream Makefile uses amiga-gcc's default runtime) | only inside a built ADF, not in git. All notices it requires are in git as `amiga/a500-pistorm/AmiAgent/THIRD_PARTY_NOTICES.txt`, and on the ADF | – |
 | Wi-Fi chip firmware | – | proprietary | comes with Emu68 / Raspberry Pi | WiFiPi.device | **Never** | – |
+| **telser** (`telser.device`), virtual modem | 1.40 (17-03-1996) | **Freely distributable shareware**, not open source. © 1994-1996 Sam Yee. Only the unmodified copy, for no more than the cost of a disk; no commercial distribution without written permission | Aminet `comm/tcp/telser140.lha` (SHA-256 `37eaa436…9684`) | [THEA1200 BBS-Kit](amiga/thea1200/bbs-kit/) | No. The original archive is in the BBS-Kit **release package** | device `14881528…5d0e`, program `6b06b140…7631` |
+| **telser free key** | 2000, Aminet 28-01-2004 | Released to everyone by the author: "feel free to post it on Aminet or anywhere else" | Aminet `comm/tcp/Telser_Keyfile.lha` (SHA-256 `036209a1…7f57`) | THEA1200 BBS-Kit | No. The original archive is in the BBS-Kit **release package** | – |
+| **Term** | 4.8 (03-10-1997) | Freely distributable, no profit allowed. © Olaf Barthel | Aminet `comm/term/Term.lha` (SHA-256 `6794e92c…1c9f`) | terminal program for the THEA1200 BBS-Kit | No | `912862f4…79a6` |
+| **xemviewdata.library** | 1.1 (10-12-1999) | Shareware © 1999 Richard Smith; no redistribution permission stated | Aminet `comm/misc/xemviewdata.lha` (SHA-256 `03a1c684…4d68`) | Viewdata profile of the THEA1200 BBS-Kit | **Never** | 68000 build `bd7cb457…8182` |
 | Kickstart ROM, Workbench 3.1 | KS 40.63 / 45.66, WB 40.42 | proprietary | your own copy | base system | **Never** | – |
 | Genesis and other commercial software | – | proprietary | – | not used | **Never** | – |
 | **DejaVu fonts** | 2.x, Debian package | Bitstream Vera licence with public-domain changes | dejavu-fonts.github.io | the captions of Boing Ball, rendered to alpha masks in `src/assets.c` | No font file; only the rendered shapes | – |
@@ -49,6 +53,7 @@
 ## Original work in this repository (MIT; documentation and photos CC BY 4.0)
 
 - **LSN AmiDisk** and its driver **lsnadf.device**, Copyright (c) 2026 Erik Vermeer – Love Shack Network. Sources in git, binaries in the releases. AmiDisk and its installer contain libnix (public domain); the driver and AmiDisk-Klik link no library. Checked in the linker maps on 29-12-2026: see [the licence overview](amiga/amidisk/docs/LICENCES.md).
+- **THEA1200 BBS-Kit**: start and setup scripts, configurations, icons and `build.py`. The `.prefs` files are settings saved by Term and adjusted for the kit. See [its licence overview](amiga/thea1200/bbs-kit/docs/LICENCES.md).
 - **Scripts**: Controle, Installeer, Verwijderen, ControleerPrinter, TestTekst, TestGrafiek, Inventaris, Hulp/*, LeesMij.
 - **Tools**:
   - CRCLijst, binary plus `crclijst.c` source;

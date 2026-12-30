@@ -1,0 +1,14 @@
+; BBSKit: temporary assigns only, nothing is written to System: or Work:
+FailAt 21
+Assign >NIL: AmiTCP: EXISTS
+IF WARN
+  Assign AmiTCP: BBSKit:telser
+EndIF
+Assign >NIL: DEVS: BBSKit:Devs ADD
+Assign >NIL: LIBS: BBSKit:Libs ADD
+Assign >NIL: FONTS: BBSKit:Fonts ADD
+SetEnv KEYPATH BBSKit:S
+Assign >NIL: TERM: EXISTS
+IF WARN
+  Assign TERM: BBSKit:Term-Data
+EndIF

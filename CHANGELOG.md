@@ -1,5 +1,28 @@
 # Changelog
 
+## THEA1200 BBS-Kit 1.0, pre-release (30-12-2026) – CONDITIONAL GO
+
+**Independent validation pending.** Proven in Amiberry Lite on a physical
+THEA1200 without a picture, with two successful cold starts per profile. The
+visible use is tested in emulation only.
+
+### Added
+- `amiga/thea1200/bbs-kit/`: runs the THEA1200's own Workbench 3.1 in Pandory's
+  Amiberry Lite and connects an unmodified Term 4.8 to internet BBSes:
+  Term 4.8 → `telser.device` → `bsdsocket.library` → TCP/IP → BBS.
+- Separate ANSI (Telnet) and Viewdata (raw TCP) profiles, each with its own
+  validation status.
+- Guide, configuration examples, test report, licence overview and a build script
+  that checks every file.
+- Solutions for "Not a DOS disk in unit 0", for Term's blocking RTS/CTS question,
+  and for the freeze after connecting when sound is off.
+- `THIRD_PARTY.md`: telser 1.40 and its free key, Term 4.8 and xemviewdata 1.1.
+
+### Notes
+- The release package contains the unmodified Aminet archives of telser and its
+  free key, and may therefore not be sold. No ROMs, Workbench files, Term or
+  xemviewdata are included.
+
 ## LSN AmiDisk 1.0, pre-release (29-12-2026) – CONDITIONAL GO
 
 **Tested in emulation only: 180 of 180 core tests passed, on 12 profiles.

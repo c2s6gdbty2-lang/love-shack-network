@@ -1,0 +1,2 @@
+; Start term 4.8 on the virtual modem. Dial with: ATDThost,port
+Execute BBSKit:S/Launch term-ansi.prefs

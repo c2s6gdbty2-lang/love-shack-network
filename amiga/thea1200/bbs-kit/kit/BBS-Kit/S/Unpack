@@ -1,0 +1,49 @@
+; First run: unpack the original archives with your own C:LhA. Everything stays on BBSKit:.
+FailAt 21
+IF NOT EXISTS BBSKit:telser/bin/telser
+  Echo "First start: unpacking telser..."
+  MakeDir RAM:bbsx
+  C:LhA >NIL: x BBSKit:Archives/telser140.lha RAM:bbsx/
+  C:LhA >NIL: x BBSKit:Archives/Telser_Keyfile.lha RAM:bbsx/
+  IF NOT EXISTS BBSKit:telser/bin
+    MakeDir BBSKit:telser/bin
+  EndIF
+  IF NOT EXISTS BBSKit:Devs
+    MakeDir BBSKit:Devs
+  EndIF
+  IF NOT EXISTS BBSKit:Libs
+    MakeDir BBSKit:Libs
+  EndIF
+  IF NOT EXISTS BBSKit:Fonts
+    MakeDir BBSKit:Fonts
+  EndIF
+  Copy >NIL: RAM:bbsx/telser/devs/telser.device_amitcp BBSKit:Devs/telser.device
+  Copy >NIL: RAM:bbsx/telser/libs/rawin.library BBSKit:Libs/
+  Copy >NIL: RAM:bbsx/telser/db/telser.mdm BBSKit:telser/db/
+  Copy >NIL: RAM:bbsx/telser/db/telser.terms BBSKit:telser/db/
+  Copy >NIL: RAM:bbsx/telser.key BBSKit:S/
+  Copy >NIL: RAM:bbsx/telser/bin/telser BBSKit:telser/bin/
+  Delete >NIL: RAM:bbsx ALL FORCE
+EndIF
+IF NOT EXISTS BBSKit:Libs/xemviewdata.library
+  IF EXISTS BBSKit:Archives/xemviewdata.lha
+    Echo "First start: unpacking xemviewdata..."
+    MakeDir RAM:bbsx
+    C:LhA >NIL: x BBSKit:Archives/xemviewdata.lha RAM:bbsx/
+    Copy >NIL: RAM:bbsx/fonts BBSKit:Fonts ALL
+    Copy >NIL: RAM:bbsx/xemviewdata.library_000 BBSKit:Libs/xemviewdata.library
+    Delete >NIL: RAM:bbsx ALL FORCE
+  EndIF
+EndIF
+IF EXISTS BBSKit:Archives/Term.lha
+  IF NOT EXISTS BBSKit:S/term-unpacked
+    Echo "First start: unpacking term 4.8. Please wait, do not switch off..."
+    IF EXISTS BBSKit:Term_4.8
+      Delete >NIL: BBSKit:Term_4.8 ALL FORCE
+    EndIF
+    C:LhA >NIL: x BBSKit:Archives/Term.lha Term_4.8/term Term_4.8/gtlayout.library Term_4.8/term-4.8.txt Term_4.8/Libs/#? Term_4.8/Fonts/#? BBSKit:
+    IF EXISTS BBSKit:Term_4.8/term
+      Echo >BBSKit:S/term-unpacked "ok"
+    EndIF
+  EndIF
+EndIF
