@@ -16,9 +16,14 @@ The present version stays a **pre-release** until the classic Amigas have been t
 
 ## Known faults
 
-| Fault | Where | Status |
+None open at the moment.
+
+| Fixed | Where | Fixed in |
 |---|---|---|
-| The double click on an ADF does not work if the system has its own `deficons.prefs` without an entry for `.adf`. The installer leaves that file alone, but still reports that the double click works | CaffeineOS (found in emulation, 30-12-2026); possibly other customised AmigaOS 3.2 systems | open; allowed under the freeze as a compatibility fix. Until then, open the ADF from the AmiDisk window |
+| After *Next* or *Previous* the list still showed the files of the previous disk. Display only; the disk itself was changed correctly | all systems, 1.0 and 1.0.1 | 1.0.3, shown on a real Amiga 600 with PiStorm |
+| The double click on an ADF did not work if the system had its own `deficons.prefs` without an entry for `.adf` | CaffeineOS, possibly other customised AmigaOS 3.2 systems | 1.0.3, **shown in emulation only** |
+
+Known limit: booting through the THEA1200's own floppy drive is not available there.
 
 ## Deferred: Direct Game Boot
 

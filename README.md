@@ -111,9 +111,9 @@ in RTG (1280×720, 24-bit), launched next to its original game carousel.
   driver, because the OS 3.2 `printer.device` needs a V44 PED that the OS-3.1
   AmiAirPrint driver lacks (which caused an "Error 988" blank page for colour).
 
-### [LSN AmiDisk 1.0.1 (pre-release): ADF disk images with a double click](amiga/amidisk/)
+### [LSN AmiDisk 1.0.3 (pre-release): ADF disk images with a double click](amiga/amidisk/)
 Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its own window. Kickstart 2.04 and up, any 68000 or better.
-- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. In use on a real THEA1200 (3.2.3) and Amiga 600 (3.1). [What is proven per machine](amiga/amidisk/docs/VALIDATION.md).
+- 🧪 **CONDITIONAL GO:** 180 of 180 core tests passed in emulation, on 12 profiles. In use on a real THEA1200 (3.2.3), an Amiga 600 (3.1) and an Amiga 600 with PiStorm (3.2.3). [What is proven per machine](amiga/amidisk/docs/VALIDATION.md).
 - **Feature freeze:** fixes and compatibility only. See the [roadmap](amiga/amidisk/ROADMAP.md).
 - ⚠️ **Writing to a floppy or Gotek image destroys everything already on it.**
 - Includes its own disk driver, [`lsnadf.device`](amiga/lsnadf-device/), as a separate component.
@@ -133,7 +133,7 @@ One private network volume for each retro computer, in use on the real A600 and 
 |---|---|
 | `A600AirPrint-public.adf` | A600AirPrint 1.0. The printer address is a placeholder; rebuild the image with [`amiga/build/build_public.py`](amiga/build/), or set the address after installation. |
 | `AirPrintPS-public.adf` | AirPrintPS 1.0, direct route only. Same configuration method. |
-| `LSN-AmiDisk-1.0.1.lha`, `LSN-AmiDisk-1.0.1.adf` | LSN AmiDisk 1.0.1, **pre-release**, tested in emulation and on one THEA1200. English and Dutch. |
+| `LSN-AmiDisk-1.0.3.lha`, `LSN-AmiDisk-1.0.3.adf` | LSN AmiDisk 1.0.3, **pre-release**, tested in emulation; in use on a THEA1200 and two Amiga 600s. English and Dutch. |
 | `lsnadf.device-1.0.lha` | The AmiDisk disk driver on its own, with its programming documentation. |
 | `THEA1200-BBS-Kit-1.0.zip` | THEA1200 BBS-Kit 1.0, **pre-release**, CONDITIONAL GO. Contains the unmodified Aminet archives of telser 1.40 and its free key; the package may not be sold. |
 

@@ -41,9 +41,15 @@ int kopieer(const char *a, const char *b) {
 
 /* ---- image beoordelen zonder te mounten ---- */
 static ULONG L(const UBYTE *p) { return ((ULONG)p[0] << 24) | ((ULONG)p[1] << 16) | (p[2] << 8) | p[3]; }
+/* zeg erbij als het hele volume ontbreekt, bijvoorbeeld een netwerkshare die niet gekoppeld is */
+static void niet_open(const char *pad) {
+  char n[40]; const char *p = strchr(pad, ':'); struct DosList *d; int er = 1;
+  if (p && p > pad && p - pad < 39) { memcpy(n, pad, p - pad); n[p - pad] = 0; d = LockDosList(LDF_VOLUMES | LDF_ASSIGNS | LDF_DEVICES | LDF_READ); er = FindDosEntry(d, n, LDF_VOLUMES | LDF_ASSIGNS | LDF_DEVICES) != NULL; UnLockDosList(LDF_VOLUMES | LDF_ASSIGNS | LDF_DEVICES | LDF_READ); }
+  if (er) zet_fout(T("Niet te openen: %s", "Cannot open: %s"), FilePart((STRPTR)pad)); else zet_fout(T("%s: is niet aangemeld. Koppel die eerst.", "%s: is not mounted. Connect it first."), n);
+}
 int bekijk(const char *pad, struct Info *i) {
   BPTR f = open_lang(pad); UBYTE *b; ULONG s = 0, o; int k, n, r = 0; memset(i, 0, sizeof *i);
-  if (!f) { zet_fout(T("Niet te openen: %s", "Cannot open: %s"), FilePart((STRPTR)pad)); return 0; }
+  if (!f) { niet_open(pad); return 0; }
   if ((b = AllocMem(1024, MEMF_ANY))) {
     Seek(f, 0, OFFSET_END); i->grootte = Seek(f, 0, OFFSET_BEGINNING);
     if (i->grootte != 901120 && i->grootte != 1802240) zet_fout(T("Geen ADF van 880 KB of 1,76 MB (grootte: %ld bytes).", "Not an 880K or 1.76M ADF (size: %ld bytes)."), i->grootte);

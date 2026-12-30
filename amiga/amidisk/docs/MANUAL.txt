@@ -80,7 +80,10 @@ WHAT THE INSTALLER CHANGES
   - settings in ENVARC:AmiDisk
   - an icon ENVARC:Sys/def_adf.info
   - AmigaOS 3.2: turns on DefIcons (part of the
-    system) through a script in WBStartup
+    system) through a script in WBStartup. If the
+    file ENVARC:deficons.prefs does not know .adf,
+    one line is added; the original is kept in
+    ENVARC:AmiDisk
   - Workbench 2.x/3.1: AmiDisk-Klik in WBStartup. It
     shows Workbench a virtual icon for ADF files and
     writes nothing to disk

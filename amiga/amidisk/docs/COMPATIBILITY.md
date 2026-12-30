@@ -1,4 +1,4 @@
-# LSN AmiDisk 1.0.1: compatibility
+# LSN AmiDisk 1.0.3: compatibility
 
 **Status: CONDITIONAL GO. This page gives the results in emulation. They do not prove that AmiDisk works on the real machine. What is proven there is in [VALIDATION.md](VALIDATION.md).**
 
@@ -12,9 +12,9 @@ Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 
 | Amiga 500 PiStorm ("Power500"), Workbench 3.1 | 68040, Kickstart 40.63. **The real machine has 45.66** | 15/15 | CONDITIONAL GO |
 | Amiga 500 Rev. 3 | 68000, 1 MB, Kickstart 40.63 (assumed) | 15/15 | **HOLD**: its processor, memory and Kickstart are not recorded. Kickstart 1.3 is not supported |
 | Amiga 600 Furia | 68020, 5.5 MB fast, Kickstart 40.63 | 15/15 | in use on the real machine; validation not complete |
-| Amiga 600 PiStorm ("Power600") | 68030, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
+| Amiga 600 PiStorm ("Power600") | 68030, Kickstart 47.115. **The real machine reports a 68040** | 15/15 | in use on the real machine; validation not complete |
 | Amiga 1200 TF1230 | 68030, AGA, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
-| Amiga 1200 PiStorm32 ("PowerAmiga"), CaffeineOS | 68030, AGA, Kickstart 47.115. **The real machine has 45.57** | 15/15 | CONDITIONAL GO; **the double click on Workbench does not work** |
+| Amiga 1200 PiStorm32 ("PowerAmiga"), CaffeineOS | 68030, AGA, Kickstart 47.115. **The real machine has 45.57** | 15/15 | CONDITIONAL GO. The double click did not work with 1.0.1; since 1.0.3 the ADF is recognised, in emulation |
 | THEA1200, Workbench 3.1 | 68020, Kickstart 40.63 | 15/15 | CONDITIONAL GO |
 | THEA1200, Workbench 3.2.3 AGA | 68020, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
 | THEA1200, Workbench 3.2.3 RTG | 68020, Kickstart 47.115, tested on a PAL screen | 15/15 | in use on the real machine; validation not complete. Booting through its floppy drive does not work |
@@ -28,7 +28,7 @@ There are exactly two Amiga 600s: the Furia and the Power600.
 | 68000, 1 MB, Kickstart 3.1 | shows that a plain 68000 is enough | 15/15 |
 | 68000, 1 MB, Kickstart 2.05 | shows the lower Kickstart limit that was tested | 15/15 |
 
-A PiStorm (Emu68) cannot be emulated; those profiles only match its processor class, Kickstart and system software.
+A PiStorm (Emu68) cannot be emulated; those profiles only approximate its processor, Kickstart and system software.
 
 ## What works for which disk
 
