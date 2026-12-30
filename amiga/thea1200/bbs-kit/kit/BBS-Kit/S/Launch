@@ -1,0 +1,75 @@
+.KEY PREFS/A,HOST
+.BRA {
+.KET }
+; BBSKit launcher: finds your own copy of term 4.8 and starts it on the virtual modem.
+; Only temporary assigns are made. Your System: disk is not modified.
+FailAt 21
+Stack 20000
+Execute BBSKit:S/Unpack
+Execute BBSKit:BBS-Setup
+IF NOT EXISTS BBSKit:telser/bin/telser
+  Echo "telser could not be unpacked. Is BBSKit: write protected or full?"
+  Quit 5
+EndIF
+Assign >NIL: TERMHOME: EXISTS
+IF WARN
+  IF EXISTS BBSKit:S/term-drawer
+    Echo >T:bbskit.cmd "Assign >NIL: TERMHOME: " NOLINE
+    Type >>T:bbskit.cmd BBSKit:S/term-drawer
+    Execute T:bbskit.cmd
+  EndIF
+EndIF
+Assign >NIL: TERMHOME: EXISTS
+IF WARN
+  IF EXISTS SYS:Term_4.8/term
+    Assign TERMHOME: SYS:Term_4.8
+  EndIF
+  IF EXISTS Work:Term_4.8/term
+    Assign TERMHOME: Work:Term_4.8
+  EndIF
+  IF EXISTS BBSKit:Term_4.8/term
+    Assign TERMHOME: BBSKit:Term_4.8
+  EndIF
+EndIF
+Assign >NIL: TERMHOME: EXISTS
+IF WARN
+  RequestFile >T:bbskit.pick DRAWER Work: TITLE "Where is term 4.8?" DRAWERSONLY NOICONS
+  IF WARN
+    Echo "Cancelled. Install term 4.8 first (Aminet: comm/term/Term.lha)."
+    Quit 5
+  EndIF
+  Echo >T:bbskit.cmd "Assign >NIL: TERMHOME: " NOLINE
+  Type >>T:bbskit.cmd T:bbskit.pick
+  Execute T:bbskit.cmd
+  IF EXISTS TERMHOME:term
+    Copy >NIL: T:bbskit.pick BBSKit:S/term-drawer
+  EndIF
+EndIF
+IF NOT EXISTS TERMHOME:term
+  Echo "There is no program called 'term' in that drawer."
+  Assign >NIL: TERMHOME: REMOVE
+  IF EXISTS BBSKit:S/term-drawer
+    Delete >NIL: BBSKit:S/term-drawer
+  EndIF
+  Quit 5
+EndIF
+Assign >NIL: LIBS: TERMHOME: ADD
+IF EXISTS TERMHOME:Libs
+  Assign >NIL: LIBS: TERMHOME:Libs ADD
+EndIF
+IF EXISTS TERMHOME:Fonts
+  Assign >NIL: FONTS: TERMHOME:Fonts ADD
+EndIF
+IF "{PREFS}" EQ "term-viewdata.prefs"
+  IF NOT EXISTS LIBS:xemviewdata.library
+    Echo "Viewdata support is missing: put xemviewdata.lha in BBS-Kit/Archives."
+    Quit 5
+  EndIF
+EndIF
+Run >NIL: SYS:System/RexxMast
+IF "{HOST}" EQ ""
+  Run >NIL: TERMHOME:term SETTINGS BBSKit:Term-Data/Config/{PREFS} DEVICE telser.device UNIT 0
+ELSE
+  SetEnv BBSKit.host {HOST}
+  Run >NIL: TERMHOME:term SETTINGS BBSKit:Term-Data/Config/{PREFS} DEVICE telser.device UNIT 0 STARTUP BBSKit:BBS-Connect.term
+EndIF

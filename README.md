@@ -117,6 +117,12 @@ Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its o
 - ⚠️ **Writing to a floppy or Gotek image destroys everything already on it.**
 - Includes its own disk driver, [`lsnadf.device`](amiga/lsnadf-device/), as a separate component.
 
+### [THEA1200 BBS-Kit 1.0: Term 4.8 on internet BBSes](amiga/thea1200/bbs-kit/)
+Starts the THEA1200's own Workbench 3.1 in Pandory's Amiberry Lite and lets an unmodified Term 4.8 dial BBSes: Term 4.8 → `telser.device` → `bsdsocket.library` → TCP/IP → BBS. Works without the rest of this network.
+- **CONDITIONAL GO – independent validation pending.**
+- Two successful cold starts per profile in Amiberry Lite on a physical THEA1200, without a picture. The visible use is 🧪 emulator-tested only.
+- Separate [ANSI](amiga/thea1200/bbs-kit/docs/ANSI.md) and [Viewdata](amiga/thea1200/bbs-kit/docs/VIEWDATA.md) profiles.
+
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
 One private network volume for each retro computer, in use on the real A600 and A1200.
 
@@ -128,8 +134,9 @@ One private network volume for each retro computer, in use on the real A600 and 
 | `AirPrintPS-public.adf` | AirPrintPS 1.0, direct route only. Same configuration method. |
 | `LSN-AmiDisk-1.0.lha`, `LSN-AmiDisk-1.0.adf` | LSN AmiDisk 1.0, **pre-release**, tested in emulation only. English and Dutch. |
 | `lsnadf.device-1.0.lha` | The AmiDisk disk driver on its own, with its programming documentation. |
+| `THEA1200-BBS-Kit-1.0.zip` | THEA1200 BBS-Kit 1.0, **pre-release**, CONDITIONAL GO. Contains the unmodified Aminet archives of telser 1.40 and its free key; the package may not be sold. |
 
-The two printing images contain only this project's files plus the MIT-licensed AmiAirPrint binaries. The AmiDisk files contain only this project's own programs, with the public-domain runtime libnix. They contain **no** Workbench files, ROMs, TCP/IP stack or credentials.
+The two printing images contain only this project's files plus the MIT-licensed AmiAirPrint binaries. The AmiDisk files contain only this project's own programs, with the public-domain runtime libnix. The BBS-Kit contains this project's scripts and settings plus the two telser archives. All of them contain **no** Workbench files, ROMs, TCP/IP stack or credentials.
 
 ## Repository layout
 
@@ -148,6 +155,7 @@ amiga/a1200-pistorm/ BoingBall source
 amiga/a500-tf536/    status only (not in this release)
 amiga/thea1200/      THEA1200 install guide (networked Workbench 3.2.3 in RTG);
                      documentation only, nothing copyrighted is distributed
+                     bbs-kit/ Term 4.8 on internet BBSes: scripts, settings, tests (pre-release)
 amiga/amidisk/       LSN AmiDisk: source, manual, test report (pre-release)
 amiga/lsnadf-device/ lsnadf.device, the AmiDisk disk driver: source and documentation
 amiga/build/         build_public.py and network.example.ini
@@ -171,6 +179,7 @@ tools/               publish-check.py, the pre-publication scanner
 - **Third-party binaries in git, except the MIT-licensed AmiAirPrint.**
   - AmiTCP, plipbox.device, smbfs, smb2-handler and WirelessManager are GPL; filesysbox.library is BSD. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
   - The Wi-Fi driver fix is only referenced (upstream PR #1), because its licence terms are not established.
+  - telser is freely distributable shareware. It is not in git; only the BBS-Kit release package contains its original archives.
 - **Credentials or private network data.**
   - Scripts use `@@PASSWORD@@`.
   - Addresses in the documentation are examples (`192.168.1.x`).

@@ -1,0 +1,61 @@
+TERM 4.8 ON THEA1200 (PANDORY AMIBERRY LITE) - CONNECTING TO bbs.silfenpath.com
+Revision 2, for BBS-Kit 1.0
+
+WHY IT DOES NOT WORK YET
+  1. term is set to serial.device. That is the Amiga's physical serial port, and nothing
+     is connected to it. It cannot reach the internet.
+     You need telser.device: a virtual modem that uses the network. It is in the BBS-Kit.
+  2. If no text appears when you type: with 9600 baud and Handshaking "None", term asks at
+     startup whether to enable RTS/CTS. While that question is open, term ignores the
+     keyboard, even though the status says "Ready". Click "No" to continue; "Yes" leads to
+     a second question, "No DSR signal detected!". This is one proven cause, not
+     necessarily the only one. The steps below avoid the question completely.
+
+PREPARE THE USB STICK (on your PC)
+  1. Copy the folder BBS-Kit from THEA1200-BBS-Kit-1.0.zip to the root of the stick.
+
+SET UP AMIBERRY LITE (once)
+  The menu names come from the program's source code and may look slightly different.
+  2. Load your working Workbench configuration, but do not start it yet.
+  3. Expansions:       tick bsdsocket.library
+     Sound:            choose Enabled (with sound off, term freezes after connecting)
+  4. Hard drives/CD:   Add Directory/Archive
+       Device Name:    BBSKIT
+       Volume Label:   BBSKit       (exactly like this)
+       Path:           /run/media/usb/BBS-Kit      (use Select Directory)
+       Read/Write:     on
+       Bootable:       off
+  5. Configurations:   Save, then Start.
+
+START TERM (every time)
+  6. If term is already open, quit it. Do not start it from its own icon.
+  7. Open the BBSKit disk and double-click Start-Term.
+     The first start unpacks some files. If it asks "Where is term 4.8?", select the
+     drawer that contains the term program and click Ok.
+  8. You should see:   ATX3E1V1Q0
+                       OK
+     "OK" means the virtual modem is working.
+  9. Hold the right mouse button and choose Settings > Terminal...
+     Tick "BBS-ANSI compliant" and click Use. Do this at every start: whether
+     "Save settings" keeps it has not been tested.
+
+CONNECT
+ 10. Type this and press Return:
+        ATDTbbs.silfenpath.com,23
+ 11. When you see "Press [ESC] twice", press Esc twice quickly.
+     You have 15 seconds.
+ 12. The login screen appears. Press L to log in or R to register.
+ 13. To disconnect: Phone > Hang up.
+
+SETTINGS (Start-Term sets these for you)
+     Serial device:  telser.device, unit 0
+     Local echo:     OFF. The BBS echoes what you type; with local echo on, you
+                     would see every letter twice.
+     Emulation:      ANSI/VT220
+     The speed shown (19,200) does not matter: the connection goes over the network.
+
+IF IT DOES NOT CONNECT
+     No "OK" in step 8:        term was not started with Start-Term.
+     "OK" but no connection:   check that Pandory has a working network connection.
+
+Licence of this guide: CC BY 4.0, The Love Shack Network contributors.

@@ -1,0 +1,2 @@
+; Dial glasstty.com:6502 (Telstar viewdata)
+Execute BBSKit:S/Launch term-viewdata.prefs glasstty

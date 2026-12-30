@@ -1,0 +1,19 @@
+; BBSKit boot helper for Pandory Amiberry Lite.
+; Lite has no room for the RTG graphics card on THEA1200, so the RTG monitor
+; driver is hidden for this session. Then your own, unmodified
+; Startup-Sequence runs from DH0:. Nothing is written to DH0:.
+FailAt 21
+DH0:C/Assign SYS: DH0:
+DH0:C/Assign C: DH0:C
+DH0:C/Assign S: DH0:S
+Assign L: DH0:L
+Assign LIBS: DH0:Libs
+Assign FONTS: DH0:Fonts
+MakeDir RAM:BBSKit RAM:BBSKit/Monitors RAM:BBSKit/T
+; T: must be in RAM, or Execute would leave a temporary file on DH0:
+Assign T: RAM:BBSKit/T
+Copy >NIL: DH0:Devs/Monitors/~(RTG#?) RAM:BBSKit/Monitors CLONE
+Assign DEVS: RAM:BBSKit
+Assign DEVS: DH0:Devs ADD
+CD SYS:
+Execute DH0:S/Startup-Sequence

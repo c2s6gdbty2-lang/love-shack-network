@@ -1,0 +1,6 @@
+#alias        hostname or IP      port term  bits               rlogin? login-id    script-file
+#                                            01234567890
+# Bit 10 = ignore telnet negotiation = plain raw TCP. Use it for services that are not telnet.
+glasstty      glasstty.com        6502 ansi  00000000001        n       ""          ""
+# Default for every other "ATDT host,port": normal telnet BBS.
+~             ""                  23   ansi  10111100000        n       ""          ""

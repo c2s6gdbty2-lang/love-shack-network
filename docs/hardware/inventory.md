@@ -17,7 +17,7 @@
 | [ZX Spectrum with Spectranext](zx-spectrum-spectranext.md) | Z80 | Spectranext firmware 2.1 | ✅ TNFS and SFTP | mount after a server restart |
 | [Commodore 64 Ultimate](c64-ultimate.md) | – | – | ✅ FTP | most of the read-only collection tests |
 | [Atari 800XL](atari-800xl.md) | 6502 | – | ✅ FujiNet | – |
-| [THEA1200](thea1200.md) | ARM, Amiga emulation; firmware 1.0.0 | custom Workbench 3.2.3 (RTG) + built-in Workbench/AGS | ✅ Pandory + USB Ethernet, `bsdsocket` | Directory Opus on the real machine |
+| [THEA1200](thea1200.md) | ARM, Amiga emulation; firmware 1.0.0 | custom Workbench 3.2.3 (RTG) + built-in Workbench/AGS | ✅ Pandory + USB Ethernet, `bsdsocket` | Directory Opus on the real machine; visible run of the [BBS-Kit](../../amiga/thea1200/bbs-kit/) in Amiberry Lite |
 | [Raspberry Pi 5 retro server](retroserver.md) | – | Debian 13 | LAN | – (running) |
 
 The Amiga 500 Chicken Lips and the Amiga 500 Plus are two different machines.

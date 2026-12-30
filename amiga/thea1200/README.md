@@ -32,6 +32,8 @@ HDF that the firmware launches from its Programs menu.
 > not distributed.** Supply your own legally obtained copies. See
 > [What is not distributed](#what-is-not-distributed).
 
+**Separate package:** [THEA1200 BBS-Kit 1.0](bbs-kit/) (pre-release, CONDITIONAL GO) uses the stock Workbench 3.1 instead of this custom build.
+
 ## Hardware
 
 | Item | Value |

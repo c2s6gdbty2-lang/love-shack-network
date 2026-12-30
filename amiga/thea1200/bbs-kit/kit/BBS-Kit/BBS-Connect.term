@@ -1,0 +1,7 @@
+/* BBSKit: dial the host named in ENV:BBSKit.host */
+OPTIONS RESULTS
+OPTIONS FAILAT 21
+host = 'glasstty'
+IF OPEN(f,'ENV:BBSKit.host','R') THEN DO; host = STRIP(READLN(f)); CALL CLOSE(f); END
+SEND TEXT 'ATDT'host'\r'
+EXIT
