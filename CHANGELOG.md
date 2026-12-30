@@ -1,5 +1,21 @@
 # Changelog
 
+## THEA1200 BBS-Kit 1.0: external user validation (30-12-2026)
+
+Documentation only; the package and the release files are unchanged. Status stays
+CONDITIONAL GO.
+
+### Added
+- [External user validation](amiga/thea1200/bbs-kit/docs/EXTERNAL-VALIDATION.md):
+  Steven McWhan, an independent THEA1200 user, confirmed ANSI BBS access with
+  Term 4.8 through the BBS-Kit, also after many power cycles. His own GPTerm setup
+  on Telstar is shown too; it is not part of the kit.
+- Three photos, used with permission, cropped and without private data or metadata.
+
+### Still pending
+- External validation of the kit's Viewdata profile, a clean installation, and
+  removal of the kit.
+
 ## LSN AmiDisk: feature freeze (30-12-2026)
 
 Documentation only; the release files did not change.

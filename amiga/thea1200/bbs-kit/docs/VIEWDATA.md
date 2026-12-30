@@ -1,6 +1,6 @@
 # Viewdata profile (`term-viewdata.prefs`)
 
-For Prestel-style viewdata services: 40 columns, block graphics, raw TCP. **Validation: connection and page data proven in Amiberry Lite on a physical THEA1200, without a picture. Picture and menus proven in emulation only. Independent validation pending.**
+For Prestel-style viewdata services: 40 columns, block graphics, raw TCP. **Validation: connection and page data proven in Amiberry Lite on a physical THEA1200, without a picture. Picture and menus proven in emulation only. Independent validation of this profile is pending.**
 
 | Setting | Value |
 |---|---|

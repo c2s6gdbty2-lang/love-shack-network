@@ -1,6 +1,6 @@
 # ANSI profile (`term-ansi.prefs`)
 
-For normal Telnet BBSes. **Validation: connection proven in Amiberry Lite on a physical THEA1200, without a picture. Picture proven in emulation only. Independent validation pending.**
+For normal Telnet BBSes. **Validation: connection proven in Amiberry Lite on a physical THEA1200, without a picture. Picture and keyboard confirmed by an [independent THEA1200 user](EXTERNAL-VALIDATION.md).**
 
 | Setting | Value |
 |---|---|

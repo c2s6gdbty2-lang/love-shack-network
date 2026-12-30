@@ -120,8 +120,8 @@ Mount, swap, start and boot ADF images from Workbench, Directory Opus 5 or its o
 
 ### [THEA1200 BBS-Kit 1.0: Term 4.8 on internet BBSes](amiga/thea1200/bbs-kit/)
 Starts the THEA1200's own Workbench 3.1 in Pandory's Amiberry Lite and lets an unmodified Term 4.8 dial BBSes: Term 4.8 → `telser.device` → `bsdsocket.library` → TCP/IP → BBS. Works without the rest of this network.
-- **CONDITIONAL GO – independent validation pending.**
-- Two successful cold starts per profile in Amiberry Lite on a physical THEA1200, without a picture. The visible use is 🧪 emulator-tested only.
+- **CONDITIONAL GO.** ✅ [Externally validated](amiga/thea1200/bbs-kit/docs/EXTERNAL-VALIDATION.md) by an independent THEA1200 user for ANSI BBS access with Term 4.8, also after many power cycles.
+- Own tests: two successful cold starts per profile in Amiberry Lite on a physical THEA1200, without a picture. The visible use of the Viewdata profile is 🧪 emulator-tested only.
 - Separate [ANSI](amiga/thea1200/bbs-kit/docs/ANSI.md) and [Viewdata](amiga/thea1200/bbs-kit/docs/VIEWDATA.md) profiles.
 
 ### [Dedicated System Storage 1.0](server/lsn-systems/)
@@ -196,6 +196,7 @@ The Amiga scripts and their on-screen texts are **Dutch**. They are the exact fi
 |---|---|
 | Original code | MIT, see [`LICENSE`](LICENSE) |
 | Original documentation and photos | CC BY 4.0, see [`LICENSE-docs`](LICENSE-docs) |
+| `images/thea1200/bbs-kit/`: photos by an external user | © Steven McWhan, used with permission; not CC BY |
 | [`docs/COMPUTERFLUID.md`](docs/COMPUTERFLUID.md) | MIT, see [`LICENSE`](LICENSE) |
 | Third-party components | their own licences, see [`THIRD_PARTY.md`](THIRD_PARTY.md) |
 
