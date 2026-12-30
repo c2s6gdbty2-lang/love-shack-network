@@ -136,7 +136,7 @@ Photos: [`images/a500-pistorm/`](../../images/a500-pistorm/). Details: [`tests/a
 
 ## Known limitations
 
-- **WiFiPi PR #1.** The driver fix is not yet merged upstream. With the official driver, WPA2 fails.
+- **WiFiPi PR #1.** The driver fix was merged upstream on 26-12-2026. Drivers built before that fail with WPA2. The merged version was not tested here.
 - **Static addresses.** No DHCP and no mDNS. Use fixed addresses and router reservations for the Amiga, the printer and the server.
 - **One connection at a time.** Wi-Fi or Plipbox, never both.
 - **No `Avail FLUSH` while WiFiNet is in use.** It can hang the machine.

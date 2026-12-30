@@ -42,7 +42,7 @@ The plan: an ESP32 on a USB port of the THEA1200 as a serial modem, with PPP to 
 | Roadshow packages (A600, PowerAmiga, Power600) | Roadshow is commercial |
 | IBrowse 3.1 with AmiSSL | IBrowse is commercial. Now confirmed on the real THEA1200 (December 2026): loads pages over HTTPS. Still not distributed — buy your own licence |
 | AWeb package for the A600 | Works on the real machine, but contains classes licensed for private use only |
-| Start floppy for CompactFlash on an A600 with Kickstart 37.299 | Contains Workbench 2.05 |
+| Start floppy for CompactFlash on the Power600 with its original Kickstart 2.05 (37.299), before the PiStorm | Contains Workbench 2.05 |
 
 ## Not finished
 

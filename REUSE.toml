@@ -1,0 +1,46 @@
+# Machine-readable licence map (https://reuse.software). For people: LICENSING.md.
+# Tested files are not edited to add a header, because their checksums are published.
+# When several entries match a file, the last one applies.
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 The Love Shack Network contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["**.md", "**.jpg", "**.png", "amiga/amidisk/docs/**", "amiga/thea1200/bbs-kit/GUIDE-SilfenPath.txt", "amiga/thea1200/bbs-kit/kit/README.txt"]
+SPDX-FileCopyrightText = "2026 The Love Shack Network contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "docs/COMPUTERFLUID.md"
+SPDX-FileCopyrightText = "2026 The Love Shack Network contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["amiga/amidisk/LICENSE", "amiga/amidisk/src/**", "amiga/amidisk/icons/**", "amiga/amidisk/machines/**", "amiga/lsnadf-device/LICENSE", "amiga/lsnadf-device/SHA256", "amiga/lsnadf-device/src/**"]
+SPDX-FileCopyrightText = "2026 Erik Vermeer - Love Shack Network"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["amiga/amidisk/**.md", "amiga/amidisk/amidisk.png", "amiga/amidisk/docs/**", "amiga/lsnadf-device/**.md"]
+SPDX-FileCopyrightText = "2026 Erik Vermeer - Love Shack Network"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# AmiAirPrint 1.2 (MIT) and the project's patch on it
+[[annotations]]
+path = ["amiga/*/*/Bestanden/AirPrint", "amiga/*/*/Bestanden/airprint.device", "amiga/*/*/Bestanden/AmiAirPrint*", "amiga/*/*/C/AirPrintProbe", "amiga/*/*/Docs/AmiAirPrint*", "printing/amiairprint/AmiAirPrint*", "printing/amiairprint/LICENSE-AmiAirPrint"]
+SPDX-FileCopyrightText = "2026 Andreas \"Andiweli\" Stuermer"
+SPDX-License-Identifier = "MIT"
+
+# amimcp / amiagent (Apache-2.0) and the project's changes to it
+[[annotations]]
+path = ["amiga/a500-pistorm/AmiAgent/LICENSE-amimcp", "amiga/a500-pistorm/AmiAgent/NOTICE-amimcp", "amiga/a500-pistorm/AmiAgent/icons/amimon.info"]
+SPDX-FileCopyrightText = "2026 Thomas Luebker"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = ["amiga/a500-pistorm/AmiAgent/patches/**", "amiga/a600/AmiAgent-WriteSafe/patches/**", "amiga/a600/AmiAgent-WriteSafe/src/**"]
+SPDX-FileCopyrightText = ["2026 Thomas Luebker", "2026 The Love Shack Network contributors"]
+SPDX-License-Identifier = "Apache-2.0"

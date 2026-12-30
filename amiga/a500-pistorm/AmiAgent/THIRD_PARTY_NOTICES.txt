@@ -22,11 +22,11 @@ The project's own files (scripts, filter, build tools) are MIT, its
 documentation CC BY 4.0; see the source repository. No third-party code is
 relicensed by this file.
 
-OPEN QUESTIONS (asked to the author on 19-10-2026, no answer yet; not settled):
-  1. __mathieeedoubbas.c has no header of its own; see section 2f.
-  2. The amiga-gcc README still lists "newlib: Free Software Foundation, GNU
-     GENERAL PUBLIC LICENSE V2". The file headers above, added by the same
-     author, say MIT.
+RESOLVED QUESTIONS (asked to the author on 19-10-2026, settled on 20-10-2026):
+  1. __mathieeedoubbas.c now has a header upstream: MIT over public-domain
+     libnix code (newlib-cygwin commit 29f226ee). The code is unchanged.
+  2. The amiga-gcc README now lists newlib as permissive (BSD/MIT-style mix)
+     instead of GPL V2 (commit 621b85c).
 
 This product includes software developed by the University of California,
 Berkeley and its contributors.
@@ -179,7 +179,7 @@ ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 ----------------------------------------------------------------------------
-2f. __mathieeedoubbas.c - a two-line machine-generated library-base declaration without a header of its own. The fork's COPYING.NEWLIB says its notices apply to files that do not say otherwise; the notice it gives for the author's AmigaOS work is (OPEN QUESTION, asked to the author on 19-10-2026: confirm that this notice covers __mathieeedoubbas.c):
+2f. __mathieeedoubbas.c - a two-line machine-generated library-base declaration without a header of its own. The fork's COPYING.NEWLIB says its notices apply to files that do not say otherwise; the notice it gives for the author's AmigaOS work is (since 20-10-2026 the file has this licence in its own header, commit 29f226ee):
 
 Copyright (c) 2018-2026 Stefan "Bebbo" Franke
 

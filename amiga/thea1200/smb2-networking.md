@@ -76,8 +76,8 @@ stack is added on the Amiga side.
 |---|---|---|---|---|
 | `smb2-handler` (smb2fs) | 53.10, `.020` build | **GPL-2.0** © Fredrik Wikström (salass00) | Aminet `disk/misc/smb2fs.m68k-amigaos.lha` | the handler itself |
 | libsmb2 | (bundled, static) | **LGPL-2.1** | github.com/sahlberg/libsmb2 | statically linked into the handler |
-| `filesysbox.library` | **54.10**, `.020` build | **BSD-2-Clause** © Fredrik Wikström | github.com/salass00/filesysbox, release `V54.10` | required; the old Aminet `util/libs/filesysbox.lha` (v0.730) is **too old** |
-| `FbxDismount` | with filesysbox 54.10 | BSD-2-Clause | same archive | clean unmount command |
+| `filesysbox.library` | **54.10**, `.020` build | **AROS Public License 1.1** © Leif Salomonsson, Fredrik Wikström | github.com/salass00/filesysbox, release `V54.10` | required; the old Aminet `util/libs/filesysbox.lha` (v0.730) is **too old** |
+| `FbxDismount` | with filesysbox 54.10 | AROS Public License 1.1 | same archive | clean unmount command |
 | `bsdsocket.library` | Amiberry `bsdsocket_emu` | — | emulator | already present on the THEA1200 |
 
 - The `.020` (68020) builds are used; `cpu_type` on the THEA1200 is `68020/68881`.
