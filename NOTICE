@@ -1,0 +1,25 @@
+The Love Shack Network
+Copyright (c) 2026 The Love Shack Network contributors
+LSN AmiDisk and lsnadf.device: Copyright (c) 2026 Erik Vermeer - Love Shack Network
+
+Original code is MIT, original documentation and photos are CC BY 4.0.
+LICENSING.md says which licence applies to which part.
+
+This repository or its release packages contain work of others:
+
+AmiAirPrint - Copyright (c) 2026 Andreas "Andiweli" Stuermer. MIT.
+  airprint.device, AirPrint and AirPrintProbe were modified by this project
+  (printing/amiairprint/AmiAirPrint-1.2-ps1.diff). The two settings programs
+  differ from the original by one byte each.
+font8x8, inside AmiAirPrint. Public domain.
+
+amimcp, amiagent, amimon - Copyright 2026 Thomas Luebker. Apache License 2.0.
+  Modified by this project (the patches directories and writesafe.c).
+  The original notice is amiga/a500-pistorm/AmiAgent/NOTICE-amimcp.
+C runtime inside the released amiagent and amimon programs: newlib, libnix and
+  libgcc. The notices are in amiga/a500-pistorm/AmiAgent/THIRD_PARTY_NOTICES.txt.
+This product includes software developed by the University of California,
+Berkeley and its contributors.
+
+telser 1.40 and its free key - Copyright (c) 1994-1996 Sam Yee. Freely
+  distributable, unmodified and not for sale. Only in the BBS-Kit release.

@@ -18,7 +18,7 @@
 | vsftpd | FTP for the 8-bit machines and the A600 FTP client | a separate account gives the C64 Ultimate a read-only view of the C64 collection; tests on the real machine are not complete |
 | Backup timers | daily copy of data and configuration, weekly health check | incremental, to the backup disk |
 | CUPS | one queue for the network printer | listens on localhost only; `cups-lpd.socket` serves legacy LPD clients |
-| print watchers (systemd timers) | FujiNet every 45 s, C64 Ultimate every 30 s, Meatloaf every 60 s | see [`server/retro-print/`](../../server/retro-print/) |
+| print watchers (systemd timers) | FujiNet every 45 s, C64 Ultimate every 30 s, Meatloaf every 60 s | see [`server/`](../../server/README.md) |
 | BBS list generator and gateway | ports 2323/6464/8023, LAN only | not part of this release |
 | Amiberry 8.3.0 | emulator for development and tests | ROMs are never published |
 | Avahi | mDNS on the LAN | – |

@@ -164,7 +164,7 @@ amiga/common/tools/  icon.py (Amiga icons), asm68k.py (small 68000 assembler),
                      CDCheck/ read-only checks for install scripts (source)
 printing/            print routes; AmiAirPrint patch, licence, provenance
 networking/          AmiTCP, Plipbox, Wi-Fi patch + WiFiLink, RetroMount
-server/              retro server: Samba layout, print watchers + systemd units;
+server/              retro server: Samba layout, PDF repair tool;
                      lsn-systems/ one private volume per machine
 tests/               anonymised test reports and screenshots
 images/              photos of the real-hardware tests (metadata removed)
@@ -177,7 +177,7 @@ tools/               publish-check.py, the pre-publication scanner
 - **AmigaBridge code, patches or images.** Upstream has not published a licence.
 - **Kickstart ROMs or Workbench files.** Use your own legally obtained copies.
 - **Third-party binaries in git, except the MIT-licensed AmiAirPrint.**
-  - AmiTCP, plipbox.device, smbfs, smb2-handler and WirelessManager are GPL; filesysbox.library is BSD. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
+  - AmiTCP, plipbox.device, smbfs, smb2-handler and WirelessManager are GPL; filesysbox.library uses the AROS Public License. Download them; [`THIRD_PARTY.md`](THIRD_PARTY.md) lists sources and the SHA-256 of each tested version.
   - The Wi-Fi driver fix is only referenced (upstream PR #1), because its licence terms are not established.
   - telser is freely distributable shareware. It is not in git; only the BBS-Kit release package contains its original archives.
 - **Credentials or private network data.**
@@ -197,6 +197,8 @@ The Amiga scripts and their on-screen texts are **Dutch**. They are the exact fi
 | Original documentation and photos | CC BY 4.0, see [`LICENSE-docs`](LICENSE-docs) |
 | [`docs/COMPUTERFLUID.md`](docs/COMPUTERFLUID.md) | MIT, see [`LICENSE`](LICENSE) |
 | Third-party components | their own licences, see [`THIRD_PARTY.md`](THIRD_PARTY.md) |
+
+The full overview per component is in [`LICENSING.md`](LICENSING.md).
 
 ## Trademarks
 

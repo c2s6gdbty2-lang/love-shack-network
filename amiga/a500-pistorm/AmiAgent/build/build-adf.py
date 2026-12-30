@@ -152,7 +152,7 @@ def main():
             dst = os.path.join(t, f.replace("/", "_"))
             xdf(adf, "read", f, dst, stdout=subprocess.DEVNULL)
             assert rd(dst) == rd(os.path.join(p, f)), "read-back differs: " + f
-    man = ["AmiAgent 1.0 (amiagent 0.13.2-lsn1 READONLY) - installatiedisk (volume %s)" % VOL,
+    man = ["AmiAgent 1.0.1 (amiagent 0.13.2-lsn1 READONLY) - installatiedisk (volume %s)" % VOL,
            "ADF sha256 %s (not byte-reproducible: xdftool stores the build time)" % sha(rd(adf)), ""]
     for f in sorted(files):
         fp = os.path.join(p, f)

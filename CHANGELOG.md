@@ -1,5 +1,20 @@
 # Changelog
 
+## Licence and provenance update (30-12-2026)
+
+### Added
+- `LICENSING.md`, `NOTICE`, `THIRD_PARTY_LICENSES.md`, `AUTHORS.md`, and `REUSE.toml` with an SPDX licence identifier for every file. No existing licence changed.
+- AmiAgent v1.0.1: the install disk now carries every required notice. The programs are byte-identical to v1.0.
+
+### Removed
+- The print-watcher scripts and systemd units in `server/retro-print/`. Who made the port of 03-10-2026 is not recorded. They stay out until that is known; see [`PROVENANCE.md`](server/retro-print/PROVENANCE.md). Earlier releases still contain them.
+
+### Corrected
+- `filesysbox.library` uses the AROS Public License 1.1, not BSD-2-Clause. It was never distributed here.
+- The Wi-Fi driver fix (WiFiPi.device PR #1) was merged upstream on 26-12-2026.
+- Machine inventory: the "stock" Amiga 600 in older pages is the Furia before its accelerator. There is no third Amiga 600.
+- Licence links in the AmiAgent WRITE-SAFE readme now also work outside the repository.
+
 ## THEA1200 BBS-Kit 1.0, pre-release (30-12-2026) – CONDITIONAL GO
 
 **Independent validation pending.** Proven in Amiberry Lite on a physical

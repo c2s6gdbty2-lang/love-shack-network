@@ -6,7 +6,7 @@ AmiAgent itself stays read-only and stays the default. WRITE-SAFE is not a switc
 
 | Status | What |
 |---|---|
-| ✅ **Proven** | Stock Amiga 600 (details below): first copy, overwrite refusal, path refusal, end of mandate, both Workbench icons, return to READONLY |
+| ✅ **Proven** | The [Amiga 600 Furia](../../../docs/hardware/a600.md) before its accelerator (details below): first copy, overwrite refusal, path refusal, end of mandate, both Workbench icons, return to READONLY |
 | 🧪 **Emulator-tested** | Everything in [docs/TESTING.md](docs/TESTING.md), including network failures, full disks and power loss |
 | ⚠️ **Not tested** | Any other Amiga. The read-only AmiAgent has run on other machines; this build has not |
 
@@ -93,6 +93,6 @@ Without `-DAMIAGENT_WRITESAFE`, patch 0004 changes nothing: the READONLY build s
 | Part | Licence |
 |---|---|
 | `patches/0004-writesafe.patch`, `src/writesafe.c` (changes to upstream's agent) | Apache-2.0, see `LICENSE-amimcp` and `NOTICE-amimcp` in [`../../a500-pistorm/AmiAgent/`](../../a500-pistorm/AmiAgent/) |
-| Scripts, icons, `pi/`, `Prefs/`, `build/` | MIT, see the repository's [`LICENSE`](../../../LICENSE) |
-| `README.md`, `docs/` | CC BY 4.0, see [`LICENSE-docs`](../../../LICENSE-docs) |
+| Scripts, icons, `pi/`, `Prefs/`, `build/` | MIT, see the repository's [`LICENSE`](https://github.com/c2s6gdbty2-lang/love-shack-network/blob/main/LICENSE) |
+| `README.md`, `docs/` | CC BY 4.0, see [`LICENSE-docs`](https://github.com/c2s6gdbty2-lang/love-shack-network/blob/main/LICENSE-docs) |
 | C runtime inside the binary | see [`THIRD_PARTY_NOTICES.txt`](THIRD_PARTY_NOTICES.txt) |

@@ -1,6 +1,6 @@
 # Amiga 600: direct IPP printing over a Plipbox, no accelerator
 
-A stock Amiga 600 prints straight to a modern network printer:
+An Amiga 600 without accelerator prints straight to a modern network printer. This is the [Furia machine](../../docs/hardware/a600.md) as it was in October 2026:
 - **CPU:** 68000 at 7 MHz;
 - **RAM:** 2 MB chip and 4 MB fast;
 - **OS:** Kickstart and Workbench 3.1;
