@@ -22,7 +22,7 @@
 
 The Amiga 500 Chicken Lips and the Amiga 500 Plus are two different machines.
 
-**There are exactly two Amiga 600s: the Furia and the Power600** (owner, 29-12-2026). There is no separate standard Amiga 600. Older pages describe a stock 68000 Amiga 600 with Kickstart 3.1: that is the Furia before it got its accelerator. Notes about an Amiga 600 with the original Kickstart 2.05 (37.299) are about the Power600 before its PiStorm. That last point is derived: on 12-12-2026 the Furia already ran Kickstart 3.1.
+**There are exactly two Amiga 600s: the Furia and the Power600** (owner, 29-12-2026). There is no separate standard Amiga 600. Older pages describe a stock 68000 Amiga 600 with Kickstart 3.1: that is the Furia before it got its accelerator. Notes about an Amiga 600 with the original Kickstart 2.05 (37.299) are about the Power600 before its PiStorm. The owner confirmed this on 30-12-2026.
 
 ## Board history of the two Amiga 500s
 
