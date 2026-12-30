@@ -1,6 +1,8 @@
-# LSN AmiDisk 1.0 (pre-release)
+# LSN AmiDisk 1.0.1 (pre-release)
 
-> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **Validation on physical hardware still has to take place.** The stable release follows after that.
+> **Status: 🧪 CONDITIONAL GO.** 180 of 180 core tests passed **in emulation**, on 12 profiles. **Validated on one physical machine: a THEA1200 with Workbench 3.2.3 (RTG), 30-12-2026.** Classic Amigas still have to be validated.
+
+> **Using 1.0 on AmigaOS 3.2? Install 1.0.1 over it.** The 1.0 installer could write a wrong DefIcons setting: the double click then showed *Execute a file*, and every file without an icon looked like a program. Installing 1.0.1 repairs this at once. The programs themselves did not change.
 
 > ## ⚠️ Writing to a floppy or Gotek image destroys its contents
 > *Boot...* → *Floppy* writes the ADF to the disk or Gotek image in `DF0:`. **Everything already on it is lost and cannot be recovered.** Use an empty disk or a blank Gotek image. The window asks twice; the Shell command `WRITEFLOPPY ... YES` does not ask again.
@@ -17,14 +19,14 @@ Use ADF disk images on an Amiga with a double click: from Workbench, from Direct
 | **Disk sets** | *Next* finds the next disk (`Game A/B/C`, `Disk 1 of 3`, `Game_1`) and swaps it in the same drive |
 | **Start programs** | Double-click a program on the mounted disk |
 | **Boot from a RAM disk** | For AmigaDOS disks that want to boot themselves |
-| **Boot from DF0:** | For games that drive the floppy hardware. Real Amiga: writes to a floppy or Gotek image, **see the warning above**. THEA1200 or UAE/Amiberry: puts the set in the emulated drives, nothing is overwritten |
+| **Boot from DF0:** | For games that drive the floppy hardware. Real Amiga: writes to a floppy or Gotek image, **see the warning above**. UAE/Amiberry: puts the set in the emulated drives, nothing is overwritten. This needs a writable folder that the emulator shares with the Amiga; on the tested THEA1200 it was not available |
 | **Info** | Says whether a disk can be mounted or only booted |
 
 A mounted image cannot run software that talks to the floppy controller directly. AmiDisk says so and points to the boot routes. If those do not work either, look for a WHDLoad version.
 
 ## Install
 
-Unpack `LSN-AmiDisk-1.0.lha`, or write `LSN-AmiDisk-1.0.adf` to a floppy or Gotek image. Then start `Installeer` (the installer). `Verwijderen` (the uninstaller) restores everything. The texts are English; delete the file `English` before installing for Dutch. Running `AmiDisk` without installing also works.
+Unpack `LSN-AmiDisk-1.0.1.lha`, or write `LSN-AmiDisk-1.0.1.adf` to a floppy or Gotek image. Then start `Installeer` (the installer). `Verwijderen` (the uninstaller) restores everything. The texts are English; delete the file `English` before installing for Dutch. Running `AmiDisk` without installing also works.
 
 [The manual](docs/MANUAL.txt) lists what the installer changes.
 

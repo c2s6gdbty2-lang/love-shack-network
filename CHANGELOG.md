@@ -1,5 +1,10 @@
 # Changelog
 
+## LSN AmiDisk 1.0.1, pre-release – CONDITIONAL GO
+
+- **Fixed:** on AmigaOS 3.2 systems without their own `deficons.prefs`, the installer wrote one with a wrong structure. A double click on an ADF then showed *Execute a file*. Installing 1.0.1 over 1.0 repairs it. Only the installer changed.
+- **Validated on real hardware for the first time:** THEA1200, Workbench 3.2.3 RTG, 30-12-2026. Booting through the THEA1200's floppy drive does not work there; see the [test report](amiga/amidisk/docs/TEST-REPORT.md).
+
 ## Licence and provenance update (30-12-2026)
 
 ### Added

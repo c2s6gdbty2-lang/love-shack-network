@@ -1,8 +1,8 @@
-# LSN AmiDisk 1.0: compatibility
+# LSN AmiDisk 1.0.1: compatibility
 
-**Status: CONDITIONAL GO. Everything below was tested in emulation. Nothing has been validated on physical hardware yet.**
+**Status: CONDITIONAL GO. Everything below was tested in emulation. One physical machine has been validated: the THEA1200 with Workbench 3.2.3 RTG.**
 
-Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 passed**, with exactly the program files in this pre-release.
+Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 passed**, with exactly the AmiDisk and driver files in this pre-release.
 
 ## Machines of the Love Shack Network
 
@@ -17,7 +17,7 @@ Each profile ran the same 15 core tests. 12 profiles × 15 tests = **180 of 180 
 | Amiga 1200 PiStorm32 ("PowerAmiga"), CaffeineOS | 68030, AGA, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
 | THEA1200, Workbench 3.1 | 68020, Kickstart 40.63 | 15/15 | CONDITIONAL GO |
 | THEA1200, Workbench 3.2.3 AGA | 68020, Kickstart 47.115 | 15/15 | CONDITIONAL GO |
-| THEA1200, Workbench 3.2.3 RTG | 68020, Kickstart 47.115, tested on a PAL screen | 15/15 | CONDITIONAL GO |
+| THEA1200, Workbench 3.2.3 RTG | 68020, Kickstart 47.115, tested on a PAL screen | 15/15 | ✅ **passed on the real machine**, 30-12-2026, except booting through its floppy drive |
 
 There are exactly two Amiga 600s: the Furia and the Power600.
 
@@ -38,7 +38,7 @@ A PiStorm (Emu68) cannot be emulated; those profiles only match its processor cl
 | Game or demo with its own loader | no | usually not | yes |
 
 - **DF0: on a real Amiga means a real floppy or a Gotek image, and everything on it is destroyed.**
-- On the THEA1200, or under UAE/Amiberry, the emulator puts the set in DF0: to DF3: and nothing is overwritten.
+- Under UAE/Amiberry the emulator puts the set in DF0: to DF3: and nothing is overwritten. It needs a writable folder shared with the emulator. The tested THEA1200 setup has none that AmiDisk can find, so this route does not work there.
 - Copy-protected originals cannot be stored in the ADF format at all.
 
 ## Driver used

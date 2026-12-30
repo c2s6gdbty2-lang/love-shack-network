@@ -3,7 +3,7 @@
 /* setup.c - Installeer / Verwijderen voor AmiDisk. Alles wat gewijzigd wordt staat in ENVARC:AmiDisk en is terug te draaien. MIT.
  * Vanuit Workbench: het icoon Installeer of Verwijderen. Shell: Setup [VERWIJDER] [JA] [DOEL=map] [MACHINE=naam] [GEENWB] [GEENDOPUS] */
 #include "amidisk.h"
-const char ver[] = "$VER: AmiDisk-Setup " VERSIE " (" DATUM ") Love Shack Network";
+const char ver[] = "$VER: AmiDisk-Setup 1.0.1 (30.12.2026) Love Shack Network";
 int engels; static int stil, geenwb, geendopus; static char doel[200] = "SYS:LSN-AmiDisk", machine[40], logt[3000];
 static void zeg(const char *f, ...) { char b[400]; int n; va_list a; va_start(a, f); vsnprintf(b, sizeof b, f, a); va_end(a); if (Output()) Printf("%s\n", (LONG)b); n = strlen(logt); if (n + strlen(b) + 2 < sizeof logt) { strcat(logt, b); strcat(logt, "\n"); } }
 static int vraag(const char *t, const char *k) { struct EasyStruct e = { sizeof e, 0, "LSN AmiDisk", "%s", (STRPTR)k }; if (stil) return 1; return EasyRequest(NULL, &e, NULL, (LONG)t); }
@@ -26,19 +26,24 @@ static void profiel(void) {      /* Machines/<naam>.prefs: SLEUTEL=waarde */
   while (FGets(f, r, sizeof r)) { if ((g = strchr(r, '\n'))) *g = 0; if (r[0] == ';' || r[0] == '#' || !(g = strchr(r, '='))) continue; *g++ = 0; inst(r, g); } Close(f);
 }
 static int icoon(const char *van, const char *naar, const char *tool) { struct DiskObject *o = GetDiskObject((STRPTR)van); char *oud; int ok; if (!o) return 0; oud = o->do_DefaultTool; o->do_DefaultTool = (STRPTR)tool; o->do_CurrentX = o->do_CurrentY = NO_ICON_POSITION; ok = PutDiskObject((STRPTR)naar, o); o->do_DefaultTool = oud; FreeDiskObject(o); return ok; }
+/* Alleen als het systeem geen deficons.prefs heeft. Opbouw: project > (adf, tool); 1 = een niveau dieper, 2 = een niveau omhoog.
+ * 1.0 zette tool naast project; dan noemt DefIcons elk bestand tool en werkt de dubbelklik op een ADF niet. */
+static void deficons_prefs(void) { static const UBYTE d[] = { 0,0,3,0xF3, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,10, 0,0,3,0xEA, 0,0,0,10,
+    'p','r','o','j','e','c','t',0, 0, 1,'a','d','f',0, 5,'#','?','.','a','d','f',0, 0, 't','o','o','l',0, 1,0,0,4,0,0,3,0xF3, 0, 2,0, 0, 0,0,3,0xF2 }; typedef char d_klopt[sizeof d == 76 ? 1 : -1];
+  if (schrijf("ENVARC:deficons.prefs", d, sizeof d) && schrijf("ENV:deficons.prefs", d, sizeof d)) inst("Gezet_prefs", "1"); }
 static void workbench(const char *prog) {
   int di = FindPort("DEFICONS") != NULL;
   map("ENVARC:Sys");
   if (er("ENVARC:Sys/def_adf.info") && !er("ENVARC:AmiDisk/def_adf.info")) { kop("ENVARC:Sys/def_adf.info", "ENVARC:AmiDisk/def_adf.info"); }
   if (icoon("PROGDIR:Iconen/def_adf", "ENVARC:Sys/def_adf", prog) && icoon("PROGDIR:Iconen/def_adf", "ENV:Sys/def_adf", prog)) { inst("Gezet_adf", "1"); if (di) zeg(T("  Workbench: dubbelklik op ADF (via DefIcons)", "  Workbench: double click on ADF (through DefIcons)")); }
+  { char v[8]; if (lees("Gezet_prefs", v, sizeof v)) deficons_prefs(); }        /* eigen bestand van een vorige versie vernieuwen */
   if (di) return;
   /* Workbench 2.x/3.1: AmiDisk-Klik geeft ADF's een virtueel icoon */
   if (IconBase->lib_Version < 44) { if (kop("PROGDIR:AmiDisk-Klik", "SYS:WBStartup/AmiDisk-Klik") && kop("PROGDIR:Iconen/AmiDisk-Klik.info", "SYS:WBStartup/AmiDisk-Klik.info") && icoon("PROGDIR:Iconen/def_adf", "ENVARC:AmiDisk/adf", prog) && icoon("PROGDIR:Iconen/def_adf", "ENV:AmiDisk/adf", prog)) { BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE); inst("Gezet_klik", "1");
       if (FindPort("AMIDISK-KLIK") || SystemTags("SYS:WBStartup/AmiDisk-Klik", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) == -1) { Close(n); Close(m); } zeg(T("  Workbench: dubbelklik op ADF (AmiDisk-Klik in WBStartup)", "  Workbench: double click on ADF (AmiDisk-Klik in WBStartup)")); } return; }
   /* AmigaOS 3.5+: DefIcons hoort bij het systeem maar staat vaak uit */
   if (!er("C:DefIcons")) { zeg(T("  Workbench: geen DefIcons; open ADF's via AmiDisk of DOpus", "  Workbench: no DefIcons; open ADFs through AmiDisk or DOpus")); return; }
-  if (!er("ENVARC:Sys/deficons.prefs") && !er("ENVARC:deficons.prefs")) { static const UBYTE d[] = { 0,0,3,0xF3, 0,0,0,0, 0,0,0,1, 0,0,0,0, 0,0,0,0, 0,0,0,12, 0,0,3,0xEA, 0,0,0,12, 'p','r','o','j','e','c','t',0, 0,1, 'a','d','f',0, 5,'#','?','.','a','d','f',0, 0,2, 't','o','o','l',0, 1,0,0,4,0,0,3,0xF3, 0, 0, 0,0,0,0,0,0,0,0,0, 0,0,3,0xF2 }; typedef char d_klopt[sizeof d == 84 ? 1 : -1];
-    if (schrijf("ENVARC:deficons.prefs", d, sizeof d) && schrijf("ENV:deficons.prefs", d, sizeof d)) inst("Gezet_prefs", "1"); }
+  if (!er("ENVARC:Sys/deficons.prefs") && !er("ENVARC:deficons.prefs")) deficons_prefs();
   if (kop("PROGDIR:Iconen/AmiDisk-DefIcons.info", "SYS:WBStartup/AmiDisk-DefIcons.info") && schrijf("SYS:WBStartup/AmiDisk-DefIcons", "C:DefIcons >NIL:\n", 17)) { inst("Gezet_deficons", "1"); { BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE); if (SystemTags("C:DefIcons", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) == -1) { Close(n); Close(m); } } zeg(T("  Workbench: dubbelklik op ADF (DefIcons ingeschakeld in WBStartup)", "  Workbench: double click on ADF (DefIcons enabled in WBStartup)")); }
 }
 static void be32(UBYTE *p, ULONG v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
@@ -81,7 +86,7 @@ static int verwijder(void) {
   for (i = 0; wat[i]; i++) { strcpy(p, doel); AddPart(p, (STRPTR)wat[i], sizeof p); weg(p); } 
   { /* de eigen lade is pas vrij als dit programma klaar is: een klein script ruimt die even later op, en alleen als hij leeg is */
     static char c[900]; BPTR n = Open("NIL:", MODE_OLDFILE), m = Open("NIL:", MODE_NEWFILE), l = Lock("SYS:", ACCESS_READ), oud = l ? CurrentDir(l) : 0;
-    sprintf(c, "FailAt 30\nWait 3\nIF EXISTS SYS:WBStartup/AmiDisk-DefIcons\n  Delete SYS:WBStartup/AmiDisk-DefIcons QUIET FORCE\nEndIF\nDelete \"%s\" QUIET\nIF NOT EXISTS \"%s\"\n  Delete \"%s.info\" QUIET FORCE\nEndIF\nDelete T:AmiDisk-weg QUIET\n", doel, doel, doel);
+    sprintf(c, "FailAt 30\nWait 3\nIF EXISTS SYS:WBStartup/AmiDisk-DefIcons\n  Delete SYS:WBStartup/AmiDisk-DefIcons QUIET FORCE\nEndIF\nDelete \"%s\" QUIET\nIF NOT EXISTS \"%s\"\n  Delete \"%s.info\" QUIET FORCE\nEndIF\nDelete ENV:AmiDisk ENVARC:AmiDisk QUIET\nDelete T:AmiDisk-weg QUIET\n", doel, doel, doel);
     if (schrijf("T:AmiDisk-weg", c, strlen(c)) && SystemTags("Execute T:AmiDisk-weg", SYS_Asynch, TRUE, SYS_Input, n, SYS_Output, m, TAG_DONE) != -1) ; else { Close(n); Close(m); } if (l) { CurrentDir(oud); UnLock(l); } }
   zeg(T("AmiDisk is verwijderd; alles staat over een paar tellen zoals ervoor.", "AmiDisk has been removed; in a few seconds everything is as before.")); return 0;
 }

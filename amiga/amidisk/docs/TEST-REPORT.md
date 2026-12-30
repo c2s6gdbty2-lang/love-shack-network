@@ -1,6 +1,30 @@
-# LSN AmiDisk 1.0: test report
+# LSN AmiDisk 1.0.1: test report
 
-29-12-2026. **Emulation only** (Amiberry 8.3 on a Raspberry Pi 5). **Physical hardware validation still has to take place.** Verdict: **CONDITIONAL GO**.
+30-12-2026. Emulation (Amiberry 8.3 on a Raspberry Pi 5) and **one physical machine, a THEA1200**. Verdict: **CONDITIONAL GO**; classic Amigas still have to be validated.
+
+## Physical test: THEA1200, Workbench 3.2.3 RTG, 30-12-2026
+
+Done by the owner, with ADF files on an SMB2 share (smb2-handler).
+
+| Subject | Result |
+|---|---|
+| Install | ✅ |
+| Double-click on Workbench | ❌ with 1.0, ✅ with 1.0.1, also after a restart |
+| Mount, show on Workbench, refuse to write | ✅ |
+| Search the library, *Next* and *Previous* in a set | ✅ |
+| Eject, with another disk still mounted | ✅ |
+| Diagnostics | ✅ |
+| Boot from a RAM disk | ✅ |
+| Boot through the THEA1200's floppy drive | ❌ not available: AmiDisk found no writable folder shared with the emulator |
+| Double-click in Directory Opus 5 | ✅ |
+| Three disks mounted at once | ✅ |
+| Uninstall, network loss | not tested on this machine |
+
+## What changed in 1.0.1
+
+Only the installer. `AmiDisk`, `AmiDisk-Klik` and `lsnadf.device` are byte-identical to 1.0, so the core tests below still apply to them.
+
+On AmigaOS 3.2 systems **without** a `deficons.prefs` of their own, the 1.0 installer wrote one with a wrong structure, and DefIcons then called every file a tool. The emulation tests of 1.0 used a system that already had that file, so they missed it. 1.0.1 was tested on a copy of the real THEA1200 system: upgrade from 1.0, double click, clean install and uninstall. Install and uninstall were repeated on another 3.2 system and on Workbench 3.1.
 
 ## Core tests: 180 of 180 passed
 
@@ -31,13 +55,14 @@ These ran on one or more profiles, some of them with an earlier build of the sam
 
 ## Not tested
 
-- **Any real hardware**, including real floppy drives and Gotek drives
-- PiStorm/Emu68 itself, smb2-handler, RTG screen modes
+- **Classic Amigas**, including real floppy drives and Gotek drives
+- PiStorm/Emu68 itself
 - HD images (1.76 MB), WHDLoad
 - Mouse operation on Workbench 2.x and CaffeineOS
 
 ## Found and fixed during testing
 
+- The `deficons.prefs` written by the 1.0 installer (fixed in 1.0.1).
 - The driver was first loaded in a way AmigaOS 3.2 does not tolerate.
 - Two drives could get the same name.
 - The uninstaller could not remove a drawer that the driver still held.
