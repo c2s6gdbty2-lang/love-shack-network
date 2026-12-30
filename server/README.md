@@ -18,11 +18,7 @@ When a device is switched off, only the state change is logged.
 | `c64ultimate/c64ultimate-print-spooler.sh` | Ultimate, FTP `USB1/` | 30 s | prints only after two identical downloads, then deletes the remote file; ignores files older than a set time |
 | `meatloaf/meatloaf-print-watch.sh` + `repair_meatloaf_pdf.py` | Meatloaf, HTTP from the SD card | 60 s | rebuilds a valid PDF from the text lines |
 
-**Install on your own server.** Copy each folder to `/opt/retro-print/<name>/`. Copy `*.conf.example` to `*.conf` and enter your device address and CUPS queue name. Install the units from `systemd/`; they use the account `retro`, so adjust it. Then run `systemctl enable --now <name>.timer`.
-
-**Remove.** `systemctl disable --now <name>.timer`, then delete the folder. CUPS itself is not changed by these scripts.
-
-The scripts are copies of the working ones. Only the device addresses and the service account were replaced. Provenance of each file (owner's originals, the port, the assistant's changes) and the replacements: [`retro-print/PROVENANCE.md`](retro-print/PROVENANCE.md).
+**Only the PDF repair tool is published here.** The watcher scripts were withdrawn on 30-12-2026, because it is not recorded who ported them to the server. They keep running on the server. What is known: [`retro-print/PROVENANCE.md`](retro-print/PROVENANCE.md).
 
 ## Samba layout
 
