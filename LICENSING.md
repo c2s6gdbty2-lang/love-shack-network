@@ -24,6 +24,7 @@
 | `amiga/a1200-pistorm/BoingBall/`, `amiga/common/tools/`, `amiga/build/`, `networking/`, `server/`, `tools/` | MIT | LSN contributors |
 | `amiga/thea1200/bbs-kit/` | MIT; docs CC BY 4.0 | LSN contributors |
 | the BBS-Kit release package | also contains telser 1.40 and its free key, © Sam Yee; **may not be sold**, see its [licence overview](amiga/thea1200/bbs-kit/docs/LICENCES.md) | – |
+| `amiga/thea1200/ube/`, `amiga/adaptive-desktop/`, `graphics/amiart/`, `server/amivirusgate/`, `server/samba/` | MIT; docs CC BY 4.0 | LSN contributors |
 | `docs/COMPUTERFLUID.md` | MIT (an existing exception) | LSN contributors |
 | All other documentation and photos | CC BY 4.0 | LSN contributors |
 

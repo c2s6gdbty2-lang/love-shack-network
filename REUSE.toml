@@ -14,6 +14,11 @@ SPDX-FileCopyrightText = "2026 The Love Shack Network contributors"
 SPDX-License-Identifier = "CC-BY-4.0"
 
 [[annotations]]
+path = ["amiga/thea1200/ube/src/disk/ReadMe", "amiga/adaptive-desktop/disk/ReadMe"]
+SPDX-FileCopyrightText = "2026-2027 The Love Shack Network contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
 path = "docs/COMPUTERFLUID.md"
 SPDX-FileCopyrightText = "2026 The Love Shack Network contributors"
 SPDX-License-Identifier = "MIT"

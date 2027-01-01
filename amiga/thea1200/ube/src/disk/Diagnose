@@ -1,0 +1,46 @@
+; $VER: LSN Diagnose 1.0-beta1 (1.1.2027)
+; The report holds no address, name or password, so it can be shared.
+FailAt 30
+Set lsnr T:LSN-Diagnose.txt
+Echo >$lsnr "LSN UBE 1.0-beta1 diagnose"
+Version >>$lsnr exec.library
+Version >>$lsnr workbench.library
+Version >NIL: bsdsocket.library
+IF WARN
+  Echo >>$lsnr "FAIL network: no bsdsocket.library"
+  Skip show
+EndIF
+Echo >>$lsnr "PASS network: bsdsocket.library"
+Assign >NIL: LSNCFG: EXISTS
+IF WARN
+  Echo >>$lsnr "FAIL settings: LSN-Online not found"
+  Skip show
+EndIF
+Echo >>$lsnr "PASS settings"
+Set lsnhost `Type LSNCFG:Settings/Server`
+LSNAGS:LSN/C/PortCheck >NIL: $lsnhost 445 4
+IF WARN
+  Echo >>$lsnr "FAIL server: port 445 cannot be reached"
+  Skip show
+EndIF
+Echo >>$lsnr "PASS server: port 445 answers"
+Set lsnshr `Type LSNCFG:Settings/Share`
+Assign >NIL: $lsnshr: EXISTS
+IF WARN
+  Echo >>$lsnr "FAIL share 1: not connected"
+Else
+  Echo >>$lsnr "PASS share 1: connected"
+EndIF
+IF EXISTS LSNCFG:Settings/ReadOnlyShare
+  Set lsnro `Type LSNCFG:Settings/ReadOnlyShare`
+  Assign >NIL: $lsnro: EXISTS
+  IF WARN
+    Echo >>$lsnr "FAIL share 2: not connected"
+  Else
+    Echo >>$lsnr "PASS share 2: connected"
+  EndIF
+EndIF
+Lab show
+Avail >>$lsnr
+Echo >>$lsnr "END"
+Type $lsnr

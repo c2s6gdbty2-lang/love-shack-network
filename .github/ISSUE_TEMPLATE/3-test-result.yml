@@ -1,0 +1,134 @@
+name: "Test result"
+description: "Result of the community beta testing guide"
+title: "[Test] "
+labels: ["beta-test", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "Mark every test PASS, FAIL or NOT TESTED. A FAIL is as useful as a PASS."
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Component"
+      options:
+        - "Boot kit: AGS Online"
+        - "Boot kit: own Workbench"
+        - "AmiDisk"
+        - "AmiPrint"
+        - "AmiAgent"
+        - "Adaptive Desktop"
+        - "AmiArt"
+        - "AmiVirusGate scanner"
+        - "BBS-Kit"
+        - "Server kit"
+        - "Documentation"
+        - "Other"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "LSN version"
+      placeholder: "Community Beta 1"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: "Amiga model"
+      placeholder: "THEA1200, A1200, A600 ..."
+    validations:
+      required: true
+  - type: input
+    id: cpu
+    attributes:
+      label: "CPU or accelerator"
+      placeholder: "68020, TF536, PiStorm with Emu68 ..."
+    validations:
+      required: false
+  - type: input
+    id: os
+    attributes:
+      label: "Kickstart and Workbench version"
+      placeholder: "3.1 / 3.1, 47.115 / 3.2.3, or AGS 3.1"
+    validations:
+      required: true
+  - type: input
+    id: storage
+    attributes:
+      label: "Storage: type, brand and capacity"
+      placeholder: "USB stick, Kingston DataTraveler, 128 GB"
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: "Firmware and Pandory version"
+      description: "Type - if this does not apply."
+    validations:
+      required: true
+  - type: input
+    id: network
+    attributes:
+      label: "Network"
+      description: "Adapter or chip, cable or Wi-Fi, kind of server. No addresses or names."
+      placeholder: "USB Ethernet RTL8153, Samba on a NAS"
+    validations:
+      required: true
+  - type: input
+    id: screen
+    attributes:
+      label: "Screen mode"
+      placeholder: "PAL High Res, or RTG 1280x720"
+    validations:
+      required: false
+  - type: dropdown
+    id: realmachine
+    attributes:
+      label: "Where did you test?"
+      options:
+        - "On the real machine"
+        - "In an emulator"
+    validations:
+      required: true
+  - type: textarea
+    id: tests
+    attributes:
+      label: "Tests"
+      value: |
+        | Step in the testing guide | PASS / FAIL / NOT TESTED | Expected | What happened |
+        |---|---|---|---|
+        | 1 | NOT TESTED | | |
+        | 2 | NOT TESTED | | |
+        | 3 | NOT TESTED | | |
+        | 4 | NOT TESTED | | |
+        | 5 | NOT TESTED | | |
+        | 6 | NOT TESTED | | |
+        | 7 | NOT TESTED | | |
+        | 8 | NOT TESTED | | |
+        | 9 | NOT TESTED | | |
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Diagnose report, logs or pictures"
+      description: "Optional. Cover private data with a solid block."
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "Use of your report (optional)"
+      options:
+        - label: "LSN may list this result in the compatibility matrix, without my name."
+        - label: "LSN may publish the attached pictures after review."
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "Privacy and copyright"
+      options:
+        - label: "I removed or covered passwords, addresses, names, serial numbers and Wi-Fi names in text, logs and pictures."
+          required: true
+        - label: "I attached no ROM, Workbench, AGS, game or infected file."
+          required: true

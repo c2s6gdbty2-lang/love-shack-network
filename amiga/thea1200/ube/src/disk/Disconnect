@@ -1,0 +1,21 @@
+; $VER: LSN Disconnect 1.0-beta1 (1.1.2027)
+FailAt 30
+Assign >NIL: LSNCFG: EXISTS
+IF WARN
+  Skip done
+EndIF
+Echo "If a window called smb2-handler appears, click OK."
+Set lsnshr `Type LSNCFG:Settings/Share`
+Assign >NIL: $lsnshr: EXISTS
+IF NOT WARN
+  LSNCFG:Drivers/FbxDismount $lsnshr:
+EndIF
+IF EXISTS LSNCFG:Settings/ReadOnlyShare
+  Set lsnro `Type LSNCFG:Settings/ReadOnlyShare`
+  Assign >NIL: $lsnro: EXISTS
+  IF NOT WARN
+    LSNCFG:Drivers/FbxDismount $lsnro:
+  EndIF
+EndIF
+Echo "Disconnected."
+Lab done

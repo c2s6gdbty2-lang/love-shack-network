@@ -1,0 +1,15 @@
+LSN Adaptive Desktop 1.0 beta 1
+===============================
+Gives your Workbench a background that follows the calendar.
+For Workbench 3.1 or 3.2, 68020 or faster. No network needed.
+
+Install      adds it to the Workbench you started from
+Remove       takes it away again
+SYS:Prefs/LSNTheme   choose a theme, or switch it off
+
+Your own Prefs/WBPattern settings are not changed. LSNTheme writes only to
+the working copy in memory, and does not stay in memory itself.
+
+The seven themes on this disk are simple calculated patterns. Make a
+package with your own pictures with make_pack.py on a PC or Mac.
+Test software, without any warranty. Make a backup of your system disk.

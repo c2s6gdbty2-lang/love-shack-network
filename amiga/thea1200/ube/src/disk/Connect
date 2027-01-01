@@ -1,0 +1,33 @@
+; $VER: LSN Connect 1.0-beta1 (1.1.2027)
+FailAt 30
+Version >NIL: bsdsocket.library
+IF WARN
+  Echo "There is no network. AGS works offline as usual."
+  Skip done
+EndIF
+Assign >NIL: LSNCFG: EXISTS
+IF WARN
+  Echo "The LSN-Online folder was not found on the stick."
+  Skip done
+EndIF
+Set lsnshr `Type LSNCFG:Settings/Share`
+Assign >NIL: $lsnshr: EXISTS
+IF NOT WARN
+  Echo "$lsnshr is already connected."
+  Skip done
+EndIF
+Set lsnhost `Type LSNCFG:Settings/Server`
+LSNAGS:LSN/C/PortCheck >NIL: $lsnhost 445 4
+IF WARN
+  Echo "The file server cannot be reached. AGS works offline as usual."
+  Skip done
+EndIF
+Assign >NIL: LIBS: LSNCFG:Drivers ADD
+Execute LSNAGS:LSN/MountShare $lsnshr
+Echo "$lsnshr is being connected."
+IF EXISTS LSNCFG:Settings/ReadOnlyShare
+  Set lsnro `Type LSNCFG:Settings/ReadOnlyShare`
+  Execute LSNAGS:LSN/MountShare $lsnro READONLY
+  Echo "$lsnro is being connected (read only)."
+EndIF
+Lab done

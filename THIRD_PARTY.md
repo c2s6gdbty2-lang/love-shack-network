@@ -31,6 +31,8 @@
 | Roadshow, Miami, IBrowse | – | commercial or shareware | their publishers | named in the documentation | **Never** | – |
 | AmigaBridge | – | **none published** (checked 23-12-2026) | its GitHub repository | named in the project status only | **Never**: no code, patch or image | – |
 | amitools (`xdftool`) | – | GPL-2.0 | PyPI `amitools` | build tool only | No | – |
+| **AmiScan** | 0.1b1, commit `4d5dc68` | MIT © Tobias Karlsson | github.com/creep-ltx/amiscan | [AmiVirusGate scanner](server/amivirusgate/) | No: `engines/build.sh` fetches it. ClamAV, xvs.library and other parts: see [its overview](server/amivirusgate/THIRD_PARTY.md) | – |
+| NumPy, Pillow | – | BSD-3-Clause, MIT-CMU | PyPI | [AmiArt](graphics/amiart/) | No | – |
 | **amimcp / amiagent, amimon, amimon.info** | 0.13.2, upstream commit `3145dee` (2026), with LSN patches 0001–0003 (WRITE-SAFE: also 0004 and `writesafe.c`) | **Apache-2.0** © 2026 Thomas Luebker. The upstream NOTICE lists vendored CyberGraphX SDK interface files (phase5), declarations only. | github.com/thomas-luebker/amimcp at `3145dee` | AmiAgent: the agent on the Amiga and the MCP server on the Pi | The source is **not** in git (cloned at build time). In git, all under Apache-2.0: the patches, the unchanged licence text and NOTICE (`amiga/a500-pistorm/AmiAgent/LICENSE-amimcp`, `NOTICE-amimcp`), and `icons/amimon.info` (upstream icon, made by its `mkicon.py`). The built agent with `LICENSE` and `NOTICE` goes onto `AmiAgent-Installatie.adf` | amiagent (READONLY) `bb2f0daf…14ed`, amimon `844f8dee…c06b` |
 
 ### AmiAirPrint licence check (repeated 17-10-2026)

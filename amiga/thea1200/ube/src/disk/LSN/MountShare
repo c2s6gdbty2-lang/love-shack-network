@@ -1,0 +1,19 @@
+.KEY SHARE/A,READONLY/S
+.BRA {
+.KET }
+; $VER: LSN MountShare 1.0-beta1 (1.1.2027)
+FailAt 21
+Set lsnsrv `Type LSNCFG:Settings/Server`
+Set lsnusr `Type LSNCFG:Settings/User`
+Set lsnpw `Type LSNCFG:Settings/Password`
+Echo >T:lsn-mount "{SHARE}:"
+Echo >>T:lsn-mount "Handler   = LSNCFG:Drivers/smb2-handler"
+Echo >>T:lsn-mount "StackSize = 65536"
+Echo >>T:lsn-mount "Priority  = 5"
+Echo >>T:lsn-mount "GlobVec   = -1"
+Echo >>T:lsn-mount "Startup   = *"smb://$lsnsrv/{SHARE} USER=$lsnusr PASSWORD=$lsnpw VOLUME={SHARE} {READONLY}*""
+Echo >>T:lsn-mount "Activate  = 1"
+Echo >>T:lsn-mount "#"
+Mount {SHARE}: from T:lsn-mount
+Delete >NIL: T:lsn-mount QUIET
+UnSet lsnpw

@@ -1,0 +1,14 @@
+; $VER: LSN AGS Online 1.0-beta1 (1.1.2027)
+; Hands over to the unchanged AGS startup. Writes nothing to the AGS disks.
+; Does not connect by itself: a system window that opens behind the AGS
+; launcher (wrong password, server gone) froze the screen in our tests.
+FailAt 30
+Workbench:C/Assign >NIL: SYS: Workbench:
+Workbench:C/Assign >NIL: C: Workbench:C
+Assign >NIL: S: Workbench:S
+Assign >NIL: L: Workbench:L
+Assign >NIL: LIBS: Workbench:Libs
+Assign >NIL: DEVS: Workbench:Devs
+Assign >NIL: FONTS: Workbench:Fonts
+CD Workbench:
+Execute Workbench:S/Startup-Sequence

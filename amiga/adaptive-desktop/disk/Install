@@ -1,0 +1,71 @@
+; $VER: LSNTheme Install 1.0-beta1 (1.1.2027)
+; Adds LSN Adaptive Desktop to the Workbench you started from.
+FailAt 21
+Echo "LSN Adaptive Desktop 1.0 beta 1*N"
+Version >NIL: version.library 47
+IF WARN
+  Version >NIL: version.library 40
+  IF WARN
+    Echo "This needs Workbench 3.1 or newer. Nothing was changed."
+    Skip done
+  EndIF
+  Set lsnpk WB31
+Else
+  Set lsnpk WB32
+EndIF
+IF EXISTS SYS:Prefs/LSNTheme
+  Echo "It is already installed. Use Remove first. Nothing was changed."
+  Skip done
+EndIF
+IF EXISTS SYS:LSN/Theme
+  Echo "The drawer SYS:LSN/Theme already exists. Nothing was changed."
+  Skip done
+EndIF
+IF NOT EXISTS S:User-Startup
+  Echo "S:User-Startup was not found. Nothing was changed."
+  Skip done
+EndIF
+Echo "This adds SYS:Prefs/LSNTheme and SYS:LSN/Theme, and one block to"
+Echo "S:User-Startup. The old file is kept as S:User-Startup.LSNold."
+Ask "Continue? (y/n)"
+IF NOT WARN
+  Echo "Stopped. Nothing was changed."
+  Skip done
+EndIF
+IF NOT EXISTS SYS:LSN
+  MakeDir SYS:LSN
+EndIF
+MakeDir SYS:LSN/Theme
+MakeDir SYS:LSN/Theme/Prefs
+MakeDir SYS:LSN/Theme/Cache
+MakeDir SYS:LSN/Theme/Cache/V0001
+Copy LSNTHEME:Packs/$lsnpk SYS:LSN/Theme/Cache/V0001 ALL QUIET
+IF WARN
+  Echo "Copying failed. Is the disk full? Removing the new files."
+  Delete SYS:LSN/Theme ALL QUIET
+  Skip done
+EndIF
+Echo >SYS:LSN/Theme/Prefs/Mode "auto"
+Copy LSNTHEME:LSNTheme SYS:Prefs/LSNTheme CLONE
+IF WARN
+  Echo "Copying failed. Is the disk full? Removing the new files."
+  Delete >NIL: SYS:Prefs/LSNTheme QUIET
+  Delete SYS:LSN/Theme ALL QUIET
+  Skip done
+EndIF
+Copy LSNTHEME:LSNTheme.info SYS:Prefs/LSNTheme.info CLONE
+Search >NIL: S:User-Startup "LSN Adaptive Desktop" QUIET
+IF WARN
+  Copy S:User-Startup S:User-Startup.LSNold CLONE
+  IF NOT WARN
+    Join LSNTHEME:Block S:User-Startup.LSNold AS S:User-Startup.LSNnew
+    IF NOT WARN
+      Copy S:User-Startup.LSNnew S:User-Startup
+    EndIF
+    Delete >NIL: S:User-Startup.LSNnew QUIET
+  EndIF
+EndIF
+SYS:Prefs/LSNTheme BOOT
+Echo "*NInstalled. The desktop now follows the calendar."
+Echo "Choose another theme with SYS:Prefs/LSNTheme."
+Lab done
