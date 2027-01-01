@@ -187,7 +187,8 @@ stick, so each deploy is reproducible and verifiable:
   replacing the live copy;
 - keep a dated backup of the previous image for rollback.
 
-Remote read-only checks afterwards go through AmiAgent. This is the same method
+Remote read-only checks afterwards go through AmiAgent, and through SSH for the
+Linux side: see [dual-layer diagnostics](../../docs/architecture/dual-layer-diagnostics.md). This is the same method
 used for every THEA1200 deploy in this project.
 
 ### 9. Original game carousel and firmware preserved
@@ -205,7 +206,8 @@ standard memory title bar, AmiAgent read-only diagnostics, and IBrowse 3.1 over
 HTTPS.
 
 **Still open:** Directory Opus 5 on the real machine (built, not yet launched
-there); a Wi-Fi link instead of the wired adapter (drivers present, not used);
+there); a Wi-Fi link instead of the wired adapter (shown to work in a test from
+memory, see the [matrix](../../docs/hardware/compatibility-matrix.md));
 promoting the RTG build to the primary entry.
 
 **Future / ideas:** more browsers from the same source package (AWeb, Voyager);

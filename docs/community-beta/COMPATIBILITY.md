@@ -26,7 +26,9 @@ A status counts only for the version and machine in the row. A result in emulati
 | BBS-Kit, Viewdata | Emulation Validated | |
 | Adaptive Desktop | Emulation Validated | |
 | USB sticks of 128 GB, other brands | Untested | Used: one 248 GB and one 16 GB stick |
-| Network adapters | Untested, except one USB Ethernet adapter (TP-Link UE300) | Needs Pandory |
+| USB Ethernet: TP-Link UE300 | Officially Validated | Needs Pandory |
+| USB Wi-Fi: ULTRICS BT+AX900 (AICSemi AIC8800, `a69c:5721`) | Experimental | Does not work with Pandory v1.0. Connected with the v1.1 drivers, loaded in memory with two extra steps. Not tested as an installation, nor from AmigaOS. See the [hardware matrix](../hardware/compatibility-matrix.md) |
+| Other network adapters | Untested | Choose by chip and USB ID: [hardware matrix](../hardware/compatibility-matrix.md) |
 | Firmware other than 1.0.0 | Untested | |
 
 ## Classic Amigas
