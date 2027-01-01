@@ -1,0 +1,45 @@
+name: "Feature request"
+description: "An idea for LSN"
+title: "[Idea] "
+labels: ["enhancement", "needs-review"]
+body:
+  - type: markdown
+    attributes:
+      value: "LSN stays free, modular and usable without a central server."
+  - type: dropdown
+    id: component
+    attributes:
+      label: "Component"
+      options:
+        - "Boot kit: AGS Online"
+        - "Boot kit: own Workbench"
+        - "AmiDisk"
+        - "AmiPrint"
+        - "AmiAgent"
+        - "Adaptive Desktop"
+        - "AmiArt"
+        - "AmiVirusGate scanner"
+        - "BBS-Kit"
+        - "Server kit"
+        - "Documentation"
+        - "Other"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What do you want to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "Your idea"
+    validations:
+      required: true
+  - type: input
+    id: machines
+    attributes:
+      label: "For which machines?"
+    validations:
+      required: false

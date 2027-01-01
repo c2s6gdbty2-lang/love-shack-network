@@ -1,0 +1,21 @@
+; $VER: LSNTheme Remove 1.0-beta1 (1.1.2027)
+FailAt 21
+Echo "LSN Adaptive Desktop: remove*N"
+IF NOT EXISTS SYS:Prefs/LSNTheme
+  Echo "It is not installed. Nothing was changed."
+  Skip done
+EndIF
+Echo "This deletes SYS:Prefs/LSNTheme and SYS:LSN/Theme, including pictures"
+Echo "that you put there yourself."
+Ask "Continue? (y/n)"
+IF NOT WARN
+  Echo "Stopped. Nothing was changed."
+  Skip done
+EndIF
+SYS:Prefs/LSNTheme RESTORE
+Delete >NIL: SYS:Prefs/LSNTheme SYS:Prefs/LSNTheme.info QUIET
+Delete >NIL: SYS:LSN/Theme ALL QUIET FORCE
+Echo "*NRemoved. Your own desktop settings are active again."
+Echo "The small block in S:User-Startup does nothing any more. You can delete"
+Echo "it in a text editor: it is marked LSN Adaptive Desktop."
+Lab done

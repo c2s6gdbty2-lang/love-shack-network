@@ -3,6 +3,28 @@
 > ### *Combining the future with the past, in the now.*
 > ### *Keeping the soul of the machine alive.*
 
+**A unified software and networking ecosystem for classic and modern Amiga systems. One Amiga ecosystem. Multiple generations.**
+
+## 🧪 Community Beta 1: free, and looking for testers
+
+**[Download](https://github.com/c2s6gdbty2-lang/love-shack-network/releases/tag/community-beta-1)** · [Product overview](docs/community-beta/README.md) · [Getting started](docs/community-beta/GETTING-STARTED.md) · [Compatibility](docs/community-beta/COMPATIBILITY.md) · [Known issues](docs/community-beta/KNOWN-ISSUES.md) · [Testing guide](docs/community-beta/TESTING-GUIDE.md) · [Report a result](https://github.com/c2s6gdbty2-lang/love-shack-network/issues/new/choose)
+
+| Module | What it does |
+|---|---|
+| [Unified Boot Environment](amiga/thea1200/ube/) | Start choices for a THEA1200: your own AGS and your own Workbench, with network shares |
+| [AmiDisk](amiga/amidisk/) | ADF disk images with a double click |
+| [AmiPrint](printing/) | Direct printing to a network printer |
+| [AmiAgent](amiga/a500-pistorm/AmiAgent/) | Read-only remote look at a real Amiga |
+| [Adaptive Desktop](amiga/adaptive-desktop/) | A background that follows the calendar |
+| [AmiArt](graphics/amiart/) | Pictures for every Amiga generation |
+| [AmiVirusGate scanner](server/amivirusgate/) | Checks Amiga files with two engines |
+| [BBS-Kit](amiga/thea1200/bbs-kit/) | Bulletin boards on a THEA1200 |
+| [Server kit](server/samba/) | Optional file shares for your Amigas |
+
+Every module works on its own, and no central server is needed. Much was tested in emulation only: use a copy, and keep a backup. Testing is voluntary.
+
+## About
+
 The Love Shack Network is a home network of original retro computers built around a Raspberry Pi 5 retro server:
 - Commodore Amiga 500, 600 and 1200 computers, most of them with an accelerator;
 - a ZX Spectrum with Spectranext;
@@ -11,7 +33,7 @@ The Love Shack Network is a home network of original retro computers built aroun
 
 It documents working, reproducible ways to give classic machines modern network features: shared file storage, and direct printing to a current network printer.
 
-Every solution here was first built and tested in an emulator. It is called *proven* only after it ran on the real machine.
+Every solution here was first built and tested in an emulator. It is called *proven* or *Officially Validated* only after it ran on the real machine.
 
 ## Principles
 
@@ -129,6 +151,8 @@ One private network volume for each retro computer, in use on the real A600 and 
 
 ## Releases
 
+**[LSN Software Ecosystem 1.0 – Community Beta 1](https://github.com/c2s6gdbty2-lang/love-shack-network/releases/tag/community-beta-1)** (pre-release) has the current modules on one page. Earlier and separate files:
+
 | Image | Contents |
 |---|---|
 | `A600AirPrint-public.adf` | A600AirPrint 1.0. The printer address is a placeholder; rebuild the image with [`amiga/build/build_public.py`](amiga/build/), or set the address after installation. |
@@ -142,6 +166,7 @@ The two printing images contain only this project's files plus the MIT-licensed 
 ## Repository layout
 
 ```
+docs/community-beta/ product overview, getting started, compatibility, known issues, testing guide
 docs/COMPUTERFLUID.md  the Computerfluid Computing concept
 docs/architecture/   network architecture, diagrams, address plan
 docs/hardware/       machine inventory and machine pages
@@ -157,6 +182,8 @@ amiga/a500-tf536/    status only (not in this release)
 amiga/thea1200/      THEA1200 install guide (networked Workbench 3.2.3 in RTG);
                      documentation only, nothing copyrighted is distributed
                      bbs-kit/ Term 4.8 on internet BBSes: scripts, settings, tests (pre-release)
+                     ube/ Unified Boot Environment: setup tool, boot disk source, tests (beta)
+amiga/adaptive-desktop/ calendar background for Workbench: source, installer, package maker (beta)
 amiga/amidisk/       LSN AmiDisk: source, manual, test report (pre-release)
 amiga/lsnadf-device/ lsnadf.device, the AmiDisk disk driver: source and documentation
 amiga/build/         build_public.py and network.example.ini
@@ -166,7 +193,9 @@ amiga/common/tools/  icon.py (Amiga icons), asm68k.py (small 68000 assembler),
 printing/            print routes; AmiAirPrint patch, licence, provenance
 networking/          AmiTCP, Plipbox, Wi-Fi patch + WiFiLink, RetroMount
 server/              retro server: Samba layout, PDF repair tool;
-                     lsn-systems/ one private volume per machine
+                     lsn-systems/ one private volume per machine;
+                     samba/ example shares; amivirusgate/ scanner for Amiga files (beta)
+graphics/amiart/     AmiArt, picture converter (beta)
 tests/               anonymised test reports and screenshots
 images/              photos of the real-hardware tests (metadata removed)
 tools/               publish-check.py, the pre-publication scanner
@@ -188,7 +217,7 @@ tools/               publish-check.py, the pre-publication scanner
 
 ## Language
 
-The Amiga scripts and their on-screen texts are **Dutch**. They are the exact files that were tested on real hardware, and they are deliberately not translated. LSN AmiDisk is an exception: it has English and Dutch texts. The documentation is in English and explains every message.
+The Amiga scripts and their on-screen texts are **Dutch**. They are the exact files that were tested on real hardware, and they are deliberately not translated. LSN AmiDisk has English and Dutch texts. The Unified Boot Environment and Adaptive Desktop are in English. The documentation is in English and explains every message.
 
 ## Licence
 

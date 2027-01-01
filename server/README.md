@@ -20,6 +20,12 @@ When a device is switched off, only the state change is logged.
 
 **Only the PDF repair tool is published here.** The watcher scripts were withdrawn on 30-12-2026, because it is not recorded who ported them to the server. They keep running on the server. What is known: [`retro-print/PROVENANCE.md`](retro-print/PROVENANCE.md).
 
+## Kits
+
+- [`samba/`](samba/): example shares with SMB2 and SMB3, for new users.
+- [`amivirusgate/`](amivirusgate/): a scanner for Amiga files.
+- [`lsn-systems/`](lsn-systems/): one private volume per machine.
+
 ## Samba layout
 
 | Share | Path | Access |

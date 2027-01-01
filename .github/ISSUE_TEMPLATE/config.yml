@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: "Report a security problem privately"
+    url: https://github.com/c2s6gdbty2-lang/love-shack-network/security/advisories/new
+    about: "Never use a public issue for a security problem."

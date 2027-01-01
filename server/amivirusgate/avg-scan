@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026-2027 The Love Shack Network contributors
+# SPDX-License-Identifier: MIT
+"""avg-scan - LSN AmiVirusGate, scanner only, 1.0 beta 1.
+
+  avg-scan update            fetch and test the virus definitions (needs internet)
+  avg-scan status            show the engines and their definitions
+  avg-scan [--json] PATH...  scan files and folders
+
+Reads your files, never changes, repairs or deletes them. Runs as a normal
+user. Exit code: 0 everything CLEAN, 1 something found, 2 not everything could
+be checked, 3 the scan itself failed.
+"""
+import json
+import os
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "lib"))
+from avg import common, defs, engines, scan  # noqa: E402
+
+
+def files_in(paths):
+    out = []
+    for p in paths:
+        p = os.path.realpath(p)
+        if os.path.isdir(p):
+            for a, dd, ff in os.walk(p):
+                dd.sort()
+                out += [os.path.join(a, f) for f in sorted(ff) if os.path.isfile(os.path.join(a, f)) and not os.path.islink(os.path.join(a, f))]
+        elif os.path.isfile(p):
+            out.append(p)
+        else:
+            raise common.SandboxError("not found: " + common.show(p))
+    return list(dict.fromkeys(out))
+
+
+def main(args):
+    as_json = "--json" in args
+    args = [a for a in args if a != "--json"]
+    if not args or args[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0 if args else 3
+    if os.geteuid() == 0:
+        raise common.SandboxError("please run this as a normal user, not as root")
+    cfg = common.load_config()
+    os.makedirs(cfg["state"], mode=0o700, exist_ok=True)
+    if args == ["update"]:
+        for name in ("amiscan", "avgunpack"):
+            if not os.access(os.path.join(cfg["bin"], name), os.X_OK):
+                raise common.SandboxError("%s is missing; build it first with engines/build.sh, see README.md" % name)
+        msgs, good = defs.update(cfg)
+        print("\n".join(msgs))
+        return 0 if good else 3
+    if not os.path.isdir(os.path.join(cfg["state"], "defs", "current")):
+        raise common.SandboxError("there are no virus definitions yet; run: avg-scan update")
+    if args == ["status"]:
+        for e in engines.ENGINES:
+            print("%s: %s" % (e.title, e(cfg).fingerprint()))
+        return 0
+    paths = files_in(args)
+    if not paths:
+        raise common.SandboxError("no files to scan")
+    work = os.path.join(cfg["state"], "work")
+    os.makedirs(work, mode=0o700, exist_ok=True)
+    total, rows = {}, []
+    for i in range(0, len(paths), 2000):
+        part = paths[i:i + 2000]
+        batch = scan.Batch(cfg, work)
+        try:
+            res = batch.scan(part, sorted({os.path.dirname(p) for p in part}))
+        finally:
+            batch.close()
+        for p in part:
+            status = common.worst(v[0] for v in res[p].values())
+            total[status] = total.get(status, 0) + 1
+            why = [dict(f, engine=e) for e, (_, _, fs) in res[p].items() for f in fs]
+            rows.append({"file": common.show(p), "sha256": common.sha256(p), "status": status, "findings": why})
+    if as_json:
+        print(json.dumps({"engines": [e(cfg).fingerprint() for e in engines.ENGINES], "total": total, "files": rows}, indent=1))
+    else:
+        for r in rows:
+            print("%-10s %s" % (r["status"], r["file"]))
+            if r["status"] != "CLEAN":
+                for f in r["findings"][:10]:
+                    print("           %s: %s" % (f["engine"], " ".join(x for x in (common.show(f.get("path", "")), f.get("name", ""), f.get("reason", "")) if x)))
+        print("\n" + ", ".join("%s %d" % (s, total[s]) for s in reversed(common.STATUS) if s in total))
+        print("CLEAN means that these engines found nothing. It is not a guarantee.")
+        if set(total) - {"CLEAN", "INFECTED", "SUSPICIOUS"}:
+            print("UNSCANNED and ERROR files were NOT completely checked. Do not treat them as clean.")
+    return 1 if {"INFECTED", "SUSPICIOUS"} & set(total) else 2 if set(total) - {"CLEAN"} else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except (common.SandboxError, OSError) as e:
+        print("STOP: %s" % e, file=sys.stderr)
+        sys.exit(3)

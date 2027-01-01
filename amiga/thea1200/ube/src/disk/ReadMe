@@ -1,0 +1,18 @@
+LSN AGS Online 1.0 beta 1
+=========================
+This is your own AGS with access to your file server. The AGS disks are
+not changed by LSN. To play without any network, start the normal Amiga
+Game Selector in the AGS folder.
+
+To connect: leave the AGS launcher with the Esc key, open the disk LSNAGS
+on the Workbench screen and double click Connect.
+
+Connect      connects your shares
+Disconnect   disconnects them; do this before you go back to the launcher
+Diagnose     shows a short report without addresses or passwords
+
+Known: when the server was restarted, a window "smb2-handler" can wait
+for you on the Workbench screen. Click OK; the driver then connects again
+by itself. Behind the launcher you cannot reach that window.
+Known: the web browser inside AGS can hang with this network.
+Free test software, without any warranty. Keep a backup of your stick.

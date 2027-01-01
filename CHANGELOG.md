@@ -1,5 +1,15 @@
 # Changelog
 
+## LSN Software Ecosystem 1.0 – Community Beta 1 (01-01-2027)
+
+Pre-release. All modules on one [product page](docs/community-beta/README.md).
+
+- **New:** [Unified Boot Environment](amiga/thea1200/ube/) for the THEA1200: AGS Online and your own Workbench, with check, repair and remove.
+- **New:** [Adaptive Desktop](amiga/adaptive-desktop/), [AmiArt](graphics/amiart/), the [AmiVirusGate scanner](server/amivirusgate/) and a [server kit](server/samba/).
+- **Included, unchanged:** AmiPrint 1.0, AmiAgent 1.0.1 and WRITE-SAFE 1.0, BBS-Kit 1.0. AmiDisk 1.0.3 keeps its own release.
+- **New:** [compatibility list](docs/community-beta/COMPATIBILITY.md), [known issues](docs/community-beta/KNOWN-ISSUES.md), [testing guide](docs/community-beta/TESTING-GUIDE.md), issue forms and a [security policy](SECURITY.md).
+- **Not included:** the AmiWordCraft integration (on hold because of a data-loss fault in that program), the Recovery CD-ROM and web browsers.
+
 ## LSN AmiDisk 1.0.3, pre-release – CONDITIONAL GO (30-12-2026)
 
 - **Fixed:** after *Next* or *Previous* the list still showed the files of the previous disk. Display only.

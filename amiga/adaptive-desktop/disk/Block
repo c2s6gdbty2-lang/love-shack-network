@@ -1,0 +1,5 @@
+; === LSN Adaptive Desktop ===
+IF EXISTS SYS:Prefs/LSNTheme
+  SYS:Prefs/LSNTheme BOOT
+EndIF
+; === end LSN Adaptive Desktop ===
