@@ -1,6 +1,6 @@
 # Network architecture
 
-Detailed diagrams: [retro server](../hardware/retroserver.md) · [A500 PiStorm](../../amiga/a500-pistorm/README.md#architecture) · [Amiga 600](../../amiga/a600/README.md#architecture) · [address plan](address-plan.md)
+Detailed diagrams: [retro server](../hardware/retroserver.md) · [A500 PiStorm](../../amiga/a500-pistorm/README.md#architecture) · [Amiga 600](../../amiga/a600/README.md#architecture) · [address plan](address-plan.md) · [dual-layer diagnostics](dual-layer-diagnostics.md)
 
 > The machines and their open checks are listed in the [inventory](../hardware/inventory.md).
 >
@@ -49,6 +49,7 @@ flowchart LR
 | The Pi is a helper, never a single point of failure for the Amigas | When the Pi is off, the Amigas still boot, network and print. Only Retro: (file sharing) is unavailable. |
 | One active network stack at a time | AmiTCP 3.0b2, Roadshow (commercial) or Miami, depending on the machine. Never start two stacks together. Addresses are fixed or reserved in the router. |
 | Plipboxes are wired into the mesh | A Plipbox connects by Ethernet cable (through a small switch) to a Wi-Fi mesh *router* unit. Do not use a Wi-Fi client bridge: on the mesh it translates addresses and proved unreliable, see [Issue 0003](../issues/0003-wifi-client-bridge-mesh.md). |
+| Machines with a host system are examined on both layers | Linux over SSH and AmigaOS over AmiAgent, both read-only and compared; host key checked first, no Telnet. See [dual-layer diagnostics](dual-layer-diagnostics.md). |
 | Networking is started by hand | Icons such as *Start Plipbox*, *StartWiFi* or *Wodem Start* start it; the published packages never edit a startup-sequence. |
 | Each machine can have its own volume | A private share per computer (`Sys-<id>`), restricted to that machine's account and address. |
 | File sharing is read-only by default | The Amigas log in as a restricted user on a read-only share (`AmigaLibrary`). Write access is a separate share with its own account, mounted only when needed. |

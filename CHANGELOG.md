@@ -1,5 +1,12 @@
 # Changelog
 
+## Dual-layer diagnostics for the THEA1200 (01-01-2027)
+
+### Added
+- [Dual-layer diagnostics](docs/architecture/dual-layer-diagnostics.md): Linux over SSH and AmigaOS over AmiAgent, compared with each other. A permanent part of how LSN machines with a host system are examined.
+- [`lsn-duallayer`](server/dual-layer/): read-only check of both layers in one run. It refuses to log in when the SSH host key differs from the record, and reports an open Telnet shell.
+- [Hardware compatibility matrix](docs/hardware/compatibility-matrix.md), starting with USB network adapters for the THEA1200. An ULTRICS BT+AX900 (AICSemi AIC8800) connects over Wi-Fi with the Pandory v1.1 drivers and two extra steps; tested in memory only, not as an installation.
+
 ## LSN Software Ecosystem 1.0 – Community Beta 1 (01-01-2027)
 
 Pre-release. All modules on one [product page](docs/community-beta/README.md).
